@@ -24,7 +24,7 @@
 - **HTML 语义化标签**：`header / nav / main / section / article / aside / footer / figure / figcaption`
 - **CSS**：Flexbox 三栏布局、粘性导航（`position: sticky`）、绝对定位文字标签与渐变遮罩、响应式适配
 - **JavaScript**：焦点图轮播、Swiper 初始化、Canvas 手写转盘与柱状图（不引图表库）
-- **零依赖**：不使用任何第三方库 / 框架，全部手写
+- **手写为主**：布局、交互、图表（Canvas 手写转盘与柱状图）均为手写；图标使用 FontAwesome（免费版）
 
 ## 目录结构
 
