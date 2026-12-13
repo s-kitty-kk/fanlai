@@ -1,0 +1,495 @@
+/* ============================================================
+   一桌菜怎么排 · services.html 本轮新增块（前缀 pz-）
+   只给 services.html 用，配合 css/jiaohu.css 的 .jx-xuanpian。
+   颜色全取 style.css 变量，不新造色值；窄屏一路收到 390 不出横向滚动。
+   排版目标：每块高度紧凑，标题一行、说明两行以内，不留大空白。
+   ============================================================ */
+
+/* ---------- 00 块与块之间的分隔：细线，不用白卡 ---------- */
+.pz-kuai {
+  padding: 20px 0 22px;
+  border-bottom: 1px solid var(--xian);
+  scroll-margin-top: 16px;
+}
+
+.pz-kuai:first-of-type {
+  padding-top: 6px;
+}
+
+.pz-kuai:last-of-type {
+  border-bottom: 0;
+  padding-bottom: 6px;
+}
+
+/* 标题一行 + 一句灰色副题 + 右侧状态字 */
+.pz-tou {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-bottom: 12px;
+}
+
+.pz-tou h2 {
+  font-size: 21px;
+  line-height: 1.25;
+  color: var(--zao);
+}
+
+.pz-tou p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--hui);
+}
+
+.pz-shu {
+  margin-left: auto;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--jinzi);
+  font-variant-numeric: tabular-nums;
+}
+
+.pz-yin {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--hui);
+  max-width: 68ch;
+}
+
+/* 结论条：一块一块收口，不用整段话 */
+.pz-hui {
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--zao);
+  background: #fff8ec;
+  border: 1px dashed rgba(168, 129, 60, .45);
+  border-left: 3px solid var(--zhu);
+  border-radius: 2px 9px 2px 9px;
+  overflow-wrap: anywhere;
+}
+
+.pz-hui[hidden] {
+  display: none;
+}
+
+/* ---------- 01 人数 / 场合 → 配方条 ---------- */
+.pz-xuan {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 14px 26px;
+  align-items: start;
+}
+
+.pz-zu {
+  display: grid;
+  gap: 8px;
+}
+
+.pz-zu-biao {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: .06em;
+  color: var(--jinzi);
+}
+
+.pz-zu-biao + .jx-xuanpianzu {
+  margin-bottom: 2px;
+}
+
+/* 配方条：六格数字，一眼看完 */
+.pz-pei-kuang {
+  display: grid;
+  gap: 6px;
+}
+
+.pz-pei-ti {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--hui);
+}
+
+.pz-pei-ti b {
+  color: var(--zao);
+  font-weight: 600;
+}
+
+.pz-pei {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--xian);
+  border: 1px solid var(--xian);
+  border-left: 3px solid var(--zhu);
+  border-radius: 2px 9px 2px 9px;
+  overflow: hidden;
+}
+
+.pz-pei-x {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 8px 10px 9px;
+  background: #fffdf7;
+  min-width: 0;
+}
+
+.pz-pei-x b {
+  font-size: 21px;
+  line-height: 1.15;
+  color: var(--zhu);
+  font-variant-numeric: tabular-nums;
+}
+
+.pz-pei-x span {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--hui);
+}
+
+.pz-pei-x.zong b {
+  color: var(--zao);
+}
+
+/* ---------- 02 排一桌：按钮一行 ---------- */
+.pz-cao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 12px 0 4px;
+}
+
+.pz-cao .anniu {
+  font: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.pz-bei {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--hui);
+}
+
+/* 菜单表：四列，行高固定紧凑，不换行撑高 */
+.pz-biao {
+  margin-top: 10px;
+  border-top: 2px solid rgba(160, 47, 29, .55);
+}
+
+.pz-biao[hidden] {
+  display: none;
+}
+
+.pz-biao-tou {
+  display: grid;
+  grid-template-columns: 54px minmax(84px, .72fr) minmax(0, 1.55fr) minmax(112px, .86fr);
+  gap: 10px;
+  padding: 7px 8px;
+  font-size: 11.5px;
+  letter-spacing: .06em;
+  color: var(--jinzi);
+  background: rgba(168, 129, 60, .08);
+  border-bottom: 1px solid var(--xian);
+}
+
+.pz-cai {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pz-hang {
+  display: grid;
+  grid-template-columns: 54px minmax(84px, .72fr) minmax(0, 1.55fr) minmax(112px, .86fr);
+  gap: 10px;
+  align-items: baseline;
+  padding: 8px;
+  border-bottom: 1px dashed rgba(220, 199, 168, .9);
+  transition: background-color .18s ease, box-shadow .18s ease;
+}
+
+.pz-hang:nth-child(even) {
+  background: rgba(168, 129, 60, .052);
+}
+
+.pz-hang:last-child {
+  border-bottom: 0;
+}
+
+.pz-hang.pz-liang {
+  background: rgba(160, 47, 29, .1);
+  box-shadow: inset 3px 0 0 var(--zhu);
+}
+
+.pz-lei {
+  display: inline-block;
+  padding: 1px 7px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  text-align: center;
+  color: var(--ye);
+  background: #eaf1e9;
+  border: 1px solid rgba(55, 85, 65, .26);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.pz-lei.re {
+  color: var(--zhu);
+  background: rgba(160, 47, 29, .06);
+  border-color: rgba(160, 47, 29, .26);
+}
+
+.pz-lei.zhu {
+  color: var(--jinzi);
+  background: rgba(168, 129, 60, .12);
+  border-color: rgba(168, 129, 60, .4);
+}
+
+.pz-ming {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--mo);
+  font-weight: 600;
+}
+
+.pz-why {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--hui);
+  overflow-wrap: anywhere;
+}
+
+.pz-when {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--zhu);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 03 上菜顺序时间轴 ---------- */
+.pz-shike-lie {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 18px;
+}
+
+.pz-shike {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  padding: 7px 9px;
+  font: inherit;
+  text-align: left;
+  color: var(--mo);
+  background: var(--bai);
+  border: 1px solid var(--xian);
+  border-left: 2px solid rgba(168, 129, 60, .55);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color .16s ease, background-color .16s ease;
+}
+
+.pz-shike:hover {
+  border-color: rgba(160, 47, 29, .42);
+  border-left-color: var(--zhu);
+}
+
+.pz-shike:focus-visible {
+  outline: 2px solid var(--zhu);
+  outline-offset: 2px;
+}
+
+.pz-shike b {
+  flex: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--zhu);
+  font-variant-numeric: tabular-nums;
+}
+
+.pz-shike span {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.pz-shike small {
+  flex: none;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--hui);
+  text-align: right;
+}
+
+.pz-shike[aria-pressed="true"] {
+  border-color: var(--zhu);
+  border-left-color: var(--zhu);
+  background: rgba(160, 47, 29, .08);
+}
+
+.pz-shike[aria-pressed="true"] span {
+  font-weight: 600;
+  color: var(--zao);
+}
+
+/* ---------- 04 换一桌 ---------- */
+.pz-tao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.pz-tao button {
+  padding: 5px 11px;
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--mo);
+  background: var(--bai);
+  border: 1.5px solid var(--xian);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color .16s ease, background-color .16s ease, color .16s ease;
+}
+
+.pz-tao button:hover {
+  border-color: rgba(160, 47, 29, .42);
+}
+
+.pz-tao button:focus-visible {
+  outline: 2px solid var(--zhu);
+  outline-offset: 2px;
+}
+
+.pz-tao button[aria-pressed="true"] {
+  color: #fff6ea;
+  background: var(--zhu);
+  border-color: var(--zhu);
+  font-weight: 600;
+}
+
+/* ---------- 05 成本和人手 ---------- */
+.pz-cheng {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pz-cheng-x {
+  padding: 9px 11px 10px;
+  background: var(--ci);
+  border: 1px solid var(--xian);
+  border-top: 2px solid var(--jinzi);
+  border-radius: 0 0 7px 7px;
+  min-width: 0;
+}
+
+.pz-cheng-x b {
+  display: block;
+  font-size: 19px;
+  line-height: 1.2;
+  color: var(--zao);
+  font-variant-numeric: tabular-nums;
+}
+
+.pz-cheng-x span {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--hui);
+}
+
+/* ---------- 06 窄屏：单列，去掉表头，标签竖排 ---------- */
+@media (max-width: 900px) {
+  .pz-xuan {
+    grid-template-columns: 1fr;
+  }
+
+  .pz-pei {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pz-cheng {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .pz-biao-tou {
+    display: none;
+  }
+
+  .pz-hang {
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-items: start;
+    gap: 2px 10px;
+    padding: 9px 6px;
+  }
+
+  .pz-lei {
+    grid-row: 1 / span 3;
+    justify-self: start;
+  }
+
+  .pz-why,
+  .pz-when {
+    grid-column: 2;
+  }
+
+  .pz-shike-lie {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .pz-tou h2 {
+    font-size: 19px;
+  }
+
+  .pz-shu {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .pz-pei-x {
+    padding: 7px 8px 8px;
+  }
+
+  .pz-pei-x b {
+    font-size: 19px;
+  }
+
+  .pz-shike {
+    flex-wrap: wrap;
+    gap: 2px 8px;
+  }
+
+  .pz-shike small {
+    flex: 1 1 100%;
+    text-align: left;
+    padding-left: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pz-hang,
+  .pz-shike,
+  .pz-tao button {
+    transition: none;
+  }
+}

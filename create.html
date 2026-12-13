@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#a02f1d">
+    <meta name="description" content="饭来：点着配一道菜。七步全点选，不用打字，配完直接给菜名、用料、三步做法和一条提示。">
+    <title>点着配一道｜饭来</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/zengfen.css">
+    <link rel="stylesheet" href="css/fontawesome.min.css">
+    <link rel="stylesheet" href="css/dongxiao.css">
+    <link rel="stylesheet" href="css/buju.css">
+    <link rel="stylesheet" href="css/jiaohu.css">
+    <link rel="stylesheet" href="css/jx-create.css">
+    <script src="js/jiaohu.js" defer></script>
+    <script src="js/jx-create.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/dongxiao.js" defer></script>
+    <link rel="stylesheet" href="css/puman.css">
+</head>
+  <body id="yemiantou" data-yemian="chuangzuo">
+    <a class="tiaozhuanlianjie" href="#zhuti">跳到主要内容</a>
+    <!-- 01 顶部公告条 -->
+    <div class="gonggao">
+      <div class="rongqi gonggaonei">
+        <span class="gonggaodian" aria-hidden="true"></span>
+        <span class="gonggaochang">照片、菜名是本人记录；食材和做法是 AI 协助整理的家常参考。</span>
+        <span class="gonggaoduan">照片和菜名是本人记录，做法仅供参考。</span>
+        <a class="gonggaolianjie" href="wode.html">我的收藏 <b data-shoucang-shu>0</b> 道</a>
+      </div>
+    </div>
+    <!-- 02 品牌标识与搜索区 -->
+    <header class="pinpai yetou">
+      <div class="rongqi pinpaihang">
+        <a class="pinpaibiao" href="index.html" aria-label="饭来首页">
+          <img src="img/favicon.svg" alt="">
+          <span>饭来</span>
+        </a>
+        <!-- 这一页不留输入框：搜索区改成一扇门，点了去档案页搜 -->
+        <div class="sousuo jx-sousuo" role="search" aria-label="搜菜名">
+          <a class="jx-sousuo-kuang" href="meal.html?type=quanbu">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.4" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M15.4 15.4 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+            <span>搜菜名？去档案页搜，这页只点不打字</span>
+          </a>
+        </div>
+        <div class="zhanghu">
+          <a class="anniu yetoushoucang" href="wode.html"><span>我的收藏</span><b data-shoucang-shu>0</b></a>
+          <a class="anniu zhu" href="meal.html"><i class="fa-solid fa-utensils" aria-hidden="true"></i>全部菜品</a>
+        </div>
+        <button class="daohanganniu" id="daohanganniu" type="button" aria-expanded="true" aria-controls="zhudaohang">收起导航</button>
+      </div>
+    </header>
+    <!-- 03 主导航条 -->
+    <nav class="daohang zhankai" id="zhudaohang" aria-label="主要导航">
+      <div class="rongqi daohangnei">
+        <a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i>首页</a>
+        <span class="daohangfen" aria-hidden="true"></span>
+        <a href="route.html"><i class="fa-solid fa-bowl-rice" aria-hidden="true"></i>一个人吃</a>
+        <a href="market.html"><i class="fa-solid fa-people-group" aria-hidden="true"></i>找人搭伙</a>
+        <a href="services.html"><i class="fa-solid fa-list-check" aria-hidden="true"></i>摆一桌</a>
+        <span class="daohangfen" aria-hidden="true"></span>
+        <a href="meal.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i>菜谱</a>
+        <a href="create.html" aria-current="page"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i>写一道</a>
+        <span class="daohangfen" aria-hidden="true"></span>
+        <a href="fenxiang.html"><i class="fa-solid fa-camera-retro" aria-hidden="true"></i>吃完了</a>
+        <a href="wode.html"><i class="fa-solid fa-user" aria-hidden="true"></i>我的</a>
+      </div>
+    </nav>
+    <p class="shoucangtishi" id="shoucangzhuangtai" role="status"></p>
+
+    <div class="rongqi">
+      <main class="jx-zhu" id="zhuti" tabindex="-1">
+        <noscript>
+          <p class="tishiwenzi">页面照常看；打开浏览器的 JavaScript，才能点着配菜、把配好的存到本机。</p>
+        </noscript>
+
+        <header class="jx-yetou">
+          <h1>配一道菜，全程只点按钮</h1>
+          <p>七步都是按钮：什么时候吃、想吃哪种、口味、主料、几个人、多少时间、有什么锅。点完直接给菜名、用料、三步做法。</p>
+          <p class="jx-shangci" id="jx-shangci" hidden></p>
+        </header>
+
+        <div class="jx-lie">
+          <div class="jx-zuo">
+
+            <!-- 模块一：点着配一道 -->
+            <section class="jx-kuai" id="kuai-pei">
+              <div class="jx-kuai-tou">
+                <h2>点着配一道</h2>
+                <p>不想一个个点，直接按「随便配一道」。</p>
+              </div>
+
+              <div class="jx-buzi" id="jx-buzi">
+                <div class="jx-bu" data-bu="shihou">
+                  <h3 class="jx-bu-ti"><i>1</i>这一顿是什么时候</h3>
+                  <div class="jx-xuanpianzu" data-jx-ming="shihou" data-jx-mo="dan" data-jx-biao="这一顿是什么时候">
+                    <button class="jx-xuanpian" type="button" data-jx="早饭">早饭</button>
+                    <button class="jx-xuanpian" type="button" data-jx="午饭">午饭</button>
+                    <button class="jx-xuanpian" type="button" data-jx="晚饭">晚饭</button>
+                    <button class="jx-xuanpian" type="button" data-jx="宵夜">宵夜</button>
+                    <button class="jx-xuanpian" type="button" data-jx="加班回来">加班回来</button>
+                  </div>
+                </div>
+
+                <div class="jx-bu" data-bu="leixing">
+                  <h3 class="jx-bu-ti"><i>2</i>想吃哪种</h3>
+                  <div class="jx-xuanpianzu" data-jx-ming="leixing" data-jx-mo="dan" data-jx-biao="想吃哪种">
+                    <button class="jx-xuanpian" type="button" data-jx="面条">面条</button>
+                    <button class="jx-xuanpian" type="button" data-jx="米饭">米饭</button>
+                    <button class="jx-xuanpian" type="button" data-jx="炒菜">炒菜</button>
+                    <button class="jx-xuanpian" type="button" data-jx="汤">汤</button>
+                    <button class="jx-xuanpian" type="button" data-jx="硬菜">硬菜</button>
+                    <button class="jx-xuanpian" type="button" data-jx="凉菜">凉菜</button>
+                    <button class="jx-xuanpian" type="button" data-jx="一锅炖">一锅炖</button>
+                  </div>
+                </div>
+
+                <div class="jx-bu" data-bu="kouwei">
+                  <h3 class="jx-bu-ti"><i>3</i>口味</h3>
+                  <div class="jx-xuanpianzu" data-jx-ming="kouwei" data-jx-mo="dan" data-jx-biao="口味">
+                    <button class="jx-xuanpian" type="button" data-jx="清淡">清淡</button>
+                    <button class="jx-xuanpian" type="button" data-jx="微辣">微辣</button>
+                    <button class="jx-xuanpian" type="button" data-jx="重口">重口</button>
+                    <button class="jx-xuanpian" type="button" data-jx="酸甜">酸甜</button>
+                    <button class="jx-xuanpian" type="button" data-jx="咸鲜">咸鲜</button>
+                    <button class="jx-xuanpian" type="button" data-jx="想吃辣但怕上火">想吃辣但怕上火</button>
+                    <button class="jx-xuanpian" type="button" data-jx="随便">随便</button>
+                  </div>
+                </div>
+
+                <div class="jx-bu" data-bu="zhuliao">
+                  <h3 class="jx-bu-ti"><i>4</i>主料，点三个以上</h3>
+                  <div class="jx-xuanpianzu" data-jx-ming="zhuliao" data-jx-mo="duo" data-jx-biao="主料">
+                    <button class="jx-xuanpian" type="button" data-jx="鸡蛋">鸡蛋</button>
+                    <button class="jx-xuanpian" type="button" data-jx="鸡腿">鸡腿</button>
+                    <button class="jx-xuanpian" type="button" data-jx="鸡翅">鸡翅</button>
+                    <button class="jx-xuanpian" type="button" data-jx="五花肉">五花肉</button>
+                    <button class="jx-xuanpian" type="button" data-jx="排骨">排骨</button>
+                    <button class="jx-xuanpian" type="button" data-jx="牛肉">牛肉</button>
+                    <button class="jx-xuanpian" type="button" data-jx="土豆">土豆</button>
+                    <button class="jx-xuanpian" type="button" data-jx="西红柿">西红柿</button>
+                    <button class="jx-xuanpian" type="button" data-jx="青椒">青椒</button>
+                    <button class="jx-xuanpian" type="button" data-jx="茄子">茄子</button>
+                    <button class="jx-xuanpian" type="button" data-jx="豆角">豆角</button>
+                    <button class="jx-xuanpian" type="button" data-jx="白菜">白菜</button>
+                    <button class="jx-xuanpian" type="button" data-jx="豆腐">豆腐</button>
+                    <button class="jx-xuanpian" type="button" data-jx="香菇">香菇</button>
+                    <button class="jx-xuanpian" type="button" data-jx="木耳">木耳</button>
+                    <button class="jx-xuanpian" type="button" data-jx="面条">面条</button>
+                    <button class="jx-xuanpian" type="button" data-jx="米饭">米饭</button>
+                    <button class="jx-xuanpian" type="button" data-jx="面粉">面粉</button>
+                    <button class="jx-xuanpian" type="button" data-jx="虾">虾</button>
+                    <button class="jx-xuanpian" type="button" data-jx="鱼">鱼</button>
+                    <button class="jx-xuanpian" type="button" data-jx="葱姜蒜">葱姜蒜</button>
+                    <button class="jx-xuanpian" type="button" data-jx="粉丝">粉丝</button>
+                    <button class="jx-xuanpian" type="button" data-jx="年糕">年糕</button>
+                  </div>
+                </div>
+
+                <div class="jx-bu" data-bu="ren">
+                  <h3 class="jx-bu-ti"><i>5</i>几个人吃</h3>
+                  <div class="jx-xuanpianzu" data-jx-ming="ren" data-jx-mo="dan" data-jx-biao="几个人吃">
+                    <button class="jx-xuanpian" type="button" data-jx="1">1 人</button>
+                    <button class="jx-xuanpian" type="button" data-jx="2">2 人</button>
+                    <button class="jx-xuanpian" type="button" data-jx="3">3 人</button>
+                    <button class="jx-xuanpian" type="button" data-jx="4">4 人</button>
+                    <button class="jx-xuanpian" type="button" data-jx="5-6">5-6 人</button>
+                    <button class="jx-xuanpian" type="button" data-jx="7-8">7-8 人</button>
+                  </div>
+                </div>
+
+                <div class="jx-bu" data-bu="shijian">
+                  <h3 class="jx-bu-ti"><i>6</i>手边有多少时间</h3>
+                  <div class="jx-xuanpianzu" data-jx-ming="shijian" data-jx-mo="dan" data-jx-biao="手边有多少时间">
+                    <button class="jx-xuanpian" type="button" data-jx="15 分钟">15 分钟</button>
+                    <button class="jx-xuanpian" type="button" data-jx="半小时">半小时</button>
+                    <button class="jx-xuanpian" type="button" data-jx="一小时">一小时</button>
+                    <button class="jx-xuanpian" type="button" data-jx="不赶时间">不赶时间</button>
+                  </div>
+                </div>
+
+                <div class="jx-bu" data-bu="guo">
+                  <h3 class="jx-bu-ti"><i>7</i>手边有什么锅</h3>
+                  <div class="jx-xuanpianzu" data-jx-ming="guo" data-jx-mo="duo" data-jx-biao="手边有什么锅">
+                    <button class="jx-xuanpian" type="button" data-jx="炒锅">炒锅</button>
+                    <button class="jx-xuanpian" type="button" data-jx="汤锅">汤锅</button>
+                    <button class="jx-xuanpian" type="button" data-jx="蒸锅">蒸锅</button>
+                    <button class="jx-xuanpian" type="button" data-jx="电饭煲">电饭煲</button>
+                    <button class="jx-xuanpian" type="button" data-jx="空气炸锅">空气炸锅</button>
+                    <button class="jx-xuanpian" type="button" data-jx="只有一口锅">只有一口锅</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="jx-caozuo jx-caozuo-ding">
+                <button class="anniu zhu" type="button" id="jx-pei">给我配一道</button>
+                <button class="lianjieanniu" type="button" id="jx-suibian">随便配一道</button>
+                <button class="lianjieanniu" type="button" id="jx-qing">重来</button>
+                <span class="jx-jindu" id="jx-jindu">已选 0 / 7 步</span>
+              </div>
+            </section>
+
+            <!-- 模块二：我这一盘 -->
+            <section class="jx-kuai" id="kuai-pan">
+              <div class="jx-kuai-tou">
+                <h2>我这一盘</h2>
+                <p>配出来就先搁这儿，不合适再换。</p>
+              </div>
+              <div class="jx-jieguo" id="jx-jieguo" aria-live="polite">
+                <p class="jx-jieguo-kong">还没配。上面随便点两下，或者直接点「随便配一道」。</p>
+              </div>
+              <div class="jx-caozuo">
+                <button class="anniu" type="button" id="jx-huan">换一道</button>
+                <button class="anniu zhu" type="button" id="jx-cun">存进我的菜盘</button>
+                <span class="jx-cunshuo" id="jx-cunshuo" role="status"></span>
+              </div>
+              <div class="jx-pan-biao">
+                <h3>存过的</h3>
+                <button class="lianjieanniu" type="button" id="jx-pan-qing">清空</button>
+              </div>
+              <div class="jx-pan" id="jx-pan" aria-label="存过的菜">
+                <p class="jx-pan-kong">菜盘是空的。配一道，点上面的「存进我的菜盘」。</p>
+              </div>
+            </section>
+          </div>
+
+          <div class="jx-ce">
+            <!-- 模块三：照这个买 -->
+            <section class="jx-kuai" id="kuai-gou">
+              <div class="jx-kuai-tou">
+                <h2>照这个买</h2>
+                <p id="jx-gou-shu">还差 0 样</p>
+              </div>
+              <div class="jx-gou" id="jx-gou">
+                <p class="jx-gou-kong">配一道菜，这里就列出要买的东西。</p>
+              </div>
+              <div class="jx-caozuo">
+                <button class="lianjieanniu" type="button" id="jx-gou-qing">全清</button>
+              </div>
+            </section>
+
+            <!-- 模块四：和档案对一对 -->
+            <section class="jx-kuai" id="kuai-dangan">
+              <div class="jx-kuai-tou">
+                <h2>和档案对一对</h2>
+                <p>四类菜，点哪类看哪类。</p>
+              </div>
+              <div class="jx-dangan-lie">
+                <a class="jx-dangan-a" href="meal.html?type=danren">一个人<small>汤面和小食</small></a>
+                <a class="jx-dangan-a" href="meal.html?type=dahuo">搭伙吃<small>三桌按人数点</small></a>
+                <a class="jx-dangan-a" href="meal.html?type=nianyefan">团圆饭<small>三桌年夜饭</small></a>
+                <a class="jx-dangan-a" href="meal.html?type=mianshi">面食<small>面、饼、馒头</small></a>
+              </div>
+              <p class="jx-dangan-bei">打开档案页后，左边还有一排分类按钮，点一下就筛好了。</p>
+            </section>
+          </div>
+        </div>
+
+        <section class="xingdong jx-xingdong">
+          <div>
+            <h2>配完了，去桌上说一声</h2>
+            <p>一个人吃、找人搭伙、摆一桌，都在站里。</p>
+          </div>
+          <a class="anniu" href="market.html">去搭伙桌</a>
+        </section>
+      </main>
+    </div>
+
+    <!-- 底部信息区 -->
+    <footer class="yewei">
+      <div class="rongqi">
+        <div class="yeweilie">
+          <div class="yeweizhu">
+            <h4>关于本站</h4>
+            <p>饭来：把手机里 28 条家常菜实拍按饭桌归档。照片和菜名是本人记录，食材用量和做法是 AI 协助整理的家常参考，不是当年的原配方。</p>
+          </div>
+          <div class="yeweifenzu">
+            <h4>快速导航</h4>
+            <ul>
+              <li><a href="index.html">首页</a></li>
+              <li><a href="route.html">一个人吃</a></li>
+              <li><a href="market.html">找人搭伙</a></li>
+              <li><a href="services.html">摆一桌</a></li>
+            </ul>
+          </div>
+          <div class="yeweifenzu">
+            <h4>菜品与收藏</h4>
+            <ul>
+              <li><a href="meal.html">菜谱</a></li>
+              <li><a href="meal.html?type=mianshi">面食整理</a></li>
+              <li><a href="wode.html">我的收藏</a></li>
+              <li><a href="#yemiantou">回到页首</a></li>
+            </ul>
+          </div>
+          <div class="yeweifenzu">
+            <h4>站外参考</h4>
+            <ul>
+              <li><span class="pm-wai">下厨房</span></li>
+              <li><span class="pm-wai">中国营养学会</span></li>
+              <li>本站照片与视频均为本地文件</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <div class="banquan">
+      <div class="rongqi">© 2026 饭来 ｜ 课程作业页面，实拍照片与菜名来自本人记录</div>
+    </div>
+    <button class="huiDingBu" id="huidingbu" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 19V5M12 5l-6 6M12 5l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      <script src="js/zengfen.js" defer></script>
+  </body>
+</html>

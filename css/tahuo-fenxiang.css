@@ -1,0 +1,443 @@
+/* ============================================================
+   分享广场 · 本轮新增样式（fenxiang.html 专用）
+   ------------------------------------------------------------
+   只补这一页缺的东西：成品卡的照片、参与人头像、桌号角标、
+   关注名单、两栏小卡、话题筛选条。
+   桌卡主体（.tahuo-ka / .tahuo-ka-ding / .tahuo-biaoqian /
+   .tahuo-kong / .tahuo-qian / .tahuo-beizhu）直接用
+   css/tahuo.css 里那一套，跟 market.html 的桌卡是同一套语言。
+   类名统一 tahuo-fx- 前缀，不碰 css/style.css 与 css/tahuo.css。
+   ============================================================ */
+
+/* ---------- 00 首屏横幅：标题压在白字上，别被站内 h1 的深棕盖掉 ---------- */
+.tahuo-fx-zhuzhang .lunbowenzi h1 {
+  color: var(--bai);
+  font-size: 34px;
+  line-height: 1.25;
+}
+
+.tahuo-fx-zhuzhang .lunbowenzi p {
+  color: #f7e4d8;
+}
+
+@media (max-width: 760px) {
+  .tahuo-fx-zhuzhang .lunbowenzi h1 {
+    font-size: 26px;
+  }
+}
+
+/* ---------- 01 发布入口：在 .fatie 外面再套一层 .qu，底色要分开 ---------- */
+.tahuo-fx-fatie {
+  background: var(--bai);
+  border-style: dashed;
+}
+
+.tahuo-fx-fatie .fatiehang {
+  align-items: flex-end;
+}
+
+.tahuo-fx-ziduan {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--hui);
+  flex: 1 1 150px;
+  min-width: 0;
+}
+
+.tahuo-fx-ziduan input,
+.tahuo-fx-ziduan select {
+  font: inherit;
+  font-size: 14px;
+  color: var(--mo);
+  border: 1px solid var(--xian);
+  background: var(--bai);
+  border-radius: 9px;
+  padding: 8px 10px;
+  min-width: 0;
+}
+
+.tahuo-fx-ziduan input:focus,
+.tahuo-fx-ziduan select:focus {
+  outline: 2px solid rgba(160, 47, 29, 0.35);
+  outline-offset: 1px;
+  border-color: var(--zhu);
+}
+
+/* ---------- 02 成品卡 ---------- */
+.tahuo-fx-ka {
+  gap: 8px;
+  padding: 0 0 14px;
+  overflow: hidden;
+}
+
+.tahuo-fx-ka > *:not(.tahuo-fx-tu) {
+  margin-left: 16px;
+  margin-right: 16px;
+}
+
+.tahuo-fx-tu {
+  position: relative;
+  display: block;
+  margin: 0;
+  background: var(--zhuobu);
+}
+
+.tahuo-fx-tu img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 320ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.tahuo-fx-ka:hover .tahuo-fx-tu img {
+  transform: scale(1.03);
+}
+
+/* 桌号角标：照片左下角，本身就是 table.html?id= 的链接 */
+.tahuo-fx-haobiao {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: "STKaiti", "KaiTi", serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--zao);
+  background: rgba(255, 250, 243, 0.94);
+  border-radius: 10px;
+  padding: 2px 9px;
+  box-shadow: 0 2px 8px rgba(24, 8, 4, 0.18);
+}
+
+.tahuo-fx-haobiao:hover {
+  background: var(--bai);
+  color: var(--zhu);
+}
+
+/* 一句话：卡片里最该被读到的一行 */
+.tahuo-fx-hua {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--mo);
+  margin: 0;
+}
+
+.tahuo-fx-hua::before {
+  content: "「";
+  color: var(--jinzi);
+}
+
+.tahuo-fx-hua::after {
+  content: "」";
+  color: var(--jinzi);
+}
+
+/* 参与人头像 + 人数 */
+.tahuo-fx-ren {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--hui);
+}
+
+.tahuo-fx-yuan,
+.tahuo-fx-tou {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex: none;
+  border: 2px solid var(--bai);
+  box-shadow: 0 0 0 1px var(--xian);
+}
+
+.tahuo-fx-yuan {
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--bai);
+  background: var(--zhu);
+  user-select: none;
+}
+
+.tahuo-fx-tou {
+  object-fit: cover;
+}
+
+.tahuo-fx-yuan + .tahuo-fx-yuan,
+.tahuo-fx-tou + .tahuo-fx-yuan,
+.tahuo-fx-yuan + .tahuo-fx-tou {
+  margin-left: -8px;
+}
+
+.tahuo-fx-ren-shu {
+  margin-left: 4px;
+}
+
+.tahuo-fx-ren-shu a {
+  color: var(--zhu);
+  font-weight: 600;
+}
+
+/* 热门卡上的两个数：在场人数 / 收藏 */
+.tahuo-fx-shu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tahuo-fx-shu li {
+  font-size: 12px;
+  color: var(--zhu);
+  background: #fbe6de;
+  border: 1px solid rgba(160, 47, 29, 0.28);
+  border-radius: 12px;
+  padding: 2px 9px;
+}
+
+.tahuo-fx-shu li.hui {
+  color: var(--hui);
+  background: var(--zhi);
+  border-color: var(--xian);
+}
+
+/* ---------- 03 话题筛选条与状态行 ---------- */
+.tahuo-fx-shai {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 24px;
+  margin: -4px 0 14px;
+  font-size: 12.5px;
+  color: var(--hui);
+}
+
+.tahuo-fx-shai b {
+  color: var(--zhu);
+}
+
+.tahuo-fx-qingxuan {
+  font: inherit;
+  font-size: 12px;
+  color: var(--hui);
+  background: var(--bai);
+  border: 1px solid var(--xian);
+  border-radius: 12px;
+  padding: 2px 10px;
+  cursor: pointer;
+}
+
+.tahuo-fx-qingxuan:hover {
+  border-color: var(--zhu);
+  color: var(--zhu);
+}
+
+.tahuo-fx-qingxuan:focus-visible,
+.tahuo-fx-huatian:focus-visible {
+  outline: 3px solid #2b6cb0;
+  outline-offset: 2px;
+}
+
+/* ---------- 04 关注名单 ---------- */
+.tahuo-fx-guanlie {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tahuo-fx-guanlie li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--xian);
+  border-radius: 20px;
+  background: var(--bai);
+  padding: 4px 12px 4px 4px;
+  font-size: 13px;
+  color: var(--mo);
+}
+
+.tahuo-fx-guanlie li small {
+  color: var(--hui);
+  font-size: 11.5px;
+}
+
+.tahuo-fx-yin {
+  font-size: 13px;
+  color: var(--hui);
+  margin-top: 10px;
+}
+
+.tahuo-fx-yin a {
+  color: var(--zhu);
+  font-weight: 600;
+}
+
+/* ---------- 05 两栏小卡（人物 / 消息） ---------- */
+.tahuo-fx-shuang {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 760px) {
+  .tahuo-fx-shuang {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.tahuo-fx-kuai {
+  border: 1px solid var(--xian);
+  border-radius: 10px;
+  background: var(--bai);
+  padding: 12px 14px;
+  min-width: 0;
+}
+
+.tahuo-fx-kuai > h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--zao);
+  margin-bottom: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px dashed var(--xian);
+}
+
+.tahuo-fx-kuai > h3 b {
+  font-size: 12px;
+  color: var(--bai);
+  background: var(--zhu);
+  border-radius: 10px;
+  padding: 0 7px;
+}
+
+/* ---------- 06 帖子流统计 ---------- */
+.tahuo-fx-tongji {
+  margin: 0 0 14px;
+}
+
+/* ---------- 07 折起「减少动态效果」时全关 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .tahuo-fx-tu img,
+  .tahuo-fx-ka {
+    transition: none;
+    transform: none;
+  }
+
+  .tahuo-fx-ka:hover {
+    transform: none;
+  }
+}
+
+/* ---------- 08 窄屏 ---------- */
+@media (max-width: 560px) {
+  .tahuo-fx-ka > *:not(.tahuo-fx-tu) {
+    margin-left: 13px;
+    margin-right: 13px;
+  }
+
+  .tahuo-fx-hua {
+    font-size: 14px;
+  }
+}
+
+/* ============================================================
+   09 交互动效（本轮新增）
+   只动 transform / opacity，单个动效 ≤700ms，同组间隔 40ms。
+   ------------------------------------------------------------
+   成品卡为什么不用 .dx-chuxian 自带的过渡：
+   .tahuo-ka 上已经写了 transition: transform/box-shadow，
+   它把 dongxiao.css 里 .dx-chuxian 的 opacity 过渡顶掉了，
+   结果只会位移不会淡入。这里改成一次性 animation，
+   fill 用 backwards（播完把 transform 还给 :hover，卡片照样能抬起）。
+   ============================================================ */
+
+@keyframes fx-ka-ru {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.tahuo-fx-ka.dx-chuxian {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.tahuo-fx-ka.dx-chuxian.dx-dao {
+  opacity: 1;
+  transform: none;
+  animation: fx-ka-ru var(--dx-man) var(--dx-jin) backwards;
+  animation-delay: var(--dx-yan, 0ms);
+}
+
+/* 按下：要压过 .tahuo-ka:hover 的 translateY(-2px) */
+.tahuo-fx-ka.dx-ya-ka:active {
+  transform: scale(0.985) rotate(-0.4deg);
+}
+
+/* ---------- 话题筛选：逐条淡出 / 淡入 ----------
+   不重建 DOM、不重新排序；淡出播完才 hidden，卡片不会走着走着跳位。 */
+@keyframes fx-ka-zou {
+  to { opacity: 0; transform: translateY(6px) scale(0.99); }
+}
+
+@keyframes fx-ka-lai {
+  from { opacity: 0; transform: translateY(-6px) scale(0.99); }
+  to   { opacity: 1; transform: none; }
+}
+
+.tahuo-fx-ka.fx-zou {
+  animation: fx-ka-zou var(--dx-kuai) var(--dx-chu) forwards;
+  animation-delay: var(--fx-yan, 0ms);
+  pointer-events: none;
+}
+
+.tahuo-fx-ka.fx-lai {
+  animation: fx-ka-lai 200ms var(--dx-jin) backwards;
+  animation-delay: var(--fx-yan, 0ms);
+}
+
+/* ---------- 「我关注的人」空态图标 ---------- */
+.fx-kongtu {
+  display: inline-block;
+  line-height: 0;
+  margin-bottom: 8px;
+  color: var(--jinzi);
+}
+
+/* ---------- 帖子流：js/fenxiang.js 注入的卡片，补一遍进场 ---------- */
+#tieziLie > .tiezi.dx-chuxian {
+  animation: fx-ka-ru var(--dx-man) var(--dx-jin) backwards;
+  animation-delay: var(--dx-yan, 0ms);
+}
+
+/* ---------- 减少动效：全部退成直出，不留半透明卡片 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .tahuo-fx-ka.dx-chuxian,
+  .tahuo-fx-ka.dx-chuxian.dx-dao,
+  #tieziLie > .tiezi.dx-chuxian {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .tahuo-fx-ka.fx-zou,
+  .tahuo-fx-ka.fx-lai {
+    animation-duration: 120ms;
+  }
+}

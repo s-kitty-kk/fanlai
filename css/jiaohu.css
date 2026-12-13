@@ -1,0 +1,185 @@
+﻿/* ============================================================
+   jiaohu.css —— 交互底座样式（jx- 前缀）
+   选择芯片 · 点选向导 · 结果卡
+   颜色全取 style.css 的变量，别的地方不用改
+   ============================================================ */
+
+/* ---------- 一、选择芯片：点了就有反应，不用打字 ---------- */
+.jx-xuanpianzu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.jx-xuanpian {
+  position: relative;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.2;
+  color: var(--mo);
+  background: var(--bai);
+  border: 1.5px solid var(--xian);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform .14s ease, border-color .16s ease, background-color .16s ease, color .16s ease;
+}
+
+.jx-xuanpian:hover { border-color: rgba(160, 47, 29, .45); transform: translateY(-1px); }
+
+.jx-xuanpian:focus-visible {
+  outline: 2px solid var(--zhu);
+  outline-offset: 2px;
+}
+
+.jx-xuanpian[aria-pressed="true"] {
+  background: var(--zhu);
+  border-color: var(--zhu);
+  color: #fff6ea;
+  font-weight: 600;
+}
+
+/* 单选组里选中的那个，右边带个勾 */
+.jx-xuanpianzu[data-jx-mo="dan"] .jx-xuanpian[aria-pressed="true"]::after {
+  content: "✓";
+  margin-left: 6px;
+  font-size: 12px;
+}
+
+.jx-xuanpian small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--hui);
+}
+
+.jx-xuanpian[aria-pressed="true"] small { color: rgba(255, 246, 234, .78); }
+
+/* 选完的即时回显 */
+[data-jx-shuchu] {
+  font-size: 13px;
+  color: var(--zao);
+  font-weight: 600;
+}
+
+/* ---------- 三、点选向导：一屏一步，都是按钮 ---------- */
+.jx-buzi {
+  display: grid;
+  gap: 18px;
+}
+
+.jx-bu {
+  padding: 16px 18px;
+  background: var(--bai);
+  border: 1px solid var(--xian);
+  border-radius: 3px 14px 3px 14px;
+}
+
+.jx-bu-ti {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: 15px;
+  color: var(--zao);
+}
+
+.jx-bu-ti i {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--hui);
+  letter-spacing: .08em;
+}
+
+/* ---------- 四、结果卡：点完立刻给一版 ---------- */
+.jx-jieguo {
+  margin-top: 14px;
+  padding: 16px 18px;
+  background: #fff8ec;
+  border: 1px solid rgba(168, 129, 60, .35);
+  border-left: 4px solid var(--zhu);
+  border-radius: 3px 12px 3px 12px;
+}
+
+.jx-jieguo h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: var(--zao);
+}
+
+.jx-jieguo ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--mo);
+}
+
+.jx-jieguo .jx-biao {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  font-size: 11.5px;
+  color: var(--hui);
+  background: rgba(168, 129, 60, .12);
+  border-radius: 999px;
+}
+
+/* ---------- 五、动效：只在被点到时动一下 ---------- */
+@keyframes jx-tan {
+  0% { transform: scale(.96); opacity: 0; }
+  60% { transform: scale(1.01); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.jx-dan { animation: jx-tan .28s ease both; }
+
+@keyframes jx-liang {
+  0% { box-shadow: 0 0 0 0 rgba(160, 47, 29, .35); }
+  100% { box-shadow: 0 0 0 12px rgba(160, 47, 29, 0); }
+}
+
+.jx-liang { animation: jx-liang .5s ease-out 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jx-xuanpian, .jx-dan, .jx-liang { transition: none; animation: none; }
+}
+
+/* ---------- 登录弹窗里的一键身份：不想打字就点名字 ---------- */
+.denglukuaijie {
+  margin: 4px 0 14px;
+  padding: 10px 12px;
+  background: rgba(255, 250, 241, 0.92);
+  border: 1px dashed var(--xian, #e0cfb4);
+  border-radius: 4px;
+}
+.denglukuaijie-biao {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  color: var(--hui, #7b6a58);
+}
+.denglukuaijie-pai {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.denglukuaijie-pai .anniu {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  background: #fff;
+  color: var(--hong, #a02f1d);
+  border: 1px solid rgba(160, 47, 29, 0.35);
+  box-shadow: none;
+}
+.denglukuaijie-pai .anniu:hover {
+  background: var(--hong, #a02f1d);
+  color: #fff;
+}
+.denglukuaijie-pai .anniu small {
+  font-size: 11px;
+  opacity: 0.72;
+}

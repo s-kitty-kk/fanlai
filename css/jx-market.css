@@ -1,0 +1,353 @@
+/* ==========================================================================
+   jx-market.css —— market.html 专用（jx- 前缀，本文件独占，别页不引）
+   只干三件事：
+   1. 给右侧解释栏让出位置（1181px 以上才让，窄屏它自己隐藏）
+   2. 「同时开找」模块：三组芯片 → 找人动画 → 四人分工卡
+   3. 「我的搭伙」里新加的那几条记录
+   颜色全部取 style.css 的变量，不改别处的观感。
+   ========================================================================== */
+
+/* ---------- 0. 右侧解释栏的站位 ----------
+   那个栏是 position:fixed 的浮层，光标移到说明块上才淡入，平时不占任何位置。
+   原来给 body 让出 286px 内边距，整页被挤到左边、右边白空一大条。
+   现在内容框按全宽走，浮层直接盖在上面，不再预留。 */
+@media (min-width: 1181px) {
+  body.jx-you-lan .bj-market { max-width: 1200px; }
+}
+
+/* ---------- 1. 模块外壳 ---------- */
+.jx-kai {
+  margin: 0 0 22px;
+  padding: 18px 22px 20px;
+  background: linear-gradient(180deg, #fff8ec 0%, var(--bai) 64%);
+  border: 1px solid var(--xian);
+  border-radius: 4px 18px 4px 18px;
+  box-shadow: 0 12px 28px rgba(118, 42, 29, .07);
+}
+
+.jx-kai .qutou { margin-bottom: 14px; }
+
+/* 三组芯片并成一行，窄屏自动落成一列 */
+.jx-kai-lun {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.jx-kai-lun .jx-bu { padding: 12px 14px; }
+
+.jx-kai-lun .jx-bu-ti {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.jx-kai-lun .jx-xuanpian { font-size: 13px; padding: 7px 12px; }
+
+/* ---------- 2. 大按钮那一行 ---------- */
+.jx-kai-cao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 16px;
+}
+
+.jx-kai-an {
+  padding: 12px 34px;
+  font-size: 16px;
+  letter-spacing: .08em;
+  border-radius: 999px;
+}
+
+.jx-kai-ji {
+  flex: 1 1 220px;
+  min-width: 0;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--hui);
+}
+
+.jx-kai-ji.cuo { color: var(--zhu); font-weight: 600; }
+.jx-kai-ji.hao { color: var(--ye); font-weight: 600; }
+
+/* ---------- 3. 找人动画（2.3 秒，别拖过 3 秒） ---------- */
+.jx-sou {
+  margin-top: 16px;
+  padding: 14px 16px 12px;
+  background: #fff4e2;
+  border: 1px dashed rgba(168, 129, 60, .5);
+  border-radius: 3px 12px 3px 12px;
+}
+
+.jx-sou[hidden] { display: none; }
+
+.jx-sou-wen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  color: var(--zao);
+}
+
+.jx-sou-wen b { font-weight: 700; }
+
+.jx-sou-dian {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--zhu);
+  animation: jx-maichong .9s ease-in-out infinite;
+}
+
+@keyframes jx-maichong {
+  0%, 100% { transform: scale(.65); opacity: .45; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+.jx-sou-ren {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* 一位邻居：先藏着，错开 220ms 再冒出来 */
+.jx-ren {
+  flex: 1 1 168px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 11px;
+  background: var(--bai);
+  border: 1px solid var(--xian);
+  border-radius: 10px;
+  opacity: 0;
+}
+
+.jx-ren.lai { animation: jx-shang .32s ease both; }
+
+@keyframes jx-shang {
+  from { opacity: 0; transform: translateY(9px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+
+.jx-ren-wen { min-width: 0; }
+
+.jx-ren-wen b {
+  display: block;
+  font-size: 13.5px;
+  color: var(--zao);
+  line-height: 1.4;
+}
+
+.jx-ren-wen small {
+  display: block;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--hui);
+}
+
+/* 头像：没有头像图，用姓一个字做底，颜色按人固定 */
+.jx-tou {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+  color: #fff8ec;
+  background: var(--zhu);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .3);
+}
+
+.jx-tou.se-ye { background: var(--ye); }
+.jx-tou.se-jin { background: var(--jinzi); }
+.jx-tou.se-wo { background: #4a3527; }
+
+.jx-sou-tiao {
+  margin-top: 12px;
+  height: 4px;
+  background: rgba(168, 129, 60, .22);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.jx-sou-tiao span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--zhu);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: jx-tiao 2.3s linear forwards;
+}
+
+@keyframes jx-tiao { to { transform: scaleX(1); } }
+
+/* ---------- 4. 分工结果卡 ---------- */
+.jx-jieguo-kuang:empty { display: none; }
+
+.jx-fen {
+  margin-top: 16px;
+  padding: 16px 18px 14px;
+  background: #fffaf0;
+  border: 1px solid rgba(168, 129, 60, .38);
+  border-left: 4px solid var(--zhu);
+  border-radius: 3px 14px 3px 14px;
+  animation: jx-shang .3s ease both;
+}
+
+.jx-fen-tou {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0 0 12px;
+}
+
+.jx-fen-tou b { font-size: 15.5px; color: var(--zao); }
+.jx-fen-tou span { font-size: 12px; color: var(--hui); }
+
+.jx-fen-lie { display: grid; gap: 8px; }
+
+.jx-fen-hang {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  padding: 9px 11px;
+  background: var(--bai);
+  border: 1px solid var(--xian);
+  border-radius: 10px;
+}
+
+.jx-fen-hang.wo {
+  background: #f4f8f3;
+  border-color: rgba(55, 85, 65, .45);
+}
+
+.jx-fen-hang.que { background: #fdf3f0; border-style: dashed; }
+
+.jx-fen-ming { min-width: 0; }
+
+.jx-fen-shang {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.jx-fen-shang b {
+  font-size: 13.5px;
+  color: var(--zao);
+  line-height: 1.4;
+}
+
+.jx-jiao {
+  padding: 2px 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #fff6ea;
+  background: var(--zhu);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.jx-fen-hang.wo .jx-jiao { background: var(--ye); }
+.jx-fen-hang.que .jx-jiao { background: var(--hui); }
+
+.jx-fen-ming small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--mo);
+}
+
+.jx-jie {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--zao);
+  background: rgba(160, 47, 29, .06);
+  border-radius: 8px;
+}
+
+.jx-jie.que { color: var(--zhu); background: rgba(160, 47, 29, .1); }
+
+.jx-fen-cao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.jx-ding-zt {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ye);
+}
+
+/* ---------- 5. 我的搭伙里新加的那几条 ---------- */
+.jx-wode { margin-bottom: 2px; }
+
+.jx-wode li { align-items: center; }
+
+.jx-wode li > span { min-width: 0; }
+
+.jx-wode .jx-tou {
+  width: 26px;
+  height: 26px;
+  font-size: 12px;
+  box-shadow: none;
+}
+
+.jx-wode-kong {
+  align-items: center;
+  gap: 10px;
+}
+
+.jx-kong-an {
+  padding: 4px 12px;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--zhu);
+  background: var(--bai);
+  border: 1.5px solid var(--zhu);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.jx-kong-an:hover { background: rgba(160, 47, 29, .07); }
+
+.jx-kong-an:focus-visible { outline: 2px solid var(--zhu); outline-offset: 2px; }
+
+/* ---------- 6. 窄屏 ---------- */
+@media (max-width: 900px) {
+  .jx-kai-lun { grid-template-columns: 1fr; }
+  .jx-kai { padding: 16px 14px 18px; }
+  .jx-kai-an { width: 100%; padding: 12px 18px; }
+  .jx-kai-ji { flex-basis: 100%; }
+  .jx-fen { padding: 14px 12px; }
+  .jx-ren { flex-basis: 100%; }
+}
+
+@media (max-width: 460px) {
+  .jx-kai .qutou { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .jx-fen-hang { padding: 8px 9px; gap: 8px; }
+  .jx-tou { width: 30px; height: 30px; font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jx-ren, .jx-ren.lai, .jx-fen, .jx-sou-dian, .jx-sou-tiao span { animation: none !important; opacity: 1; transform: none; }
+}

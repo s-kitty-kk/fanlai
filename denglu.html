@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#a02f1d">
+    <meta name="description" content="饭来：把想再吃的菜先收藏起来。">
+    <title>登录 / 注册｜饭来</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/zengfen.css">
+    <link rel="stylesheet" href="css/fontawesome.min.css">
+    <link rel="stylesheet" href="css/dongxiao.css">
+    <style>
+      /* 登录页交互动效：聚焦描边 180ms、密码显隐切换、提交态。
+         只动 transform / opacity，另外描边用 border-color + box-shadow 过渡
+         （聚焦反馈本身只能靠这两个属性，统一走 var(--dx-kuai) 不用 linear）。 */
+      .dengluBiao .zaocaishu,
+      .dengluBiao .caishuru {
+        transition: border-color var(--dx-kuai) var(--dx-jin),
+                    box-shadow var(--dx-kuai) var(--dx-jin),
+                    background-color var(--dx-kuai) var(--dx-jin);
+      }
+
+      .dengluBiao .zaocaishu:focus,
+      .dengluBiao .caishuru:focus {
+        border-color: var(--zhu);
+        box-shadow: 0 0 0 3px rgba(160, 47, 29, 0.16);
+        outline: none;
+      }
+
+      /* 标签跟着输入框走一点点，算半个浮动标签 */
+      .zaocaihang .zaocaibiao {
+        display: inline-block;
+        transition: transform var(--dx-kuai) var(--dx-jin),
+                    color var(--dx-kuai) var(--dx-jin);
+      }
+
+      .zaocaihang:focus-within .zaocaibiao {
+        transform: translateX(2px);
+        color: var(--zhu);
+      }
+
+      /* 密码格 + 显示/隐藏按钮 */
+      .wy-mimahang {
+        position: relative;
+        flex: 1 1 200px;
+        min-width: 0;
+        display: flex;
+      }
+
+      .wy-mimahang .zaocaishu {
+        flex: 1 1 auto;
+        padding-right: 42px;
+      }
+
+      .wy-yanjing {
+        position: absolute;
+        right: 4px;
+        top: 50%;
+        margin-top: -17px;
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border: 0;
+        border-radius: 8px;
+        background: none;
+        color: var(--hui);
+        cursor: pointer;
+      }
+
+      .wy-yanjing:hover { color: var(--zhu); }
+      .wy-yanjing:focus-visible { outline: 2px solid var(--zhu); outline-offset: 1px; }
+
+      /* 两只图标叠在一起，靠旋转 + 缩放换班，不是文字直接换 */
+      .wy-yanjing svg {
+        position: absolute;
+        transition: transform var(--dx-kuai) var(--dx-tan),
+                    opacity var(--dx-kuai) var(--dx-jin);
+      }
+
+      .wy-yanjing .wy-yan-bi {
+        opacity: 0;
+        transform: rotate(-40deg) scale(0.7);
+      }
+
+      .wy-yanjing.wy-kai .wy-yan {
+        opacity: 0;
+        transform: rotate(25deg) scale(0.7);
+      }
+
+      .wy-yanjing.wy-kai .wy-yan-bi {
+        opacity: 1;
+        transform: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .dengluBiao .zaocaishu,
+        .dengluBiao .caishuru,
+        .zaocaihang .zaocaibiao,
+        .wy-yanjing svg {
+          transition-duration: 120ms;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="css/buju.css">
+    <script src="js/caipu.js" defer></script>
+    <script src="js/yuyan.js" defer></script>
+    <script src="js/app.js" defer></script>
+  <script src="js/denglu.js" defer></script>
+    <link rel="stylesheet" href="css/puman.css">
+</head>
+  <body class="jinkou" id="yemiantou" data-yemian="denglu">
+    <a class="tiaozhuanlianjie" href="#zhuti">跳到主要内容</a>
+    <!-- 01 顶部公告条 -->
+    <div class="gonggao">
+      <div class="rongqi gonggaonei">
+        <span class="gonggaodian" aria-hidden="true"></span>
+        <span class="gonggaochang">照片、菜名是本人记录；食材和做法是 AI 协助整理的家常参考。</span>
+        <span class="gonggaoduan">照片和菜名是本人记录，做法仅供参考。</span>
+        <a class="gonggaolianjie" href="wode.html">我的收藏 <b data-shoucang-shu>0</b> 道</a>
+      </div>
+    </div>
+    <!-- 02 品牌标识与搜索区 -->
+    <header class="pinpai yetou">
+      <div class="rongqi pinpaihang">
+        <a class="pinpaibiao" href="index.html" aria-label="饭来首页">
+          <img src="img/favicon.svg" alt="">
+          <span>饭来</span>
+        </a>
+        <form class="sousuo" action="meal.html" method="get" role="search">
+          <input type="search" name="q" placeholder="搜个菜名，比如：炸酱面" aria-label="搜索菜名">
+          <button type="submit"><svg class="anniuGuan" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.4" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M15.4 15.4 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><span>搜一下</span></button>
+        </form>
+        <div class="zhanghu">
+          <a class="anniu yetoushoucang" href="wode.html"><span>我的收藏</span><b data-shoucang-shu>0</b></a>
+          <a class="anniu zhu" href="meal.html"><i class="fa-solid fa-utensils" aria-hidden="true"></i>全部菜品</a>
+        </div>
+        <button class="daohanganniu" id="daohanganniu" type="button" aria-expanded="true" aria-controls="zhudaohang">收起导航</button>
+      </div>
+    </header>
+    <!-- 03 主导航条 -->
+        <nav class="daohang zhankai" id="zhudaohang" aria-label="主要导航">
+      <div class="rongqi daohangnei">
+          <a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i>首页</a>
+          <span class="daohangfen" aria-hidden="true"></span>
+          <a href="route.html"><i class="fa-solid fa-bowl-rice" aria-hidden="true"></i>一个人吃</a>
+          <a href="market.html"><i class="fa-solid fa-people-group" aria-hidden="true"></i>找人搭伙</a>
+          <a href="services.html"><i class="fa-solid fa-list-check" aria-hidden="true"></i>摆一桌</a>
+          <span class="daohangfen" aria-hidden="true"></span>
+          <a href="meal.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i>菜谱</a>
+          <a href="create.html"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i>写一道</a>
+          <span class="daohangfen" aria-hidden="true"></span>
+          <a href="fenxiang.html"><i class="fa-solid fa-camera-retro" aria-hidden="true"></i>吃完了</a>
+          <a href="wode.html"><i class="fa-solid fa-user" aria-hidden="true"></i>我的</a>
+      </div>
+    </nav>
+    <p class="shoucangtishi" id="shoucangzhuangtai" role="status"></p>
+    <div class="rongqi">
+      <div class="sanlan">
+      <!-- 左侧栏：场景入口 -->
+      <aside class="zuolan">
+        <div class="cequ">
+          <h3>今天去哪一桌</h3>
+          <a class="cekuai" href="route.html">
+            <img src="img/danren-small.webp" alt="" loading="lazy">
+            <span><b>一个人</b><small>汤面和小食</small></span>
+          </a>
+          <a class="cekuai" href="market.html">
+            <img src="img/dahuo-small.webp" alt="" loading="lazy">
+            <span><b>搭伙吃</b><small>三桌按人数点</small></span>
+          </a>
+          <a class="cekuai" href="services.html">
+            <img src="img/nianye-small.webp" alt="" loading="lazy">
+            <span><b>团圆饭</b><small>三桌年夜饭</small></span>
+          </a>
+          <a class="cekuai" href="meal.html">
+            <img src="img/lazy-stew-small.webp" alt="" loading="lazy">
+            <span><b>菜品档案</b><small>28 条全部记录</small></span>
+          </a>
+        </div>
+        <div class="cequ">
+          <h3>按菜型找</h3>
+          <div class="biaoqian">
+            <a href="meal.html?type=mianshi">面食</a>
+            <a href="meal.html?type=danren">一个人</a>
+            <a href="meal.html?type=dahuo">搭伙吃</a>
+            <a href="meal.html?type=nianyefan">团圆饭</a>
+          </div>
+        </div>
+      </aside>
+
+      <main class="bj-dl-kuang" id="zhuti" tabindex="-1">
+        <noscript>
+          <p class="tishiwenzi">页面照常看；打开浏览器的 JavaScript，才能登录。</p>
+        </noscript>
+
+        <section class="qu bj-dl-shuo">
+          <div class="qutou">
+            <h2>登录之后能干什么</h2>
+            <p>三件小事</p>
+          </div>
+          <ul class="jiantiao">
+            <li><strong>收藏跟人走</strong>同一个浏览器里，每个账号各存一份收藏，换账号互不影响；本机改版前那份可以在首页认领给某个账号。</li>
+            <li><strong>菜盘认人</strong>自己写的菜按用户名分开存，不会串到别人那一份。</li>
+            <li><strong>清数据要重来</strong>清掉浏览器数据，账号和收藏都会没有，记得留菜名。</li>
+          </ul>
+
+          <!-- 左栏下半截原来是空的，补两块演示时要用的东西 -->
+          <div class="pm-denglu-kuai">
+            <h3>演示的时候这样登</h3>
+            <ol class="pm-denglu-bu">
+              <li>用户名随便写，比如「康康」。</li>
+              <li>密码写六位以上，随便几位都行。</li>
+              <li>点「登录」。第一次来的话，先在下面那块点「注册并登录」，两栏填一样就走通了。</li>
+              <li>登完回「我的」，收藏、写过的菜都跟着这个名字走。</li>
+            </ol>
+          </div>
+
+          <div class="pm-denglu-kuai">
+            <h3>登进去之后先看这三处</h3>
+            <ul class="pm-denglu-san">
+              <li><a href="wode.html">我的</a><span>收藏、写过的菜、认过的桌都在这一页</span></li>
+              <li><a href="fenxiang.html">分享广场</a><span>发一条自己的成品，赞和评论都能点</span></li>
+              <li><a href="table.html">某一桌</a><span>认一个菜，桌况会跟着变</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <div class="bj-dl-mianban">
+        <section class="qu bj-dl-qu">
+          <div class="qutou">
+            <h1>登录</h1>
+            <p>课程演示，账号只存在这台设备</p>
+          </div>
+          <p class="dengluTishi">这个站点没有服务器。用户名和密码只写进你这台设备的浏览器，用来记住「我的收藏」是谁的，不会发到任何地方。</p>
+          <form class="dengluBiao" id="dengluBiao" novalidate>
+            <div class="zaocaihang">
+              <label class="zaocaibiao" for="dlyonghu">用户名</label>
+              <input class="zaocaishu" id="dlyonghu" name="yonghu" type="text" autocomplete="username" placeholder="起一个自己记得住的" maxlength="20" required>
+            </div>
+            <div class="zaocaihang">
+              <label class="zaocaibiao" for="dlmima">密码</label>
+              <div class="wy-mimahang">
+                <input class="zaocaishu" id="dlmima" name="mima" type="password" autocomplete="current-password" placeholder="至少 6 位" minlength="6" required>
+                <button class="wy-yanjing" type="button" id="dlYanjing" aria-pressed="false" aria-label="显示密码" title="显示 / 隐藏密码">
+                  <svg class="wy-yan" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                    <path d="M2.6 12S6.2 5.6 12 5.6 21.4 12 21.4 12 17.8 18.4 12 18.4 2.6 12 2.6 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+                    <circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"></circle>
+                  </svg>
+                  <svg class="wy-yan-bi" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                    <path d="M2.6 12S6.2 5.6 12 5.6 21.4 12 21.4 12 17.8 18.4 12 18.4 2.6 12 2.6 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+                    <circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"></circle>
+                    <path d="M4 20 20 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="zaocaihang">
+              <label class="zaocaijilu"><input type="checkbox" id="dljizhu" checked> 下次打开还记着我</label>
+            </div>
+            <div class="zaocaicaozuo">
+              <button class="anniu" type="submit">登录</button>
+              <button class="lianjieanniu" type="button" id="dlYoke">先以游客身份逛</button>
+              <button class="lianjieanniu" type="button" id="dlTui">退出登录</button>
+            </div>
+            <p class="zaocaijieguo" id="dlTiShi" role="status">还没登录。</p>
+          </form>
+        </section>
+
+        <section class="qu bj-dl-qu">
+          <div class="qutou">
+            <h2>注册</h2>
+            <p>第一次来，先建一个</p>
+          </div>
+          <form class="dengluBiao" id="zhuceBiao" novalidate>
+            <div class="zaocaihang">
+              <label class="zaocaibiao" for="zcyonghu">用户名</label>
+              <div class="caihang">
+                <input class="caishuru" id="zcyonghu" type="text" autocomplete="username" placeholder="两个字以上">
+              </div>
+            </div>
+            <div class="zaocaihang">
+              <label class="zaocaibiao" for="zcmima">密码</label>
+              <div class="caihang">
+                <input class="caishuru" id="zcmima" type="password" autocomplete="new-password" placeholder="六位以上">
+              </div>
+            </div>
+            <div class="zaocaihang">
+              <label class="zaocaibiao" for="zcmima2">再输一遍</label>
+              <div class="caihang">
+                <input class="caishuru" id="zcmima2" type="password" autocomplete="new-password" placeholder="和上一格一样">
+              </div>
+            </div>
+            <div class="zaocaicaozuo">
+              <button class="anniu" type="submit">注册并登录</button>
+            </div>
+            <p class="zaocaijieguo" id="zcTiShi" role="status"></p>
+          </form>
+        </section>
+        </div>
+      </main>
+
+      <!-- 右侧栏：口气与说明 -->
+      <aside class="youlan">
+        <div class="cequ">
+          <h3>菜名里的口气</h3>
+          <ol class="paihang">
+            <li>宇宙无敌好吃蒸面条：比外面卖的好吃</li>
+            <li>不让减肥餐</li>
+            <li>不饿套餐：主要就吃小油馍</li>
+            <li>四人吃不饱系列：牛排 + 火鸡面</li>
+          </ol>
+        </div>
+        <div class="cequ">
+          <h3>先说清楚</h3>
+          <p>照片和菜名来自本人记录；点开菜卡后的用量、步骤是按菜名整理的家常参考，不是当年的原配方。</p>
+          <p style="margin-top:8px"><a href="meal.html">去档案逐道看 →</a></p>
+        </div>
+        <div class="cequ">
+          <h3>站外参考</h3>
+          <p><span class="pm-wai">下厨房 · 菜谱交流</span></p>
+          <p><span class="pm-wai">中国营养学会 · 膳食指南</span></p>
+        </div>
+      </aside>
+      </div>
+    </div>
+    <!-- 底部信息区 -->
+    <footer class="yewei">
+      <div class="rongqi">
+        <div class="yeweilie">
+          <div class="yeweizhu">
+            <h4>关于本站</h4>
+            <p>饭来：把手机里 28 条家常菜实拍按饭桌归档。照片和菜名是本人记录，食材用量和做法是 AI 协助整理的家常参考，不是当年的原配方。</p>
+          </div>
+          <div class="yeweifenzu">
+            <h4>快速导航</h4>
+            <ul>
+              <li><a href="index.html">首页</a></li>
+              <li><a href="route.html">一个人吃</a></li>
+              <li><a href="market.html">找人搭伙</a></li>
+              <li><a href="services.html">摆一桌</a></li>
+            </ul>
+          </div>
+          <div class="yeweifenzu">
+            <h4>菜品与收藏</h4>
+            <ul>
+              <li><a href="meal.html">菜谱</a></li>
+              <li><a href="meal.html?type=mianshi">面食整理</a></li>
+              <li><a href="wode.html">我的收藏</a></li>
+              <li><a href="#yemiantou">回到页首</a></li>
+            </ul>
+          </div>
+          <div class="yeweifenzu">
+            <h4>站外参考</h4>
+            <ul>
+              <li><span class="pm-wai">下厨房</span></li>
+              <li><span class="pm-wai">中国营养学会</span></li>
+              <li>本站照片与视频均为本地文件</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <div class="banquan">
+      <div class="rongqi">© 2026 饭来 ｜ 课程作业页面，实拍照片与菜名来自本人记录</div>
+    </div>
+    <button class="huiDingBu" id="huidingbu" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 19V5M12 5l-6 6M12 5l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+    <dialog class="caipintanchuang" id="caipintanchuang" aria-labelledby="tanchuangbiaoti">
+      <div class="tanchuanglan">
+        <h2 id="tanchuangbiaoti"></h2>
+        <div class="tanchuanganniu">
+          <button type="button" class="shoucanganniu" id="tanchuangshoucang" aria-pressed="false">收藏这道</button>
+          <button class="tanchuangguanbi" id="tanchuangguanbi" type="button" autofocus>关闭</button>
+        </div>
+        <p class="shoucangtishi" id="tanchuangtishi" role="status" hidden></p>
+      </div>
+      <div class="tanchuangzhengwen">
+        <div class="tanchuangtulan">
+          <img id="tanchuangtu" src="img/chef-table.webp" alt="" hidden>
+          <p id="tanchuangtucuowu" class="tishiwenzi" role="status" hidden>这张菜照没加载出来，右边的参考做法还能看。</p>
+        </div>
+        <div class="tanchuangneirong">
+          <p class="zuofashuoming">照片、菜名是实拍记录；下方用量和做法是 AI 协助整理的参考，非本人原配方。</p>
+          <div class="zuofakuang" id="tanchuangzuofa"></div>
+        </div>
+      </div>
+    </dialog>
+    <!-- 15 悬浮侧栏：宽屏贴在右边，窄屏交给底部回顶按钮 -->
+  <aside class="xuance" aria-label="快捷跳转">
+    <a href="#zhuti">正文</a>
+    <a href="meal.html">找菜</a>
+    <a href="wode.html">收藏</a>
+  </aside>
+  <script>
+    /* 登录页交互：提交态、失败摇头 + 就近一句话、密码显隐。
+       账号仍按 js/denglu.js 那套 localStorage 存（键名一致）。
+       表单提交在 document 捕获阶段接管：不弹 alert、不整页跳，
+       先「正在登录…」，成功后弹一下再走。 */
+    (function () {
+      'use strict';
+
+      var ZHANG = 'fanlai-zhanghao';
+      var DANGQIAN = 'fanlai-dangqian';
+
+      function duZhang() {
+        try { var y = localStorage.getItem(ZHANG); return y ? JSON.parse(y) : {}; } catch (e) { return {}; }
+      }
+
+      function cunZhang(x) {
+        try { localStorage.setItem(ZHANG, JSON.stringify(x)); } catch (e) { }
+      }
+
+      function sheZai(ming) {
+        try {
+          if (ming) localStorage.setItem(DANGQIAN, ming);
+          else localStorage.removeItem(DANGQIAN);
+        } catch (e) { }
+      }
+
+      function tishi(wen) {
+        if (window.FANLAI_DX && window.FANLAI_DX.tishi) window.FANLAI_DX.tishi(wen);
+      }
+
+      function yaoYiXia(el) {
+        if (!el) return;
+        el.classList.remove('dx-yao');
+        void el.offsetWidth;
+        el.classList.add('dx-yao');
+        setTimeout(function () { el.classList.remove('dx-yao'); }, 420);
+      }
+
+      function huiTiao() {
+        var m = /[?&]next=([^&]+)/.exec(location.search);
+        var qu = m ? decodeURIComponent(m[1]) : 'index.html';
+        if (qu.indexOf('denglu.html') !== -1) qu = 'index.html';
+        location.replace(qu);
+      }
+
+      /* 提交接管：caoZuo 只负责校验和写数据，成功返回 {ok:true} */
+      function jiaoJie(biao, caoZuo) {
+        if (!biao) return;
+        document.addEventListener('submit', function (e) {
+          if (e.target !== biao) return;
+          e.preventDefault();
+          e.stopPropagation();
+          var an = biao.querySelector('button[type="submit"]');
+          if (!an || an.getAttribute('data-zheng') === '1') return;
+
+          var jieGuo = caoZuo(an);
+          if (!jieGuo || !jieGuo.ok) {
+            if (jieGuo && jieGuo.el) yaoYiXia(jieGuo.el);
+            return;
+          }
+
+          an.setAttribute('data-zheng', '1');
+          an.disabled = true;
+          an.classList.add('dx-shengcheng');
+          an.textContent = '正在登录…';
+
+          setTimeout(function () {
+            an.classList.remove('dx-shengcheng');
+            an.textContent = '登录好了';
+            an.classList.remove('dx-dan');
+            void an.offsetWidth;
+            an.classList.add('dx-dan');
+            tishi('登录好了');
+            setTimeout(huiTiao, 620);
+          }, 620);
+        }, true);
+      }
+
+      function zhuang() {
+        var dl = document.getElementById('dengluBiao');
+        var zc = document.getElementById('zhuceBiao');
+        var tiDl = document.getElementById('dlTiShi');
+        var tiZc = document.getElementById('zcTiShi');
+        var mingDl = document.getElementById('dlyonghu');
+        var maDl = document.getElementById('dlmima');
+        var mingZc = document.getElementById('zcyonghu');
+        var maZc = document.getElementById('zcmima');
+        var maZc2 = document.getElementById('zcmima2');
+
+        if (dl) {
+          jiaoJie(dl, function () {
+            var zh = duZhang();
+            var ming = mingDl.value.trim();
+            if (ming.length < 2) { tiDl.textContent = '用户名至少两个字。'; return { ok: false, el: mingDl }; }
+            if (maDl.value.length < 6) { tiDl.textContent = '密码至少六位。'; return { ok: false, el: maDl }; }
+            if (!zh[ming]) { tiDl.textContent = '这个用户名还没注册过，去下面的注册表建一个。'; return { ok: false, el: mingDl }; }
+            if (zh[ming] !== maDl.value) { tiDl.textContent = '密码对不上，再试一次。'; return { ok: false, el: maDl }; }
+            sheZai(ming);
+            tiDl.textContent = '登录成功。收藏现在按账号分开存，本机原来那份可以在首页认领给 ' + ming + '。';
+            document.dispatchEvent(new CustomEvent('fanlai:denglu', { detail: { ming: ming } }));
+            return { ok: true };
+          });
+        }
+
+        if (zc) {
+          jiaoJie(zc, function () {
+            var zh = duZhang();
+            var ming = mingZc.value.trim();
+            if (ming.length < 2) { tiZc.textContent = '用户名至少两个字。'; return { ok: false, el: mingZc }; }
+            if (maZc.value.length < 6) { tiZc.textContent = '密码至少六位。'; return { ok: false, el: maZc }; }
+            if (maZc.value !== maZc2.value) { tiZc.textContent = '两次密码不一样。'; return { ok: false, el: maZc2 }; }
+            if (zh[ming]) { tiZc.textContent = '这个名字有人用了，换一个。'; return { ok: false, el: mingZc }; }
+            zh[ming] = maZc.value;
+            cunZhang(zh);
+            sheZai(ming);
+            tiZc.textContent = '注册好了，已经用 ' + ming + ' 登录。';
+            document.dispatchEvent(new CustomEvent('fanlai:denglu', { detail: { ming: ming } }));
+            return { ok: true };
+          });
+        }
+
+        /* 密码显示 / 隐藏：只换 type，图标靠旋转缩放过渡 */
+        var yan = document.getElementById('dlYanjing');
+        if (yan && maDl) {
+          yan.addEventListener('click', function () {
+            var lu = maDl.type === 'password';
+            maDl.type = lu ? 'text' : 'password';
+            yan.classList.toggle('wy-kai', lu);
+            yan.setAttribute('aria-pressed', lu ? 'true' : 'false');
+            yan.setAttribute('aria-label', lu ? '隐藏密码' : '显示密码');
+            maDl.focus();
+          });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', zhuang);
+      } else {
+        zhuang();
+      }
+    })();
+  </script>
+  <script src="js/dongxiao.js" defer></script>
+    <script src="js/zengfen.js" defer></script>
+  </body>
+</html>

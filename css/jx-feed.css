@@ -1,0 +1,443 @@
+/* 分享广场：一屏一张（吃完的成品）
+   纸底、细线，不用圆角大卡；图占上七分，字压在下三分 */
+.fx-kuai {
+  margin: 26px 0 8px;
+}
+
+.fx-tou {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--xian);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.fx-tou h2 {
+  font-size: 22px;
+  margin: 0;
+  color: var(--zao);
+}
+
+.fx-tou h2::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 15px;
+  background: var(--zhu);
+  margin-right: 9px;
+  vertical-align: -1px;
+}
+
+.fx-tou p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--hui);
+}
+
+.fx-shai {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.fx-tai {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 46px;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.fx-ka {
+  background: var(--ci);
+  border: 1px solid var(--xian);
+  overflow: hidden;
+  min-height: 470px;
+}
+
+.fx-tu {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--zhuobu);
+  overflow: hidden;
+}
+
+.fx-tu img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* 悬停轻微推近，是这一页唯一的"动" */
+  transition: transform .5s ease;
+}
+
+.fx-ka:hover .fx-tu img {
+  transform: scale(1.03);
+}
+
+/* 图片左下角的水印：定位练手，也防止截图被挪走 */
+.fx-shuiyin {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  font-size: 11px;
+  letter-spacing: .5px;
+  color: #fff;
+  background: rgba(52, 32, 26, .55);
+  padding: 3px 8px;
+  opacity: .9;
+}
+
+.fx-ti {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  font-size: 12px;
+  color: var(--zhi);
+  background: rgba(138, 43, 22, .88);
+  padding: 3px 9px;
+}
+
+.fx-shen {
+  padding: 14px 16px 12px;
+}
+
+.fx-ming {
+  font-size: 19px;
+  color: var(--mo);
+  margin: 0 0 4px;
+  font-weight: 700;
+}
+
+.fx-hua {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: #4a352c;
+}
+
+.fx-xiao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 12.5px;
+  color: var(--hui);
+  padding-top: 9px;
+  border-top: 1px dashed var(--xian);
+}
+
+.fx-xiao b {
+  color: var(--zao);
+  font-weight: 600;
+}
+
+.fx-zuo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 11px;
+}
+
+.fx-an {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 13.5px;
+  padding: 7px 14px;
+  border: 1px solid var(--xian);
+  background: var(--zhi);
+  color: var(--zao);
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.fx-an:hover {
+  background: var(--zhuobu);
+  border-color: var(--jinzi);
+}
+
+.fx-an[aria-pressed="true"] {
+  background: var(--zhu);
+  border-color: var(--zhu);
+  color: #fff;
+}
+
+.fx-an[aria-pressed="true"] i {
+  animation: fx-xin .45s ease;
+}
+
+@keyframes fx-xin {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+.fx-ce {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.fx-jian {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--xian);
+  background: var(--ci);
+  color: var(--zao);
+  cursor: pointer;
+  font-size: 13px;
+  transition: background-color .2s ease, transform .2s ease;
+}
+
+.fx-jian:hover {
+  background: var(--zhu);
+  color: #fff;
+  border-color: var(--zhu);
+  transform: translateY(-1px);
+}
+
+.fx-jian:disabled {
+  opacity: .35;
+  cursor: default;
+  transform: none;
+}
+
+.fx-weizhi {
+  font-size: 12px;
+  color: var(--hui);
+  font-family: "Times New Roman", serif;
+}
+
+.fx-hui {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  color: var(--hui);
+}
+
+/* 评论抽屉：从下面滑上来 */
+.fx-zhe {
+  position: fixed;
+  inset: 0;
+  background: rgba(52, 32, 26, .42);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 90;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+
+.fx-zhe.kai {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.fx-chouti {
+  width: min(720px, 100%);
+  max-height: 76vh;
+  background: var(--ci);
+  border-top: 3px solid var(--zhu);
+  transform: translateY(24px);
+  transition: transform .28s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.fx-zhe.kai .fx-chouti {
+  transform: translateY(0);
+}
+
+.fx-chouti-tou {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--xian);
+}
+
+.fx-chouti-tou h3 {
+  margin: 0;
+  font-size: 15px;
+  color: var(--zao);
+}
+
+.fx-guanbi {
+  border: 0;
+  background: none;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--hui);
+  cursor: pointer;
+}
+
+.fx-ping-lie {
+  padding: 6px 16px 10px;
+  overflow-y: auto;
+}
+
+.fx-ping {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 9px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--xian);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.fx-ping:last-child {
+  border-bottom: 0;
+}
+
+.fx-touxiang {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--zhuobu);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: var(--zao);
+  font-weight: 700;
+}
+
+.fx-ping b {
+  color: var(--zao);
+  margin-right: 6px;
+}
+
+.fx-ping i {
+  font-style: normal;
+  color: var(--hui);
+  font-size: 12px;
+  margin-left: 6px;
+}
+
+.fx-xuanpian-lie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 10px 16px 14px;
+  border-top: 1px solid var(--xian);
+  background: var(--zhi);
+}
+
+/* 分享面板：中间弹一块 */
+.fx-tan {
+  position: fixed;
+  inset: 0;
+  background: rgba(52, 32, 26, .42);
+  display: grid;
+  place-items: center;
+  z-index: 95;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease;
+}
+
+.fx-tan.kai {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.fx-tan-nei {
+  background: var(--ci);
+  border: 1px solid var(--xian);
+  border-top: 3px solid var(--zhu);
+  width: min(420px, calc(100% - 32px));
+  padding: 18px 18px 14px;
+  transform: translateY(10px);
+  transition: transform .24s ease;
+}
+
+.fx-tan.kai .fx-tan-nei {
+  transform: translateY(0);
+}
+
+.fx-tan-nei h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  color: var(--zao);
+}
+
+.fx-tan-nei p {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  color: var(--hui);
+}
+
+.fx-quxiang {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.fx-quxiang button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--xian);
+  background: var(--zhi);
+  color: var(--zao);
+  font: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color .18s ease, border-color .18s ease;
+}
+
+.fx-quxiang button:hover {
+  background: var(--zhuobu);
+  border-color: var(--jinzi);
+}
+
+/* 提示条 */
+.fx-tishi {
+  position: fixed;
+  left: 50%;
+  bottom: 42px;
+  transform: translate(-50%, 12px);
+  background: var(--zao);
+  color: var(--zhi);
+  font-size: 13px;
+  padding: 9px 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease, transform .22s ease;
+  z-index: 99;
+}
+
+.fx-tishi.kai {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 760px) {
+  .fx-tai {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fx-ce {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  .fx-ka {
+    min-height: 0;
+  }
+
+  .fx-tu {
+    aspect-ratio: 4 / 3;
+  }
+
+  .fx-quxiang {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,231 @@
+/* 加分件：一键换主题 + 手机底部导航
+   两样都由 js/zengfen.js 自己造出来，页面里不用写多余标签 */
+:root[data-zhuti="ye"] {
+  --zhi: #241a15;
+  --ci: #2c201a;
+  --zhuobu: #3a2a22;
+  --xian: #4a3529;
+  --mo: #f3e6d3;
+  --hui: #b8a08a;
+  --zhu: #d4553a;
+  --zao: #f0c9a8;
+  --jin: #e0b06a;
+  --jinzi: #d8a860;
+}
+
+html[data-zhuti="ye"] body {
+  background: var(--zhi);
+  color: var(--mo);
+}
+
+html[data-zhuti="ye"] .gonggao,
+html[data-zhuti="ye"] .pinpai,
+html[data-zhuti="ye"] .yejiao {
+  background: #2c201a;
+  color: var(--mo);
+}
+
+html[data-zhuti="ye"] .qu,
+html[data-zhuti="ye"] .xingdong,
+html[data-zhuti="ye"] .fx-ka,
+html[data-zhuti="ye"] .jx-ka,
+html[data-zhuti="ye"] .cekuai {
+  background: var(--ci);
+  border-color: var(--xian);
+}
+
+html[data-zhuti="ye"] .daohang {
+  background: #8a2b16;
+}
+
+/* 换主题的按钮：贴在右下，躲开"回到顶部" */
+.zhuti-an {
+  position: fixed;
+  right: 18px;
+  bottom: 96px;
+  z-index: 70;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--xian);
+  background: var(--ci);
+  color: var(--zao);
+  cursor: pointer;
+  font-size: 16px;
+  box-shadow: 0 3px 12px rgba(52, 32, 26, .18);
+  transition: transform .22s ease, background-color .22s ease, color .22s ease;
+}
+
+.zhuti-an:hover {
+  transform: rotate(-18deg) scale(1.06);
+  background: var(--zhu);
+  color: #fff;
+  border-color: var(--zhu);
+}
+
+/* 手机底部导航：760 以下出现，桌面上不占地方 */
+.dibu {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .dibu {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 80;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: var(--ci);
+    border-top: 1px solid var(--xian);
+    box-shadow: 0 -2px 10px rgba(52, 32, 26, .1);
+    padding: 4px 0 calc(4px + env(safe-area-inset-bottom));
+  }
+
+  .dibu a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 5px 2px;
+    font-size: 11px;
+    color: var(--hui);
+    text-decoration: none;
+  }
+
+  .dibu a i {
+    font-size: 17px;
+  }
+
+  .dibu a[aria-current="page"] {
+    color: var(--zhu);
+    font-weight: 600;
+  }
+
+  /* 手机上有底栏了，把"回到顶部"和换主题往上挪一点，别压住 */
+  .zhuti-an {
+    bottom: 74px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+  }
+
+  body {
+    padding-bottom: 58px;
+  }
+}
+
+/* ---------- 弹幕 ---------- */
+.danmu {
+  position: relative;
+  height: 96px;
+  overflow: hidden;
+  background: var(--zhi);
+  border: 1px solid var(--xian);
+  margin-bottom: 10px;
+}
+
+.danmu-ju {
+  position: absolute;
+  left: 100%;
+  white-space: nowrap;
+  font-size: 13.5px;
+  color: var(--zao);
+  background: rgba(255, 250, 232, .9);
+  border: 1px solid var(--xian);
+  padding: 3px 10px;
+  animation-name: danmu-pao;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes danmu-pao {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(-100vw - 100%)); }
+}
+
+.danmu-an {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 12.5px;
+  border: 1px solid var(--xian);
+  background: var(--ci);
+  color: var(--zao);
+  cursor: pointer;
+}
+
+.danmu-an[aria-pressed="true"] {
+  background: var(--jin);
+  border-color: var(--jinzi);
+}
+
+/* ---------- 柱状图 ---------- */
+.zhu-kuai {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--xian);
+}
+
+.zhu-ti {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--zao);
+}
+
+.zhu-ti span {
+  color: var(--hui);
+  font-size: 12px;
+  margin-left: 8px;
+}
+
+canvas.zhu {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--ci);
+  border: 1px solid var(--xian);
+}
+
+/* ---------- 摄像头 ---------- */
+.xiangji {
+  position: fixed;
+  inset: 0;
+  background: rgba(52, 32, 26, .55);
+  display: none;
+  place-items: center;
+  z-index: 96;
+}
+
+.xiangji.kai {
+  display: grid;
+}
+
+.xiangji video {
+  width: min(520px, calc(100% - 40px));
+  aspect-ratio: 4 / 3;
+  background: #000;
+  border: 2px solid var(--jin);
+}
+
+.xiangji-an {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  justify-content: center;
+}
+
+.xiangji p {
+  margin: 10px 0 0;
+  color: #f3e6d3;
+  text-align: center;
+  font-size: 12.5px;
+}
+
+@media (max-width: 760px) {
+  .danmu { height: 76px; }
+}

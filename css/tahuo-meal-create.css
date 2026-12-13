@@ -1,0 +1,236 @@
+/* ============================================================
+   菜品档案 meal.html / 写菜 create.html · 本轮新增样式
+   只给这两页用；css/style.css、css/tahuo.css 一个字没改。
+   类名统一 tahuo- 前缀，颜色和圆角沿用 style.css 的变量，
+   动效只碰 background-color / border-color / transform。
+   ============================================================ */
+
+/* ---------- 01 搜索框旁的「随机翻一道」 ---------- */
+.tahuo-suiji {
+  background: var(--zhu);
+  border-color: var(--zhu);
+  color: var(--bai);
+  white-space: nowrap;
+}
+
+.tahuo-suiji:hover {
+  background: var(--zao);
+  border-color: var(--zao);
+  color: var(--bai);
+}
+
+.tahuo-suiji:active {
+  transform: scale(0.98);
+}
+
+.tahuo-suiji:focus-visible {
+  outline: 3px solid #2b6cb0;
+  outline-offset: 2px;
+}
+
+/* 随机结果那一行：翻出来之前先摆一句提示，翻完由 js/app.js 往里写「今天吃 XX」 */
+.tahuo-suiji-jieguo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 10px;
+  padding: 8px 12px;
+  min-height: 38px;
+  border: 1px dashed var(--xian);
+  border-radius: 8px;
+  background: var(--zhi);
+  font-size: 13px;
+  color: var(--hui);
+}
+
+.tahuo-suiji-jieguo b {
+  color: var(--zao);
+  font-size: 13.5px;
+}
+
+.tahuo-suiji-jieguo .lianjieanniu {
+  margin-left: 2px;
+}
+
+/* ---------- 02 菜卡上的「拿这道菜开一桌」 ---------- */
+.tahuo-kai {
+  display: block;
+  margin: 0 12px 12px;
+  padding: 7px 10px;
+  border: 1px solid var(--xian);
+  border-radius: 7px;
+  background: var(--zhi);
+  font-size: 12.5px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--zhu);
+  transition: background-color 160ms cubic-bezier(0.2, 0.7, 0.3, 1),
+    border-color 160ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.tahuo-kai:hover {
+  background: #fbe6de;
+  border-color: var(--zhu);
+}
+
+.tahuo-kai:focus-visible {
+  outline: 3px solid #2b6cb0;
+  outline-offset: 2px;
+}
+
+/* ---------- 03 写菜页尾段：拿这道菜开一桌 ---------- */
+.tahuo-kaiyizhuo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--xian);
+  border-left: 4px solid var(--zhu);
+  border-radius: 10px;
+  background: var(--zhi);
+  padding: 14px 16px;
+}
+
+.tahuo-kaiyizhuo-wen {
+  font-size: 13.5px;
+  color: var(--mo);
+}
+
+.tahuo-kaiyizhuo-cao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.tahuo-kaiyizhuo-anniu {
+  max-width: 100%;
+  text-align: left;
+  word-break: break-word;
+}
+
+.tahuo-kaiyizhuo-bei {
+  border-top: 1px dashed var(--xian);
+  padding-top: 9px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--hui);
+}
+
+/* ---------- 04 窄屏 ---------- */
+@media (max-width: 620px) {
+  .tahuo-kaiyizhuo {
+    padding: 12px 13px;
+  }
+
+  .tahuo-kaiyizhuo-cao .anniu,
+  .tahuo-kaiyizhuo-cao .lianjieanniu {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ---------- 05 系统折起「减少动态效果」时全关 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .tahuo-suiji,
+  .tahuo-kai {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ============================================================
+   本节新增（动效）：菜卡进场与图片淡入、写菜页聚焦与生成态
+   只动 transform / opacity（图片另加 filter 去模糊），不碰线性缓动
+   ============================================================ */
+
+/* ---------- 06 菜卡：按下微倾要有过渡，不然是硬切 ---------- */
+.dx-ya-ka {
+  transition: transform var(--dx-kuai) var(--dx-jin);
+}
+
+/* 图片：容器先铺近似浅色底，图片没到也不塌；load 之后再淡入并去模糊 */
+.caipinliebiao .dx-tuwu {
+  background: #f2e9dd;
+  border-radius: 8px;
+}
+
+.caipinliebiao .dx-tuwu .caipintu {
+  opacity: 0;
+  filter: blur(8px);
+  transition: opacity 450ms var(--dx-jin), filter 450ms var(--dx-jin);
+}
+
+.caipinliebiao .dx-tuwu.dx-qingle .caipintu {
+  opacity: 1;
+  filter: blur(0);
+}
+
+/* ---------- 07 写菜页：输入框聚焦时边框与阴影 180ms 过渡 ---------- */
+.zaocaishu,
+.zaocaixuan,
+.caishuru {
+  transition: border-color 180ms var(--dx-jin),
+    box-shadow 180ms var(--dx-jin),
+    background-color 180ms var(--dx-jin);
+}
+
+.zaocaishu:focus,
+.zaocaixuan:focus,
+.caishuru:focus {
+  border-color: var(--zhu);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(160, 47, 29, 0.13);
+}
+
+/* 菜名为空时的就近提示，挂在菜名那一行下面 */
+.dx-jiucuo {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--zhu);
+}
+
+/* ---------- 08 生成态：结构已知就先摆骨架，别给白屏 ---------- */
+.dx-gujia-kuang {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid var(--xian);
+  border-radius: 10px;
+  background: var(--bai);
+}
+
+.dx-gujia-hang {
+  height: 13px;
+  border-radius: 6px;
+}
+
+.dx-gujia-hang.g2 {
+  width: 86%;
+}
+
+.dx-gujia-hang.g3 {
+  width: 58%;
+}
+
+.dx-gujia-ka {
+  height: 88px;
+  border-radius: 10px;
+}
+
+/* ---------- 09 减少动态效果 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .dx-ya-ka,
+  .zaocaishu,
+  .zaocaixuan,
+  .caishuru {
+    transition-duration: 120ms;
+  }
+
+  .caipinliebiao .dx-tuwu .caipintu {
+    filter: none;
+    transition-duration: 120ms;
+  }
+}

@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#a02f1d">
+    <meta name="description" content="饭来：请客或过年要摆一桌，菜怎么排。几个人、几凉几热几荤几素、哪道先起锅、哪道压轴，全部点选就能排出一张菜单和一份倒排的时刻表。">
+    <title>一桌菜怎么排：几凉几热、哪道先起锅｜饭来</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/zengfen.css">
+    <link rel="stylesheet" href="css/fontawesome.min.css">
+    <link rel="stylesheet" href="css/jiaohu.css">
+    <link rel="stylesheet" href="css/dongxiao.css">
+    <link rel="stylesheet" href="css/tahuo-route-services.css">
+    <link rel="stylesheet" href="css/buju.css">
+    <link rel="stylesheet" href="css/jx-fans-nian.css">
+    <link rel="stylesheet" href="css/jx-peidui.css">
+    <script src="js/caipu.js" defer></script>
+    <script src="js/yuyan.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/denglu-rukou.js"></script>
+    <link rel="stylesheet" href="css/puman.css">
+</head>
+  <body id="yemiantou" data-yemian="nianyefan">
+    <a class="tiaozhuanlianjie" href="#zhuti">跳到主要内容</a>
+    <!-- 01 顶部公告条 -->
+    <div class="gonggao">
+      <div class="rongqi gonggaonei">
+        <span class="gonggaodian" aria-hidden="true"></span>
+        <span class="gonggaochang">照片、菜名是本人记录；食材和做法是 AI 协助整理的家常参考。</span>
+        <span class="gonggaoduan">照片和菜名是本人记录，做法仅供参考。</span>
+        <a class="gonggaolianjie" href="wode.html">我的收藏 <b data-shoucang-shu>0</b> 道</a>
+      </div>
+    </div>
+    <!-- 02 品牌标识与搜索区 -->
+    <header class="pinpai yetou">
+      <div class="rongqi pinpaihang">
+        <a class="pinpaibiao" href="index.html" aria-label="饭来首页">
+          <img src="img/favicon.svg" alt="">
+          <span>饭来</span>
+        </a>
+        <form class="sousuo" action="meal.html" method="get" role="search">
+          <input type="search" name="q" placeholder="搜个菜名，比如：炸酱面" aria-label="搜索菜名">
+          <button type="submit"><svg class="anniuGuan" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.4" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M15.4 15.4 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><span>搜一下</span></button>
+        </form>
+        <div class="zhanghu">
+          <a class="anniu yetoushoucang" href="wode.html"><span>我的收藏</span><b data-shoucang-shu>0</b></a>
+          <a class="anniu zhu" href="meal.html"><i class="fa-solid fa-utensils" aria-hidden="true"></i>全部菜品</a>
+        </div>
+        <button class="daohanganniu" id="daohanganniu" type="button" aria-expanded="true" aria-controls="zhudaohang">收起导航</button>
+      </div>
+    </header>
+    <!-- 03 主导航条 -->
+    <nav class="daohang zhankai" id="zhudaohang" aria-label="主要导航">
+      <div class="rongqi daohangnei">
+        <a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i>首页</a>
+        <span class="daohangfen" aria-hidden="true"></span>
+        <a href="route.html"><i class="fa-solid fa-bowl-rice" aria-hidden="true"></i>一个人吃</a>
+        <a href="market.html"><i class="fa-solid fa-people-group" aria-hidden="true"></i>找人搭伙</a>
+        <a href="services.html" aria-current="page"><i class="fa-solid fa-list-check" aria-hidden="true"></i>摆一桌</a>
+        <span class="daohangfen" aria-hidden="true"></span>
+        <a href="meal.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i>菜谱</a>
+        <a href="create.html"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i>写一道</a>
+        <span class="daohangfen" aria-hidden="true"></span>
+        <a href="fenxiang.html"><i class="fa-solid fa-camera-retro" aria-hidden="true"></i>吃完了</a>
+        <a href="wode.html"><i class="fa-solid fa-user" aria-hidden="true"></i>我的</a>
+      </div>
+    </nav>
+    <p class="shoucangtishi" id="shoucangzhuangtai" role="status"></p>
+    <!-- 04 横幅 -->
+    <div class="rongqi bj-sv">
+      <div class="bj-sv-fengmian">
+        <section class="lunbo" aria-label="页面横幅">
+          <div class="lunbotu on pianye" style="background-image: url('img/hero-nianye.webp')">
+            <img src="img/hero-nianye.webp" alt="一桌摆满的年夜饭实拍，六道菜加一锅汤">
+            <div class="lunbowenzi">
+              <h1>一桌菜怎么排</h1>
+              <p>几个人、几凉几热、哪道先起锅、哪道压轴：在这页点完，桌子就排出来了。</p>
+            </div>
+          </div>
+        </section>
+      </div>
+      <main class="zhonglan bj-sv-zhu" id="zhuti" tabindex="-1">
+        <noscript>
+          <p class="tishiwenzi">菜照和页面链接照常看；打开浏览器的 JavaScript，就能按人数排一桌、看时刻表、算人手。</p>
+        </noscript>
+
+        <!-- 05 几个人、什么场合 -->
+        <section class="pz-kuai" id="pz-ren">
+          <div class="pz-tou">
+            <h2>几个人、什么场合</h2>
+            <p>两下点完，先出一张配方</p>
+          </div>
+          <div class="pz-xuan">
+            <div class="pz-zu">
+              <p class="pz-zu-biao">几个人吃</p>
+              <div class="jx-xuanpianzu" data-jx-ming="pzren" data-jx-biao="几个人吃">
+                <button class="jx-xuanpian" type="button" data-jx="3-4" aria-pressed="false">3–4 人</button>
+                <button class="jx-xuanpian" type="button" data-jx="5-6" aria-pressed="true">5–6 人</button>
+                <button class="jx-xuanpian" type="button" data-jx="8+" aria-pressed="false">8 人以上</button>
+              </div>
+              <p class="pz-zu-biao">什么场合</p>
+              <div class="jx-xuanpianzu" data-jx-ming="pzchang" data-jx-biao="什么场合">
+                <button class="jx-xuanpian" type="button" data-jx="家常" aria-pressed="false">家常</button>
+                <button class="jx-xuanpian" type="button" data-jx="请客" aria-pressed="true">请客</button>
+                <button class="jx-xuanpian" type="button" data-jx="过年" aria-pressed="false">过年</button>
+                <button class="jx-xuanpian" type="button" data-jx="生日" aria-pressed="false">生日</button>
+              </div>
+            </div>
+            <div class="pz-pei-kuang">
+              <p class="pz-pei-ti" id="pz-pei-ti">按 6 人 · 请客 算</p>
+              <div class="pz-pei" id="pz-pei">
+                <div class="pz-pei-x"><b>3</b><span>道凉菜</span></div>
+                <div class="pz-pei-x"><b>7</b><span>道热菜</span></div>
+                <div class="pz-pei-x"><b>4</b><span>道荤菜</span></div>
+                <div class="pz-pei-x"><b>3</b><span>道素菜</span></div>
+                <div class="pz-pei-x"><b>1</b><span>道汤</span></div>
+                <div class="pz-pei-x"><b>1</b><span>样主食</span></div>
+              </div>
+              <p class="pz-hui" id="pz-pei-hui">6 个人，13 道菜，人均 2.2 道；热菜 7 道里荤 4、素 3。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 排一桌 -->
+        <section class="pz-kuai" id="pz-paizhuo">
+          <div class="pz-tou">
+            <h2>排一桌</h2>
+            <p>凉菜先上、硬菜压轴，都写在这一行里</p>
+            <span class="pz-shu" id="pz-jishu">6 人 · 请客 · 共 13 道</span>
+          </div>
+          <div class="pz-cao">
+            <button class="anniu zhu" id="pz-pai" type="button">排一桌</button>
+            <span class="pz-bei" id="pz-pai-bei">按上面的配方排，换一套去下面点「换一桌」</span>
+          </div>
+          <div class="pz-biao" id="pz-biao">
+            <div class="pz-biao-tou" aria-hidden="true">
+              <span>类别</span><span>菜</span><span>为什么排在这</span><span>什么时候做</span>
+            </div>
+            <ol class="pz-cai" id="pz-cai"></ol>
+          </div>
+          <p class="pz-hui" id="pz-zhu-hui" hidden></p>
+        </section>
+
+        <!-- 07 上菜顺序时间轴 -->
+        <section class="pz-kuai" id="pz-shunxu">
+          <div class="pz-tou">
+            <h2>上菜顺序时间轴</h2>
+            <p>从最早起锅倒排到 19:00 开饭</p>
+          </div>
+          <p class="pz-yin" id="pz-shike-bei">点一条，上面菜单里对应的那道会亮起来。</p>
+          <ol class="pz-shike-lie" id="pz-shike"></ol>
+        </section>
+
+        <!-- 08 换一桌 -->
+        <section class="pz-kuai" id="pz-huan">
+          <div class="pz-tou">
+            <h2>换一桌</h2>
+            <p>五套轮着来，第六次回到第一套</p>
+            <span class="pz-shu" id="pz-tao-shu">第 1 套 / 共 5 套</span>
+          </div>
+          <div class="pz-cao">
+            <button class="anniu" id="pz-huan-btn" type="button">换一桌</button>
+            <div class="pz-tao" id="pz-tao">
+              <button type="button" data-tao="0" aria-pressed="true">第 1 套</button>
+              <button type="button" data-tao="1" aria-pressed="false">第 2 套</button>
+              <button type="button" data-tao="2" aria-pressed="false">第 3 套</button>
+              <button type="button" data-tao="3" aria-pressed="false">第 4 套</button>
+              <button type="button" data-tao="4" aria-pressed="false">第 5 套</button>
+            </div>
+          </div>
+          <p class="pz-hui" id="pz-huan-hui">这套压轴的是红烧肉，最后一道素菜接热菜尾巴；五套菜单的菜不重样。</p>
+        </section>
+
+        <!-- 09 一桌的成本和人手 -->
+        <section class="pz-kuai" id="pz-chengben">
+          <div class="pz-tou">
+            <h2>一桌的成本和人手</h2>
+            <p>按人头算，不算谁做哪道</p>
+          </div>
+          <div class="pz-cheng" id="pz-cheng">
+            <div class="pz-cheng-x"><b>5.4 斤</b><span>主料按生重算</span></div>
+            <div class="pz-cheng-x"><b>3 口锅</b><span>炒锅 + 蒸锅 + 汤锅</span></div>
+            <div class="pz-cheng-x"><b>3 个人</b><span>同时开火才不慌</span></div>
+            <div class="pz-cheng-x"><b>¥390</b><span>人均 ¥65，买菜钱</span></div>
+          </div>
+          <p class="pz-hui" id="pz-cheng-hui">6 个人 13 道菜，17:00 就得起锅；这桌至少要 3 个人，才能在 19:00 前上齐。</p>
+        </section>
+
+        <!-- 10 这桌缺的几个人 -->
+        <section class="pz-kuai" id="pz-peidui">
+          <div class="pz-tou">
+            <h2>这桌缺的几个人</h2>
+            <p>菜齐了，人还没齐</p>
+            <span class="pz-shu" id="pd-shu">这桌 6 人 · 还差 2 位</span>
+          </div>
+
+          <p class="pz-yin" id="pd-yin">一桌菜排好了，一个人吃没意思。先说清你今晚是什么处境，下面按同一款处境找人。</p>
+
+          <div class="pd-wen">
+            <div class="pd-zu">
+              <p class="pd-biao">今晚在哪</p>
+              <div class="jx-xuanpianzu" data-jx-ming="pdliu" data-jx-biao="今晚在哪">
+                <button class="jx-xuanpian" type="button" data-jx="留下" aria-pressed="true">留在这</button>
+                <button class="jx-xuanpian" type="button" data-jx="本地" aria-pressed="false">家就在这</button>
+                <button class="jx-xuanpian" type="button" data-jx="家人在" aria-pressed="false">家里人也在</button>
+              </div>
+            </div>
+            <div class="pd-zu">
+              <p class="pd-biao">老家离这多远</p>
+              <div class="jx-xuanpianzu" data-jx-ming="pdju" data-jx-biao="老家离这多远">
+                <button class="jx-xuanpian" type="button" data-jx="跨省" aria-pressed="true">跨省</button>
+                <button class="jx-xuanpian" type="button" data-jx="省内" aria-pressed="false">省内</button>
+                <button class="jx-xuanpian" type="button" data-jx="同城" aria-pressed="false">同城</button>
+              </div>
+            </div>
+            <div class="pd-zu">
+              <p class="pd-biao">你能干什么</p>
+              <div class="jx-xuanpianzu" data-jx-ming="pdjiao" data-jx-biao="你能干什么">
+                <button class="jx-xuanpian" type="button" data-jx="会做菜" aria-pressed="false">掌勺</button>
+                <button class="jx-xuanpian" type="button" data-jx="打下手" aria-pressed="false">打下手</button>
+                <button class="jx-xuanpian" type="button" data-jx="只负责吃" aria-pressed="true">只负责吃</button>
+              </div>
+            </div>
+            <div class="pd-zu pd-zu-ji">
+              <p class="pd-biao">你忌口什么（可多选）</p>
+              <div class="jx-xuanpianzu" data-jx-ming="pdji" data-jx-biao="忌口" data-jx-mo="duo">
+                <button class="jx-xuanpian" type="button" data-jx="香菜" aria-pressed="false">香菜</button>
+                <button class="jx-xuanpian" type="button" data-jx="动物内脏" aria-pressed="false">内脏</button>
+                <button class="jx-xuanpian" type="button" data-jx="花椒" aria-pressed="false">花椒</button>
+                <button class="jx-xuanpian" type="button" data-jx="辣椒" aria-pressed="false">辣椒</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pz-cao">
+            <button class="anniu zhu" id="pd-zhao" type="button">找同款的人</button>
+            <span class="pz-bei" id="pd-bei">按上面的处境比对 12 个人，挑出最像的 3 位。</span>
+          </div>
+
+          <div class="pd-lie" id="pd-lie" aria-live="polite"></div>
+
+          <p class="pz-hui" id="pd-zuo" hidden></p>
+        </section>
+
+        <div class="bj-sv-xingdong">
+          <section class="xingdong">
+            <div>
+              <h3>排完菜单，菜谱逐道看</h3>
+              <p>28 条家常记录，主料和步骤都在档案里。</p>
+            </div>
+            <a class="anniu" href="meal.html">进菜品档案</a>
+          </section>
+        </div>
+      </main>
+      <div class="bj-sv-fudai">
+        <aside class="zuolan">
+          <div class="cequ">
+            <h3>今天去哪一桌</h3>
+            <a class="cekuai" href="route.html">
+              <img src="img/danren-small.webp" alt="" loading="lazy">
+              <span><b>一个人</b><small>汤面和小食</small></span>
+            </a>
+            <a class="cekuai" href="market.html">
+              <img src="img/dahuo-small.webp" alt="" loading="lazy">
+              <span><b>搭伙吃</b><small>三桌按人数点</small></span>
+            </a>
+            <a class="cekuai" href="services.html">
+              <img src="img/nianye-small.webp" alt="" loading="lazy">
+              <span><b>排一桌菜</b><small>几凉几热怎么排</small></span>
+            </a>
+            <a class="cekuai" href="meal.html">
+              <img src="img/lazy-stew-small.webp" alt="" loading="lazy">
+              <span><b>菜品档案</b><small>28 条全部记录</small></span>
+            </a>
+          </div>
+          <div class="cequ">
+            <h3>按菜型找</h3>
+            <div class="biaoqian">
+              <a href="meal.html?type=mianshi">面食</a>
+              <a href="meal.html?type=danren">一个人</a>
+              <a href="meal.html?type=dahuo">搭伙吃</a>
+              <a href="meal.html?type=nianyefan">年夜饭</a>
+            </div>
+          </div>
+        </aside>
+        <aside class="youlan">
+          <div class="cequ">
+            <h3>排桌的三条老规矩</h3>
+            <ol class="paihang">
+              <li>凉菜先上，人没坐齐也有东西夹</li>
+              <li>硬菜压轴，前面别把口味吃满</li>
+              <li>素菜最后炒，出锅就得上桌</li>
+            </ol>
+          </div>
+          <div class="cequ">
+            <h3>先说清楚</h3>
+            <p>人数、凉热荤素的配比和时刻表是按家常做法估的，不是哪家的原菜单。菜名和照片来自本人记录，做法是参考。</p>
+            <p style="margin-top:8px"><a href="meal.html">去档案逐道看 →</a></p>
+          </div>
+          <div class="cequ">
+            <h3>站外参考</h3>
+            <p><span class="pm-wai">下厨房 · 菜谱交流</span></p>
+            <p><span class="pm-wai">中国营养学会 · 膳食指南</span></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <!-- 底部信息区 -->
+    <footer class="yewei">
+      <div class="rongqi">
+        <div class="yeweilie">
+          <div class="yeweizhu">
+            <h4>关于本站</h4>
+            <p>饭来：把手机里 28 条家常菜实拍按饭桌归档。照片和菜名是本人记录，食材用量和做法是 AI 协助整理的家常参考，不是当年的原配方。</p>
+          </div>
+          <div class="yeweifenzu">
+            <h4>快速导航</h4>
+            <ul>
+              <li><a href="index.html">首页</a></li>
+              <li><a href="route.html">一个人吃</a></li>
+              <li><a href="market.html">找人搭伙</a></li>
+              <li><a href="services.html">摆一桌</a></li>
+            </ul>
+          </div>
+          <div class="yeweifenzu">
+            <h4>菜品与收藏</h4>
+            <ul>
+              <li><a href="meal.html">菜谱</a></li>
+              <li><a href="meal.html?type=mianshi">面食整理</a></li>
+              <li><a href="wode.html">我的收藏</a></li>
+              <li><a href="#yemiantou">回到页首</a></li>
+            </ul>
+          </div>
+          <div class="yeweifenzu">
+            <h4>站外参考</h4>
+            <ul>
+              <li><span class="pm-wai">下厨房</span></li>
+              <li><span class="pm-wai">中国营养学会</span></li>
+              <li>本站照片与视频均为本地文件</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <div class="banquan">
+      <div class="rongqi">© 2026 饭来 ｜ 课程作业页面，实拍照片与菜名来自本人记录</div>
+    </div>
+    <button class="huiDingBu" id="huidingbu" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 19V5M12 5l-6 6M12 5l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+    <dialog class="caipintanchuang" id="caipintanchuang" aria-labelledby="tanchuangbiaoti">
+      <div class="tanchuanglan">
+        <h2 id="tanchuangbiaoti"></h2>
+        <div class="tanchuanganniu">
+          <button type="button" class="shoucanganniu" id="tanchuangshoucang" aria-pressed="false">收藏这道</button>
+          <button class="tanchuangguanbi" id="tanchuangguanbi" type="button" autofocus>关闭</button>
+        </div>
+        <p class="shoucangtishi" id="tanchuangtishi" role="status" hidden></p>
+      </div>
+      <div class="tanchuangzhengwen">
+        <div class="tanchuangtulan">
+          <img id="tanchuangtu" src="img/chef-table.webp" alt="" hidden>
+          <p id="tanchuangtucuowu" class="tishiwenzi" role="status" hidden>这张菜照没加载出来，右边的参考做法还能看。</p>
+        </div>
+        <div class="tanchuangneirong">
+          <p class="zuofashuoming">照片、菜名是实拍记录；下方用量和做法是 AI 协助整理的参考，非本人原配方。</p>
+          <div class="zuofakuang" id="tanchuangzuofa"></div>
+        </div>
+      </div>
+    </dialog>
+    <!-- 15 悬浮侧栏：宽屏贴在右边，窄屏交给底部回顶按钮 -->
+    <aside class="xuance" aria-label="快捷跳转">
+      <a href="#zhuti">正文</a>
+      <a href="meal.html">找菜</a>
+      <a href="wode.html">收藏</a>
+    </aside>
+    <script src="js/dongxiao.js" defer></script>
+    <script src="js/jiaohu.js" defer></script>
+    <script src="js/jx-fans-nian.js" defer></script>
+    <script src="data/peidui.js" defer></script>
+    <script src="js/jx-peidui.js" defer></script>
+      <script src="js/zengfen.js" defer></script>
+  </body>
+</html>

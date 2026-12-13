@@ -1,0 +1,1185 @@
+/* ============================================================
+   jx-fans.css —— 分享页（fenxiang.html）一屏一张 + 我的页（wode.html）成就
+   颜色全部取 style.css 的变量，不新写色值。
+   前缀：
+     .jx-fx-*  顶部话题与进度
+     .jx-lu*   一屏一张的竖槽
+     .jx-ka*   卡片本体（背景图 + 左下文字 + 右侧互动）
+     .jx-hd    右侧互动按钮（赞 / 评论 / 分享）
+     .jx-ping* 评论抽屉（底部滑上来，只有预设短评）
+     .jx-fen*  分享面板（四项）
+     .jx-shu-ju / .jx-xun* / .jx-shan*  我的页的大数字、徽章、条形图
+   ============================================================ */
+
+/* ---------- 0. 页面骨架：把卡片流顶上去，不留大片空白 ---------- */
+.jx-qu-liu {
+  padding: 0;
+  margin: 0 0 14px;
+  background: transparent;
+  border: 0;
+}
+
+/* ============================================================
+   一、顶部：当前话题 + 卡主角 + 进度 + 话题按钮
+   ============================================================ */
+.jx-fx-tou {
+  margin: 0 0 12px;
+  padding: 13px 16px 12px;
+  background: var(--ci);
+  border: 1px solid var(--xian);
+  border-top: 3px solid var(--zhu);
+  border-radius: 3px 16px 3px 16px;
+}
+
+.jx-fx-ding {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px 18px;
+}
+
+.jx-fx-zuo {
+  min-width: 0;
+}
+
+.jx-fx-tou h1 {
+  margin: 0;
+  font-family: "STKaiti", "KaiTi", serif;
+  font-size: 25px;
+  line-height: 1.25;
+  color: var(--zao);
+}
+
+.jx-fx-zhu {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--hui);
+}
+
+.jx-fx-zhu b {
+  color: var(--zhu);
+  font-weight: 600;
+}
+
+.jx-fx-ji {
+  display: grid;
+  gap: 2px;
+  justify-items: end;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--hui);
+  text-align: right;
+}
+
+.jx-fx-ji #fxJindu {
+  padding: 3px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--zao);
+  background: rgba(168, 129, 60, .14);
+  border-radius: 999px;
+}
+
+/* 话题按钮：点一个只留下那一类 */
+.jx-shai {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 0;
+}
+
+.jx-shai button {
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--mo);
+  background: var(--bai);
+  border: 1.5px solid var(--xian);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .14s ease;
+}
+
+.jx-shai button b {
+  margin-left: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  opacity: .7;
+}
+
+.jx-shai button:hover {
+  border-color: rgba(160, 47, 29, .45);
+  transform: translateY(-1px);
+}
+
+.jx-shai button:focus-visible {
+  outline: 2px solid var(--zhu);
+  outline-offset: 2px;
+}
+
+.jx-shai button[aria-pressed="true"] {
+  color: #fff6ea;
+  background: var(--zhu);
+  border-color: var(--zhu);
+  font-weight: 600;
+}
+
+.jx-shai button[aria-pressed="true"] b {
+  opacity: .85;
+}
+
+/* ============================================================
+   二、一屏一张的竖槽
+   ============================================================ */
+.jx-lu-wei {
+  position: relative;
+}
+
+.jx-lu {
+  position: relative;
+  height: min(72vh, 620px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  background: #2a1710;
+  border: 1px solid rgba(52, 32, 26, .35);
+  border-radius: 3px 18px 3px 18px;
+  box-shadow: 0 10px 26px rgba(88, 34, 18, .16);
+}
+
+.jx-lu::-webkit-scrollbar {
+  display: none;
+}
+
+.jx-lu:focus-visible {
+  outline: 2px solid var(--zhu);
+  outline-offset: 3px;
+}
+
+/* 右侧上下键：贴卡片右上角，不压文字，也不和下面的互动条抢位置 */
+.jx-lu-an {
+  position: absolute;
+  top: 12px;
+  right: 10px;
+  z-index: 4;
+  display: grid;
+  gap: 7px;
+}
+
+.jx-lu-an-b {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 34px;
+  padding: 0;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1;
+  color: #fff6ea;
+  background: rgba(26, 13, 7, .52);
+  border: 1px solid rgba(255, 246, 234, .32);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color .16s ease, transform .14s ease;
+}
+
+.jx-lu-an-b:hover {
+  background: var(--zhu);
+  transform: translateY(-1px);
+}
+
+.jx-lu-an-b:focus-visible {
+  outline: 2px solid var(--jin);
+  outline-offset: 2px;
+}
+
+/* ---------- 卡片 ---------- */
+.jx-ka {
+  position: relative;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  color: #fff6ea;
+  background: #3a2118;
+  isolation: isolate;
+}
+
+.jx-ka + .jx-ka {
+  border-top: 1px solid rgba(255, 246, 234, .14);
+}
+
+.jx-ka-tu {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.jx-ka-zhe {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, rgba(26, 13, 7, .95) 0%, rgba(26, 13, 7, .74) 36%, rgba(26, 13, 7, .2) 64%, rgba(26, 13, 7, .04) 100%);
+}
+
+/* 卡内三张小图：点一下换主图 */
+.jx-ka-tiao {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+}
+
+.jx-ka-tiao button {
+  width: 46px;
+  height: 34px;
+  padding: 0;
+  overflow: hidden;
+  background: none;
+  border: 1.5px solid rgba(255, 246, 234, .45);
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: .72;
+  transition: opacity .16s ease, border-color .16s ease, transform .14s ease;
+}
+
+.jx-ka-tiao button[aria-pressed="true"] {
+  opacity: 1;
+  border-color: var(--jin);
+  transform: translateY(-1px);
+}
+
+.jx-ka-tiao button:focus-visible {
+  outline: 2px solid var(--jin);
+  outline-offset: 2px;
+}
+
+.jx-ka-tiao img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 左下文字块 */
+.jx-ka-wen {
+  position: absolute;
+  left: 0;
+  right: 68px;
+  bottom: 0;
+  display: grid;
+  gap: 6px;
+  align-content: end;
+  max-height: 84%;
+  overflow: hidden;
+  padding: 14px 12px 16px;
+}
+
+.jx-ka-di {
+  font-size: 12px;
+  letter-spacing: .03em;
+  color: rgba(255, 246, 234, .74);
+}
+
+.jx-ka-cai {
+  margin: 0;
+  font-family: "STKaiti", "KaiTi", serif;
+  font-size: 26px;
+  line-height: 1.2;
+  color: #fff6ea;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .45);
+}
+
+.jx-ka-zuo {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(255, 246, 234, .9);
+}
+
+.jx-ka-zuo b {
+  color: var(--jin);
+  font-weight: 700;
+}
+
+/* 同桌都有谁 */
+.jx-ka-ren {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  margin: 1px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jx-ka-ren li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px 2px 2px;
+  font-size: 12px;
+  color: rgba(255, 246, 234, .92);
+  background: rgba(255, 246, 234, .12);
+  border: 1px solid rgba(255, 246, 234, .18);
+  border-radius: 999px;
+}
+
+.jx-ka-ren img {
+  width: 21px;
+  height: 21px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #5b4638;
+}
+
+.jx-ka-ren .jx-ka-zuozhe {
+  color: var(--jin);
+  border-color: rgba(247, 214, 141, .5);
+}
+
+.jx-ka-hua {
+  margin: 1px 0 0;
+  font-size: 13px;
+  line-height: 1.62;
+  color: #ffe9cd;
+}
+
+.jx-ka-hua::before { content: "“"; }
+.jx-ka-hua::after { content: "”"; }
+
+/* 底部小字：谁参加了 · 做了什么 · 几点散场 */
+.jx-ka-jiao {
+  margin: 2px 0 0;
+  padding-top: 6px;
+  font-size: 11.8px;
+  line-height: 1.6;
+  color: rgba(255, 246, 234, .72);
+  border-top: 1px solid rgba(255, 246, 234, .16);
+}
+
+.jx-ka-jiao b {
+  color: var(--jin);
+  font-weight: 600;
+}
+
+/* 卡上露最新两条评论 */
+.jx-ka-ping {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  max-height: 58px;
+  overflow-y: auto;
+  list-style: none;
+  font-size: 11.8px;
+  line-height: 1.5;
+  color: rgba(255, 246, 234, .82);
+  scrollbar-width: thin;
+}
+
+.jx-ka-ping:empty {
+  display: none;
+}
+
+.jx-ka-ping li b {
+  color: var(--jin);
+  font-weight: 600;
+}
+
+.jx-ka-ping li time {
+  margin-left: 6px;
+  color: rgba(255, 246, 234, .48);
+}
+
+/* 右侧互动条：赞 / 评论 / 分享 */
+.jx-ka-an {
+  position: absolute;
+  right: 8px;
+  bottom: 22px;
+  z-index: 3;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.jx-hd {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  width: 54px;
+  padding: 6px 0;
+  font: inherit;
+  font-size: 11px;
+  color: #fff6ea;
+  background: rgba(26, 13, 7, .4);
+  border: 1px solid rgba(255, 246, 234, .22);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform .14s ease, background-color .16s ease, border-color .16s ease;
+}
+
+.jx-hd:hover {
+  background: rgba(160, 47, 29, .58);
+  border-color: rgba(255, 246, 234, .5);
+  transform: translateY(-1px);
+}
+
+.jx-hd:focus-visible {
+  outline: 2px solid var(--jin);
+  outline-offset: 2px;
+}
+
+.jx-hd svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.jx-hd b {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.jx-hd[aria-pressed="true"] {
+  background: var(--zhu);
+  border-color: rgba(255, 246, 234, .55);
+}
+
+/* 点了赞：心变红、填实 */
+.jx-hd[data-hd="zan"][aria-pressed="true"] {
+  color: #ff6b5a;
+  background: rgba(26, 13, 7, .55);
+}
+
+.jx-hd[data-hd="zan"][aria-pressed="true"] svg {
+  fill: #ff6b5a;
+  stroke: #ff6b5a;
+}
+
+.jx-tan {
+  animation: jx-hd-tan .34s ease;
+}
+
+@keyframes jx-hd-tan {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.24); }
+  100% { transform: scale(1); }
+}
+
+/* 换卡时的过渡：文字从下往上浮，图淡入 */
+.jx-ka.ru .jx-ka-wen {
+  animation: fx-wen .38s ease both;
+}
+
+.jx-ka.ru .jx-ka-tu {
+  animation: fx-tu .5s ease both;
+}
+
+@keyframes fx-wen {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes fx-tu {
+  0% { opacity: .55; transform: scale(1.04); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* 空态：这一类今天没人吃 */
+.jx-ka-kong {
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  padding: 24px;
+  text-align: center;
+  font-size: 14px;
+  color: rgba(255, 246, 234, .8);
+}
+
+/* ============================================================
+   三、评论抽屉：从底部滑上来
+   ============================================================ */
+.jx-ping {
+  width: min(560px, 100vw);
+  max-height: min(80vh, 640px);
+  margin: auto auto 0;
+  padding: 0;
+  overflow: hidden;
+  color: var(--mo);
+  background: var(--ci);
+  border: 1px solid var(--xian);
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -14px 40px rgba(52, 32, 26, .32);
+}
+
+.jx-ping[open] {
+  animation: fx-shang .28s cubic-bezier(.22, .68, .32, 1) both;
+}
+
+.jx-ping.zou[open] {
+  animation: fx-xia .2s ease forwards;
+}
+
+@keyframes fx-shang {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes fx-xia {
+  from { transform: translateY(0); }
+  to { transform: translateY(100%); }
+}
+
+.jx-ping::backdrop {
+  background: rgba(26, 13, 7, .52);
+}
+
+.jx-ping-tou {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px 10px;
+  border-bottom: 1px solid var(--xian);
+}
+
+.jx-ping-tou h3 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--zao);
+}
+
+.jx-ping-tou h3 span {
+  color: var(--mo);
+}
+
+.jx-ping-tou small {
+  font-size: 12px;
+  color: var(--hui);
+}
+
+.jx-ping-guan {
+  margin-left: auto;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--hui);
+  background: transparent;
+  border: 1px solid var(--xian);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.jx-ping-guan:hover {
+  color: var(--zhu);
+  border-color: var(--zhu);
+}
+
+.jx-ping-nei {
+  max-height: min(56vh, 420px);
+  overflow-y: auto;
+  padding: 12px 16px 14px;
+}
+
+.jx-ping-biao {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: .06em;
+  color: var(--hui);
+}
+
+.jx-ping-lie {
+  display: grid;
+  gap: 7px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.jx-ping-lie li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  background: rgba(168, 129, 60, .1);
+  border-radius: 9px;
+}
+
+.jx-ping-lie .fx-av {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+  color: #fff6ea;
+  background: var(--zhu);
+  border-radius: 50%;
+}
+
+.jx-ping-lie .fx-lie-wen {
+  min-width: 0;
+}
+
+.jx-ping-lie b {
+  display: block;
+  font-size: 12px;
+  color: var(--zao);
+}
+
+.jx-ping-lie time {
+  margin-left: 8px;
+  font-size: 11px;
+  color: var(--hui);
+}
+
+.jx-ping-lie li.xin {
+  background: rgba(179, 53, 29, .14);
+  animation: fx-xin .9s ease 1;
+}
+
+@keyframes fx-xin {
+  0% { box-shadow: 0 0 0 0 rgba(179, 53, 29, .45); }
+  100% { box-shadow: 0 0 0 12px rgba(179, 53, 29, 0); }
+}
+
+/* 预设短评芯片：点一句就发，不用打字 */
+.fx-xuanpianzu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.fx-xuanpian {
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--mo);
+  background: var(--bai);
+  border: 1.5px solid var(--xian);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform .14s ease, border-color .16s ease, background-color .16s ease, color .16s ease;
+}
+
+.fx-xuanpian:hover {
+  border-color: rgba(160, 47, 29, .5);
+  transform: translateY(-1px);
+}
+
+.fx-xuanpian:focus-visible {
+  outline: 2px solid var(--zhu);
+  outline-offset: 2px;
+}
+
+.fx-xuanpian:active {
+  background: var(--zhu);
+  color: #fff6ea;
+}
+
+.jx-ping-di {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px 14px;
+  font-size: 12.5px;
+  color: var(--hui);
+  border-top: 1px solid var(--xian);
+}
+
+/* ============================================================
+   四、分享面板：四项都可点，点完给一句结果
+   ============================================================ */
+.jx-fen {
+  width: min(460px, 100vw - 20px);
+  margin: auto auto 0;
+  padding: 0;
+  color: var(--mo);
+  background: var(--ci);
+  border: 1px solid var(--xian);
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -14px 40px rgba(52, 32, 26, .32);
+}
+
+.jx-fen[open] {
+  animation: fx-shang .26s cubic-bezier(.22, .68, .32, 1) both;
+}
+
+.jx-fen.zou[open] {
+  animation: fx-xia .18s ease forwards;
+}
+
+.jx-fen::backdrop {
+  background: rgba(26, 13, 7, .52);
+}
+
+.jx-fen-tou {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px 8px;
+}
+
+.jx-fen-tou h3 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--zao);
+}
+
+.jx-fen-tou button {
+  margin-left: auto;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--hui);
+  background: transparent;
+  border: 1px solid var(--xian);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.jx-fen-tou button:hover {
+  color: var(--zhu);
+  border-color: var(--zhu);
+}
+
+.jx-fen-shui {
+  margin: 0 16px 10px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--mo);
+  background: rgba(168, 129, 60, .12);
+  border-left: 3px solid var(--jinzi);
+  border-radius: 3px 8px 8px 3px;
+}
+
+.jx-fen-shui b {
+  color: var(--zao);
+}
+
+.jx-fen-pai {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0 16px 10px;
+}
+
+.jx-fen-pai button {
+  display: grid;
+  gap: 2px;
+  padding: 11px 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--zao);
+  text-align: left;
+  background: var(--bai);
+  border: 1.5px solid var(--xian);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color .16s ease, background-color .16s ease, transform .14s ease;
+}
+
+.jx-fen-pai button small {
+  font-size: 11.5px;
+  color: var(--hui);
+}
+
+.jx-fen-pai button:hover {
+  background: #fff8ec;
+  border-color: rgba(160, 47, 29, .5);
+  transform: translateY(-1px);
+}
+
+.jx-fen-pai button:focus-visible {
+  outline: 2px solid var(--zhu);
+  outline-offset: 2px;
+}
+
+.jx-fen-jie {
+  margin: 0;
+  padding: 9px 16px 14px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--hui);
+  border-top: 1px solid var(--xian);
+}
+
+.jx-fen-jie.on {
+  color: var(--zao);
+  font-weight: 600;
+}
+
+/* ============================================================
+   五、提示条
+   ============================================================ */
+.jx-tips {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  z-index: 90;
+  max-width: calc(100vw - 32px);
+  padding: 9px 18px;
+  font-size: 13px;
+  text-align: center;
+  color: #fff6ea;
+  background: rgba(52, 32, 26, .93);
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition: opacity .22s ease, transform .22s ease;
+}
+
+.jx-tips.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ============================================================
+   六、这一页的数据存在哪（三小块）
+   ============================================================ */
+.jx-fx-san {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jx-fx-san li {
+  padding: 10px 12px;
+  background: var(--bai);
+  border: 1px solid var(--xian);
+  border-radius: 3px 12px 3px 12px;
+}
+
+.jx-fx-san b {
+  display: block;
+  font-size: 13px;
+  color: var(--zhu);
+  font-family: Consolas, "Courier New", monospace;
+}
+
+.jx-fx-san span {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--hui);
+}
+
+/* ============================================================
+   七、我的页：四个大数字 / 徽章 / 条形图（wode.html 共用）
+   ============================================================ */
+.jx-shu-ju {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 18px;
+}
+
+.jx-shu-kuai {
+  padding: 12px 12px 11px;
+  background: #fff8ec;
+  border: 1px solid var(--xian);
+  border-radius: 3px 12px 3px 12px;
+}
+
+.jx-shu-kuai b {
+  display: block;
+  font-family: "STKaiti", "KaiTi", serif;
+  font-size: 28px;
+  line-height: 1.1;
+  color: var(--zhu);
+}
+
+.jx-shu-kuai span {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--hui);
+}
+
+.jx-xun-qiang {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+  gap: 10px;
+}
+
+.jx-xun {
+  position: relative;
+  padding: 12px 12px 11px;
+  background: var(--bai);
+  border: 1px solid var(--xian);
+  border-radius: 3px 14px 3px 14px;
+  transition: border-color .16s ease, transform .16s ease;
+}
+
+.jx-xun:hover {
+  border-color: rgba(160, 47, 29, .45);
+  transform: translateY(-1px);
+}
+
+.jx-xun-ti {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0 0 2px;
+  font-size: 14.5px;
+  color: var(--zao);
+}
+
+.jx-xun-ti em {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--jinzi);
+}
+
+.jx-xun-men {
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--hui);
+}
+
+.jx-xun-tiao {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(168, 129, 60, .16);
+}
+
+.jx-xun-tiao i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--jinzi), var(--zhu));
+  transition: width .5s ease;
+}
+
+.jx-xun-shu {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  font-size: 11.5px;
+  color: var(--hui);
+}
+
+.jx-xun.dao {
+  background: #fff8ec;
+  border-color: rgba(168, 129, 60, .5);
+}
+
+.jx-xun.dao .jx-xun-tiao i {
+  background: var(--ye);
+}
+
+.jx-xun.dao .jx-xun-shu b {
+  color: var(--ye);
+}
+
+.jx-xun-dian {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--xian);
+}
+
+.jx-xun.dao .jx-xun-dian {
+  background: var(--ye);
+  box-shadow: 0 0 0 3px rgba(55, 85, 65, .18);
+}
+
+.jx-shan {
+  display: grid;
+  gap: 14px;
+}
+
+.jx-shan-zu {
+  padding: 12px 14px;
+  background: var(--bai);
+  border: 1px solid var(--xian);
+  border-radius: 3px 14px 3px 14px;
+}
+
+.jx-shan-zu h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  color: var(--zao);
+}
+
+.jx-shan-zu h3 small {
+  margin-left: 6px;
+  font-family: "Microsoft YaHei", sans-serif;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--hui);
+}
+
+.jx-tiao-hang {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  cursor: default;
+}
+
+.jx-tiao-ming {
+  overflow: hidden;
+  font-size: 12.5px;
+  color: var(--mo);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jx-tiao-cao {
+  position: relative;
+  height: 16px;
+  border-radius: 3px;
+  background: rgba(168, 129, 60, .12);
+}
+
+.jx-tiao-cao i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 4px;
+  padding-right: 6px;
+  font-style: normal;
+  background: linear-gradient(90deg, rgba(168, 129, 60, .55), var(--zhu));
+  border-radius: 3px;
+  transition: width .45s ease;
+}
+
+.jx-tiao-cao i b {
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff6ea;
+  opacity: 0;
+  transition: opacity .16s ease;
+}
+
+.jx-tiao-hang:hover .jx-tiao-cao i b {
+  opacity: 1;
+}
+
+/* ============================================================
+   八、窄屏：一屏还是一张，字号和按钮都收一点
+   ============================================================ */
+@media (max-width: 760px) {
+  .jx-fx-tou {
+    padding: 11px 13px 10px;
+  }
+
+  .jx-fx-tou h1 {
+    font-size: 21px;
+  }
+
+  .jx-fx-ji {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .jx-lu {
+    height: min(68vh, 560px);
+  }
+
+  .jx-ka-wen {
+    right: 62px;
+    padding: 11px 11px 13px;
+  }
+
+  .jx-ka-cai {
+    font-size: 22px;
+  }
+
+  .jx-ka-hua {
+    font-size: 12.5px;
+  }
+
+  .jx-ka-an {
+    right: 6px;
+    bottom: 16px;
+    gap: 8px;
+  }
+
+  .jx-hd {
+    width: 48px;
+  }
+
+  .jx-fx-san,
+  .jx-shu-ju {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .jx-ping,
+  .jx-fen {
+    width: 100vw;
+    border-radius: 14px 14px 0 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .jx-ka-ren li {
+    font-size: 11.5px;
+  }
+
+  .jx-ka-jiao {
+    font-size: 11.2px;
+  }
+
+  .jx-lu-an-b {
+    width: 34px;
+    height: 32px;
+  }
+
+  .jx-tiao-hang {
+    grid-template-columns: 54px minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jx-lu {
+    scroll-behavior: auto;
+  }
+
+  .jx-ka.ru .jx-ka-wen,
+  .jx-ka.ru .jx-ka-tu,
+  .jx-ping[open],
+  .jx-fen[open],
+  .jx-hd,
+  .jx-tan,
+  .jx-tips,
+  .jx-xun-tiao i {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,281 @@
+/* ============================================================
+   jx-danren.css —— route.html（一个人吃）专用版式与四块可点模块
+   只给这一页用；类名统一 dr- 前缀。
+   颜色一律取 style.css 的变量（--zhu / --zao / --ci / --zhi /
+   --bai / --xian / --mo / --hui / --jinzi），不新增色值。
+   ============================================================ */
+
+/* ---------- 01 四块：2×2 等宽，间距一致 ---------- */
+.bj-rt .dr-si {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0 0 24px;
+}
+
+.bj-rt .dr-si .dr-kuai {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 16px 18px 18px;
+  background: var(--ci);
+  border: 1px solid var(--xian);
+  border-radius: 12px 2px 12px 2px;
+}
+
+/* 卡片里的标题行：和右栏表格、时间轴卡同一套边距 */
+.bj-rt .dr-si .qutou {
+  display: block;
+  border-bottom: 1px solid var(--xian);
+  padding-bottom: 8px;
+  margin-bottom: 0;
+}
+
+.bj-rt .dr-si .qutou h2 {
+  font-size: 19px;
+}
+
+.bj-rt .dr-si .qutou p {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--hui);
+}
+
+/* ---------- 02 芯片行 ---------- */
+.dr-kuai .jx-xuanpianzu {
+  gap: 8px;
+}
+
+.dr-kuai .jx-xuanpian {
+  padding: 7px 13px;
+  font-size: 13px;
+}
+
+/* ---------- 03 结果区：三段文字，撑满卡片剩下的高度 ---------- */
+.dr-jieguo {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  padding: 12px 14px 13px;
+  background: var(--bai);
+  border: 1px dashed var(--xian);
+  border-radius: 8px;
+}
+
+.dr-biao {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--zao);
+  line-height: 1.5;
+}
+
+.dr-biao small {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--hui);
+}
+
+.dr-liebiao {
+  list-style: none;
+  display: grid;
+  gap: 7px;
+}
+
+.dr-liebiao li {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--mo);
+  padding-left: 10px;
+  border-left: 2px solid var(--xian);
+}
+
+.dr-miao {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--hui);
+}
+
+.dr-liebiao b {
+  color: var(--zhu);
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+/* ---------- 04 一口锅：菜名当按钮，点一道看做法 ---------- */
+.dr-cai {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.dr-cai-btn {
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.2;
+  padding: 6px 11px;
+  color: var(--mo);
+  background: var(--ci);
+  border: 1.5px solid var(--xian);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color .16s ease, background-color .16s ease, color .16s ease;
+}
+
+.dr-cai-btn:hover {
+  border-color: var(--zhu);
+  color: var(--zhu);
+}
+
+.dr-cai-btn:focus-visible {
+  outline: 2px solid var(--zhu);
+  outline-offset: 2px;
+}
+
+.dr-cai-btn[aria-pressed="true"] {
+  background: var(--zhu);
+  border-color: var(--zhu);
+  color: var(--ci);
+  font-weight: 600;
+}
+
+.dr-zuofa {
+  border-top: 1px dashed var(--xian);
+  padding-top: 9px;
+}
+
+.dr-zuofa h3 {
+  font-size: 15px;
+  color: var(--zao);
+  margin-bottom: 5px;
+}
+
+.dr-zuofa ol {
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--mo);
+}
+
+.dr-zuofa ol li + li {
+  margin-top: 2px;
+}
+
+/* 一句提醒：做法下面的坑 */
+.dr-ti {
+  margin-top: 8px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--hui);
+  background: var(--zhi);
+  border-radius: 6px;
+}
+
+/* 十五分钟那块的三步顺序 */
+.dr-buz {
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--mo);
+}
+
+/* ---------- 05 好好吃：三条可以展开 ---------- */
+.dr-hao-biao {
+  display: grid;
+  gap: 9px;
+}
+
+.dr-hao-xiang {
+  padding: 10px 12px 11px;
+  background: var(--bai);
+  border: 1px solid var(--xian);
+  border-radius: 8px;
+}
+
+.dr-hao-ti {
+  display: block;
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: left;
+  color: var(--zao);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.dr-hao-ti::after {
+  content: "▸";
+  float: right;
+  color: var(--zhu);
+  transition: transform .18s ease;
+}
+
+.dr-hao-kai .dr-hao-ti::after {
+  transform: rotate(90deg);
+}
+
+.dr-hao-ti:focus-visible {
+  outline: 2px solid var(--zhu);
+  outline-offset: 3px;
+}
+
+.dr-hao-zuo {
+  margin-top: 5px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--mo);
+}
+
+.dr-hao-wei {
+  display: none;
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--xian);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--hui);
+}
+
+.dr-hao-kai .dr-hao-wei {
+  display: block;
+}
+
+/* ---------- 06 窄屏：单列，四块竖着排 ---------- */
+@media (max-width: 900px) {
+  .bj-rt .dr-si {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 420px) {
+  .bj-rt .dr-si .dr-kuai {
+    padding: 14px 14px 15px;
+  }
+
+  .dr-kuai .jx-xuanpian {
+    padding: 6px 11px;
+    font-size: 12.5px;
+  }
+
+  .dr-jieguo {
+    padding: 11px 12px;
+  }
+}
+
+/* ---------- 07 减少动效 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .dr-cai-btn,
+  .dr-hao-ti::after {
+    transition: none;
+  }
+}

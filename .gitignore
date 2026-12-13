@@ -1,0 +1,20 @@
+# 作业产物，不开源
+*.doc
+*.docx
+*.pdf
+*报告*
+
+# 视频素材（体积大，非源码）
+video/
+*.mp4
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# 日志与临时文件
+*.log
+*.tmp

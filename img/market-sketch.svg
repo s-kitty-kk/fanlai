@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650">
+<rect width="1200" height="650" fill="#dce8de"/><path d="M0 478h1200v172H0z" fill="#b7c7b9"/><path d="M0 525h1200" stroke="#f7f6ef" stroke-width="12" stroke-dasharray="38 25"/>
+<path d="M180 220h830v280H180z" fill="#f8f2df"/><path d="M145 215 230 92h730l85 123z" fill="#154d45"/><path d="M220 215h760v62H220z" fill="#d6a83e"/>
+<path d="M250 278v222M435 278v222M620 278v222M805 278v222" stroke="#d7cec0" stroke-width="8"/>
+<rect x="230" y="315" width="172" height="115" rx="5" fill="#f0f7ed"/><rect x="448" y="315" width="150" height="115" rx="5" fill="#f0f7ed"/><rect x="635" y="315" width="148" height="115" rx="5" fill="#f0f7ed"/><rect x="820" y="315" width="135" height="115" rx="5" fill="#f0f7ed"/>
+<circle cx="295" cy="372" r="31" fill="#91aa4b"/><circle cx="352" cy="378" r="26" fill="#d36b45"/><circle cx="497" cy="370" r="28" fill="#d9b84a"/><circle cx="550" cy="380" r="25" fill="#6c9953"/><circle cx="683" cy="374" r="30" fill="#df864d"/><circle cx="740" cy="376" r="24" fill="#7c9a4f"/>
+<path d="M270 450h90M475 450h95M655 450h95M840 450h75" stroke="#154d45" stroke-width="6" stroke-linecap="round"/>
+<text x="600" y="578" text-anchor="middle" fill="#173e38" font-family="sans-serif" font-size="28">原型示意图 · 非实地照片</text></svg>

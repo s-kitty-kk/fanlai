@@ -1,0 +1,157 @@
+/* 今晚吃什么转盘 · route.html（一个人吃）
+   圆形是这东西本身的样子，不是套了个圆角卡片：
+   扇区、指针、中心按钮都在一个正方形容器里，跟着容器宽度等比缩。 */
+
+.zt-tai {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 30px;
+  align-items: center;
+  padding: 6px 0 4px;
+}
+
+/* 方形容器：转盘多大，这块就多大，窄屏跟着缩 */
+.zt-hua {
+  position: relative;
+  width: min(360px, 100%);
+  aspect-ratio: 1 / 1;
+}
+
+#zt-pan {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 顶部指针：压住盘沿，尖朝下 */
+.zt-zhi {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 19px solid var(--zao);
+  filter: drop-shadow(0 2px 3px rgba(52, 32, 26, .3));
+  pointer-events: none;
+}
+
+/* 中心那颗「转」：圆的，因为它在圆盘正中间 */
+.zt-an {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 2px solid var(--ci);
+  background: var(--ci);
+  color: var(--zao);
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 22px;
+  letter-spacing: .08em;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(52, 32, 26, .22);
+  transition: transform .18s ease, background-color .18s ease, color .18s ease;
+}
+
+.zt-an:hover:not(:disabled) {
+  background: var(--zhu);
+  color: var(--ci);
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.zt-an:active:not(:disabled) {
+  transform: translate(-50%, -50%) scale(.95);
+}
+
+.zt-an:disabled {
+  color: var(--hui);
+  cursor: wait;
+}
+
+.zt-an:focus-visible {
+  outline: 2px solid var(--zhu);
+  outline-offset: 3px;
+}
+
+/* 右栏：结果大字 + 一句理由 + 转过什么 */
+.zt-jieguo {
+  margin: 0 0 8px;
+  font-size: 26px;
+  line-height: 1.3;
+  color: var(--zao);
+  font-family: "Songti SC", "SimSun", serif;
+}
+
+.zt-jieguo b {
+  color: var(--zhu);
+  font-weight: 700;
+}
+
+.zt-bei {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--hui);
+}
+
+.zt-ji {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px dashed var(--xian);
+}
+
+.zt-ji li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--xian);
+  font-size: 12px;
+  color: var(--hui);
+}
+
+.zt-ji li b {
+  color: var(--mo);
+  font-weight: 600;
+}
+
+.zt-ci {
+  font-size: 12px;
+  color: var(--hui);
+  white-space: nowrap;
+}
+
+/* ---------- 窄屏：盘在上、字在下 ---------- */
+@media (max-width: 900px) {
+  .zt-tai {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .zt-hua {
+    width: min(320px, 100%);
+    margin: 0 auto;
+  }
+
+  .zt-jieguo {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 760px) {
+  .zt-hua {
+    width: min(300px, 100%);
+  }
+
+  .zt-an {
+    width: 76px;
+    height: 76px;
+    font-size: 19px;
+  }
+}

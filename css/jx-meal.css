@@ -1,0 +1,389 @@
+/* ============================================================
+   菜品档案 meal.html · 找菜台（本轮新增，只有这一页、这一个文件）
+   前缀统一 jx-；颜色全部取 style.css 的变量，别的 css 一个字没改。
+   原生网格由 js/app.js 渲染、一页九张，这里用 display:none 收起来，
+   把「全 28 道 + 四个条件叠加」交给 js/jx-meal.js 的 .jx-ka 网格。
+   ============================================================ */
+
+/* ---------- 00 右侧解释栏 ----------
+   .jx-lan 是 position:fixed + opacity:0 的浮层，不占位置，所以这里不再让位。
+   原来写的是 width: min(1100px, calc(100% - 300px)) + margin-right: 288px，
+   结果整页偏左、右边白空一条。容器统一交给 puman.css。 */
+
+/* ---------- 01 原生分页网格与旧筛选条收起来，不要两套并排 ---------- */
+body[data-yemian="dangan"] .bj-caipan,
+body[data-yemian="dangan"] .bj-shaixuanlan .shaixuan {
+  display: none;
+}
+
+/* ---------- 02 找菜台外壳 ---------- */
+.jx-zhaocai,
+.jx-shiduan,
+.jx-jintian-qu,
+.jx-wangge-qu {
+  background: var(--bai);
+  border: 1px solid var(--xian);
+  border-radius: 3px 16px 3px 16px;
+  padding: 16px 18px 18px;
+}
+
+.jx-zhaocai .qutou,
+.jx-shiduan .qutou,
+.jx-jintian-qu .qutou,
+.jx-wangge-qu .qutou {
+  margin-bottom: 12px;
+}
+
+.jx-zhaocai .qutou p,
+.jx-jintian-qu .qutou p,
+.jx-wangge-qu .qutou p {
+  font-size: 12.5px;
+  color: var(--hui);
+}
+
+/* ---------- 03 搜索行：输入框 + 计数 + 清空 ---------- */
+.jx-tiao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+
+.jx-sousuo {
+  flex: 1 1 260px;
+  display: block;
+  min-width: 0;
+}
+
+.jx-sousuo input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 15px;
+  color: var(--mo);
+  background: var(--ci);
+  border: 1.5px solid var(--xian);
+  border-radius: 9px;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.jx-sousuo input::placeholder { color: var(--hui); }
+
+.jx-sousuo input:focus {
+  outline: none;
+  border-color: var(--zhu);
+  box-shadow: 0 0 0 3px rgba(160, 47, 29, .12);
+}
+
+.jx-jishu {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--zao);
+  white-space: nowrap;
+}
+
+.jx-qingkong { white-space: nowrap; }
+
+.jx-qingkong[disabled] {
+  opacity: .42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.jx-jishu-fu {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--hui);
+}
+
+/* ---------- 04 首字母条 ---------- */
+.jx-zimu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 4px;
+}
+
+.jx-zimu-an {
+  width: 34px;
+  height: 32px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--mo);
+  background: var(--bai);
+  border: 1.5px solid var(--xian);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: transform .14s ease, border-color .16s ease, background-color .16s ease, color .16s ease;
+}
+
+.jx-zimu-an:hover {
+  border-color: rgba(160, 47, 29, .45);
+  transform: translateY(-1px);
+}
+
+.jx-zimu-an:focus-visible { outline: 2px solid var(--zhu); outline-offset: 2px; }
+
+.jx-zimu-an[aria-pressed="true"] {
+  background: var(--zao);
+  border-color: var(--zao);
+  color: #fff6ea;
+}
+
+/* ---------- 05 菜系芯片那一排 ---------- */
+.jx-caixi-hang {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+
+.jx-hang-biao {
+  font-size: 12px;
+  letter-spacing: .1em;
+  color: var(--hui);
+  white-space: nowrap;
+}
+
+.jx-caixi-hang .jx-xuanpianzu { flex: 1 1 320px; }
+
+/* ---------- 06 按耗时点（单独一块，横排三条） ---------- */
+.jx-shiduan-nei {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.jx-shiduan-tou {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.jx-shiduan h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.jx-shiduan-tou p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--hui);
+}
+
+/* ---------- 07 今天先做这道 ---------- */
+.jx-jintian-ka {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  background: var(--ci);
+  border: 1px solid var(--xian);
+  border-radius: 3px 14px 3px 14px;
+  overflow: hidden;
+}
+
+.jx-jintian-tu { display: block; }
+
+.jx-jintian-tu img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.jx-jintian-wen {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 18px 16px;
+  min-width: 0;
+}
+
+.jx-jintian-biao {
+  font-size: 11.5px;
+  letter-spacing: .1em;
+  color: var(--hui);
+}
+
+.jx-jintian-wen h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.jx-jintian-wen h3 a { color: var(--zao); }
+
+.jx-jintian-shuo {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--mo);
+}
+
+.jx-jintian-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.jx-jintian-meta em {
+  font-style: normal;
+  font-size: 12px;
+  padding: 2px 9px;
+  color: var(--hui);
+  background: rgba(168, 129, 60, .12);
+  border-radius: 999px;
+}
+
+.jx-jintian-cao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.jx-huan {
+  background: var(--zhu);
+  border-color: var(--zhu);
+  color: #fff6ea;
+}
+
+.jx-huan:hover {
+  background: var(--zao);
+  border-color: var(--zao);
+  color: #fff6ea;
+}
+
+.jx-huan:active { transform: scale(.98); }
+
+.jx-jintian-lian {
+  font-size: 13px;
+  color: var(--zhu);
+  border-bottom: 1px dashed currentColor;
+}
+
+/* ---------- 08 筛出来的菜：28 张的网格 ---------- */
+.jx-liebiao {
+  display: grid;
+  /* 宽屏要给右侧解释栏让位，容器会突然收窄；
+     固定三列会在 1181 附近把卡片挤到 175，改按最小卡宽自适应列数 */
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 14px;
+}
+
+.jx-ka {
+  display: block;
+  min-width: 0;
+  background: var(--bai);
+  border: 1px solid var(--xian);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.jx-ka:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(118, 42, 29, .14);
+}
+
+.jx-ka:focus-visible { outline: 3px solid var(--zhu); outline-offset: 2px; }
+
+.jx-ka .caipintukuang {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--zhuobu);
+}
+
+.jx-ka .caipintu {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.jx-ka-wen {
+  display: block;
+  padding: 10px 12px 12px;
+}
+
+.jx-ka-ming {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-height: 2.9em;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--mo);
+}
+
+.jx-ka-biao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.jx-ka-biao em {
+  font-style: normal;
+  font-size: 11.5px;
+  padding: 1px 8px;
+  color: var(--zhu);
+  background: rgba(160, 47, 29, .08);
+  border-radius: 999px;
+}
+
+/* ---------- 09 一道没剩时的空态 ---------- */
+.jx-kong {
+  padding: 22px 18px;
+  text-align: center;
+  background: var(--zhi);
+  border: 1px dashed var(--xian);
+  border-radius: 3px 12px 3px 12px;
+}
+
+.jx-kong p {
+  margin-bottom: 12px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--mo);
+}
+
+/* ---------- 10 窄屏 ---------- */
+@media (max-width: 900px) {
+  .jx-liebiao { grid-template-columns: repeat(2, 1fr); }
+  .jx-jintian-ka { grid-template-columns: 1fr; }
+  .jx-jintian-tu img { aspect-ratio: 16 / 10; }
+
+  /* 窄屏把找菜台提到两张静态表前面，别让人先滚过「按耗时找」「按锅具找」 */
+  .bj-meal-nei { order: 1; }
+  .bj-shaixuanlan { order: 2; max-height: none; overflow: visible; }
+}
+
+@media (max-width: 620px) {
+  .jx-zhaocai,
+  .jx-shiduan,
+  .jx-jintian-qu,
+  .jx-wangge-qu { padding: 13px 13px 15px; }
+
+  .jx-liebiao { grid-template-columns: 1fr; gap: 12px; }
+  .jx-zimu-an { width: 30px; height: 30px; }
+  .jx-sousuo { flex: 1 1 100%; }
+  .jx-jishu { font-size: 13px; }
+  .jx-jintian-wen { padding: 12px 13px 14px; }
+  .jx-jintian-wen h3 { font-size: 18px; }
+  .jx-caixi-hang .jx-xuanpianzu { flex: 1 1 100%; }
+}
+
+/* ---------- 11 系统折起动效 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .jx-ka,
+  .jx-zimu-an,
+  .jx-sousuo input { transition: none; }
+  .jx-ka:hover { transform: none; }
+}

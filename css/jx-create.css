@@ -1,0 +1,509 @@
+/* ============================================================
+   jx-create.css —— 写菜页（create.html）专用
+   jiaohu.css 管芯片、结果卡、解释栏的通用长相；这里只管这一页的排版
+   ============================================================ */
+
+/* ---------- 一、宽屏右侧跟随解释栏 ----------
+   那个栏是 position:fixed 的浮层，只在光标移到说明块上时才淡入（opacity 0→1），
+   平时不占任何位置。原来给它让出 300px 内边距，等于把整页内容挤到左边、
+   右边白空 300px。这里只把回顶按钮挪开，内容区不再让位。 */
+@media (min-width: 1181px) {
+  .huiDingBu { right: 296px; }
+}
+
+/* ---------- 二、页头 ---------- */
+.jx-zhu {
+  padding: 22px 0 8px;
+}
+
+.jx-yetou {
+  padding: 0 0 18px;
+}
+
+.jx-yetou h1 {
+  font-size: 26px;
+  line-height: 1.35;
+  color: var(--zao);
+  margin-bottom: 8px;
+}
+
+.jx-yetou p {
+  font-size: 14px;
+  color: var(--mo);
+  max-width: 780px;
+}
+
+.jx-shangci {
+  margin-top: 12px;
+  padding: 9px 12px;
+  font-size: 13px;
+  color: var(--mo);
+  background: #fff8ec;
+  border: 1px dashed rgba(168, 129, 60, .45);
+  border-radius: 3px 10px 3px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.jx-shangci b { color: var(--zhu); }
+
+.jx-shangci-an {
+  border: 1px solid var(--zhu);
+  background: var(--bai);
+  color: var(--zhu);
+  font: inherit;
+  font-size: 12.5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.jx-shangci-an:hover { background: #fbe6de; }
+
+/* ---------- 三、两栏骨架 ---------- */
+.jx-lie {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 336px;
+  gap: 18px;
+  align-items: start;
+}
+
+.jx-zuo { min-width: 0; }
+
+.jx-ce {
+  min-width: 0;
+  position: sticky;
+  top: 16px;
+}
+
+@media (max-width: 1080px) {
+  .jx-lie { grid-template-columns: minmax(0, 1fr); }
+  .jx-ce { position: static; }
+}
+
+/* ---------- 四、模块卡 ---------- */
+.jx-kuai {
+  background: var(--ci);
+  border: 1px solid var(--xian);
+  border-radius: 3px 14px 3px 14px;
+  padding: 16px 16px 18px;
+  margin-bottom: 18px;
+  min-width: 0;
+}
+
+.jx-kuai-tou {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px dashed var(--xian);
+}
+
+.jx-kuai-tou h2 {
+  font-size: 19px;
+  color: var(--zao);
+}
+
+.jx-kuai-tou p {
+  font-size: 12.5px;
+  color: var(--hui);
+}
+
+/* ---------- 五、七步：宽屏三列，窄屏一列 ---------- */
+.jx-buzi {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.jx-bu {
+  background: #fffdf6;
+  border: 1px solid var(--xian);
+  border-radius: 12px;
+  padding: 12px 13px 14px;
+  min-width: 0;
+}
+
+.jx-bu-ti {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--zao);
+}
+
+.jx-bu-ti i {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff6ea;
+  background: var(--zhu);
+  border-radius: 50%;
+}
+
+.jx-bu .jx-xuanpianzu { gap: 6px; }
+
+.jx-bu .jx-xuanpian {
+  padding: 6px 11px;
+  font-size: 13px;
+}
+
+@media (min-width: 1100px) {
+  .jx-buzi { grid-template-columns: 1fr 1fr 1fr; }
+  .jx-bu[data-bu="zhuliao"] { grid-column: 1 / -1; grid-row: 2; }
+  .jx-bu[data-bu="shihou"] { grid-row: 1; }
+  .jx-bu[data-bu="leixing"] { grid-row: 1; }
+  .jx-bu[data-bu="kouwei"] { grid-row: 1; }
+  .jx-bu[data-bu="ren"] { grid-row: 3; }
+  .jx-bu[data-bu="shijian"] { grid-row: 3; }
+  .jx-bu[data-bu="guo"] { grid-row: 3; }
+}
+
+/* ---------- 六、底部按钮条 ---------- */
+.jx-caozuo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.jx-caozuo-ding {
+  padding-top: 12px;
+  border-top: 1px dashed var(--xian);
+}
+
+.jx-caozuo .lianjieanniu {
+  font-size: 13.5px;
+}
+
+.jx-jindu {
+  margin-left: auto;
+  font-size: 12.5px;
+  color: var(--hui);
+}
+
+.jx-cunshuo {
+  font-size: 12.5px;
+  color: var(--ye);
+}
+
+/* ---------- 七、结果卡：在 jiaohu.css 的基础上补这一页要的细节 ---------- */
+.jx-jieguo { min-height: 78px; }
+
+.jx-jieguo-kong {
+  font-size: 13.5px;
+  color: var(--hui);
+  line-height: 1.8;
+}
+
+.jx-jieguo-biao {
+  margin-bottom: 6px;
+  font-size: 11.5px;
+  letter-spacing: .08em;
+  color: var(--jinzi);
+}
+
+.jx-jieguo-ming {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 20px;
+  line-height: 1.35;
+  color: var(--zao);
+}
+
+.jx-jieguo-yong {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--hui);
+  word-break: break-word;
+}
+
+.jx-jieguo-kuai { margin-top: 12px; }
+
+.jx-jieguo-kuai h4 {
+  margin-bottom: 5px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--jinzi);
+}
+
+.jx-jieguo-kuai ul,
+.jx-jieguo-kuai ol {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--mo);
+}
+
+.jx-jieguo .jx-liao { color: var(--hui); }
+
+.jx-buzhou li { margin-bottom: 3px; }
+
+.jx-ti {
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--zao);
+  background: rgba(160, 47, 29, .05);
+  border-left: 3px solid var(--zhu);
+  border-radius: 0 8px 8px 0;
+}
+
+.jx-jieguo .jx-cha {
+  list-style: none;
+  padding-left: 0;
+}
+
+.jx-cha li {
+  position: relative;
+  padding-left: 16px;
+  margin-bottom: 4px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--mo);
+}
+
+.jx-cha li::before {
+  content: "·";
+  position: absolute;
+  left: 4px;
+  color: var(--zhu);
+  font-weight: 700;
+}
+
+/* ---------- 八、存过的菜盘 ---------- */
+.jx-pan-biao {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 16px 0 8px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--xian);
+}
+
+.jx-pan-biao h3 {
+  font-size: 13.5px;
+  color: var(--zao);
+}
+
+.jx-pan {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+}
+
+.jx-pan-kong {
+  font-size: 12.5px;
+  color: var(--hui);
+}
+
+.jx-pan-ka {
+  flex: none;
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  line-height: 1.35;
+  color: var(--mo);
+  background: var(--bai);
+  border: 1px solid var(--xian);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color .16s ease, transform .14s ease;
+}
+
+.jx-pan-ka:hover {
+  border-color: rgba(160, 47, 29, .45);
+  transform: translateY(-1px);
+}
+
+.jx-pan-ka small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--hui);
+}
+
+/* ---------- 九、照这个买：一行一划 ---------- */
+.jx-gou { display: grid; }
+
+#kuai-gou .jx-caozuo {
+  margin-top: 10px;
+}
+
+.jx-gou-kong {
+  font-size: 12.5px;
+  color: var(--hui);
+}
+
+.jx-gou-hang {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 2px;
+  font: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  color: var(--mo);
+  background: none;
+  border: 0;
+  border-bottom: 1px dashed rgba(220, 199, 168, .8);
+  cursor: pointer;
+}
+
+.jx-gou-hang:hover { background: rgba(160, 47, 29, .04); }
+
+.jx-gou-kuang {
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: var(--bai);
+  border: 1.5px solid var(--xian);
+  border-radius: 4px;
+}
+
+.jx-gou-hang[aria-checked="true"] .jx-gou-kuang {
+  background: var(--zhu);
+  border-color: var(--zhu);
+}
+
+.jx-gou-hang[aria-checked="true"] .jx-gou-kuang::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  color: #fff6ea;
+}
+
+.jx-gou-wen {
+  flex: 1;
+  min-width: 0;
+}
+
+.jx-gou-wen i {
+  margin-left: 6px;
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--hui);
+}
+
+.jx-gou-hang[aria-checked="true"] .jx-gou-wen {
+  text-decoration: line-through;
+  color: var(--hui);
+}
+
+.jx-gou-shu-biao {
+  flex: none;
+  padding: 1px 7px;
+  font-size: 11px;
+  color: var(--hui);
+  background: rgba(168, 129, 60, .12);
+  border-radius: 999px;
+}
+
+/* ---------- 十、和档案对一对 ---------- */
+.jx-dangan-lie {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.jx-dangan-a {
+  display: block;
+  padding: 9px 11px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--mo);
+  text-decoration: none;
+  background: var(--bai);
+  border: 1px solid var(--xian);
+  border-radius: 10px;
+  transition: border-color .16s ease, transform .14s ease;
+}
+
+.jx-dangan-a:hover {
+  border-color: rgba(160, 47, 29, .45);
+  transform: translateY(-1px);
+}
+
+.jx-dangan-a small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--hui);
+}
+
+.jx-dangan-bei {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--hui);
+}
+
+/* ---------- 十一、页头搜索区：这页没有输入框，改成一扇门 ---------- */
+.jx-sousuo {
+  align-items: stretch;
+}
+
+.jx-sousuo-kuang {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  color: var(--hui);
+  text-decoration: none;
+  background: var(--bai);
+  border: 1.5px dashed var(--xian);
+  border-radius: 8px;
+  transition: border-color .16s ease, color .16s ease;
+}
+
+.jx-sousuo-kuang:hover {
+  color: var(--zhu);
+  border-color: rgba(160, 47, 29, .45);
+}
+
+.jx-sousuo-kuang svg { flex: none; }
+
+.jx-sousuo-kuang span { min-width: 0; }
+
+/* ---------- 十二、收尾那条 ---------- */
+.jx-xingdong { margin-top: 6px; }
+
+/* ---------- 十三、窄屏收一收 ---------- */
+@media (max-width: 720px) {
+  .jx-yetou h1 { font-size: 22px; }
+  .jx-kuai { padding: 14px 12px 16px; }
+  .jx-jieguo-ming { font-size: 18px; }
+  .jx-caozuo > .anniu,
+  .jx-caozuo > .lianjieanniu { flex: 1 1 auto; justify-content: center; }
+  .jx-jindu { margin-left: 0; width: 100%; }
+  .jx-dangan-lie { grid-template-columns: 1fr 1fr; }
+}

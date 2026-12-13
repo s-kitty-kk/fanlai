@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#a02f1d">
+    <meta name="description" content="饭来分享广场：吃完的成品一屏一张，谁做的、几个人吃、同桌都有谁，点赞评论都在这台电脑上。">
+    <title>分享广场：一屏一张，都是吃完的｜饭来</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/zengfen.css">
+    <link rel="stylesheet" href="css/dongxiao.css">
+    <link rel="stylesheet" href="css/tahuo.css">
+    <link rel="stylesheet" href="css/tahuo-fenxiang.css">
+    <link rel="stylesheet" href="css/fontawesome.min.css">
+    <link rel="stylesheet" href="css/buju.css">
+    <link rel="stylesheet" href="css/jx-feed.css">
+    <link rel="stylesheet" href="css/jiaohu.css">
+    <link rel="stylesheet" href="css/jx-fans.css">
+    <script src="js/caipu.js" defer></script>
+    <script src="js/yuyan.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/denglu-rukou.js"></script>
+    <link rel="stylesheet" href="css/puman.css">
+</head>
+  <body id="yemiantou" data-yemian="fenxiang">
+    <a class="tiaozhuanlianjie" href="#zhuti">跳到主要内容</a>
+    <!-- 01 顶部公告条 -->
+    <div class="gonggao">
+      <div class="rongqi gonggaonei">
+        <span class="gonggaodian" aria-hidden="true"></span>
+        <span class="gonggaochang">照片、菜名是本人记录；食材和做法是 AI 协助整理的家常参考。</span>
+        <span class="gonggaoduan">照片和菜名是本人记录，做法仅供参考。</span>
+        <a class="gonggaolianjie" href="wode.html">我的收藏 <b data-shoucang-shu>0</b> 道</a>
+      </div>
+    </div>
+    <!-- 02 品牌标识与搜索区 -->
+    <header class="pinpai yetou">
+      <div class="rongqi pinpaihang">
+        <a class="pinpaibiao" href="index.html" aria-label="饭来首页">
+          <img src="img/favicon.svg" alt="">
+          <span>饭来</span>
+        </a>
+        <form class="sousuo" action="meal.html" method="get" role="search">
+          <input type="search" name="q" placeholder="搜个菜名，比如：炸酱面" aria-label="搜索菜名">
+          <button type="submit"><svg class="anniuGuan" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.4" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M15.4 15.4 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><span>搜一下</span></button>
+        </form>
+        <div class="zhanghu">
+          <a class="anniu yetoushoucang" href="wode.html"><span>我的收藏</span><b data-shoucang-shu>0</b></a>
+          <a class="anniu zhu" href="meal.html">全部菜品</a>
+        </div>
+        <button class="daohanganniu" id="daohanganniu" type="button" aria-expanded="true" aria-controls="zhudaohang">收起导航</button>
+      </div>
+    </header>
+    <!-- 03 主导航条 -->
+    <nav class="daohang zhankai" id="zhudaohang" aria-label="主要导航">
+      <div class="rongqi daohangnei">
+          <a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i>首页</a>
+          <span class="daohangfen" aria-hidden="true"></span>
+          <a href="route.html"><i class="fa-solid fa-bowl-rice" aria-hidden="true"></i>一个人吃</a>
+          <a href="market.html"><i class="fa-solid fa-people-group" aria-hidden="true"></i>找人搭伙</a>
+          <a href="services.html"><i class="fa-solid fa-list-check" aria-hidden="true"></i>摆一桌</a>
+          <span class="daohangfen" aria-hidden="true"></span>
+          <a href="meal.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i>菜谱</a>
+          <a href="create.html"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i>写一道</a>
+          <span class="daohangfen" aria-hidden="true"></span>
+          <a href="fenxiang.html" aria-current="page"><i class="fa-solid fa-camera-retro" aria-hidden="true"></i>吃完了</a>
+          <a href="wode.html"><i class="fa-solid fa-user" aria-hidden="true"></i>我的</a>
+      </div>
+    </nav>
+    <p class="shoucangtishi" id="shequTishi" role="status"></p>
+
+    <main class="rongqi" id="zhuti" tabindex="-1">
+      <noscript>
+        <p class="tishiwenzi">成品卡照常能看；打开浏览器的 JavaScript，点赞、评论和发布才会动起来。</p>
+      </noscript>
+
+      <!-- 01 首屏主张 -->
+      <section class="lunbo tahuo-zhuzhang tahuo-fx-zhuzhang">
+        <div class="lunbotu on" style="background-image: url('img/four-plates.webp')">
+          <img src="img/four-plates.webp" alt="一张搭伙饭的桌面：茄子豆角、秋葵、黄豆芽豆腐、小炒鸡">
+          <div class="lunbowenzi">
+            <h1 id="fenxiang-ti">吃完这顿，把照片挂回桌上。</h1>
+            <p>一屏一张：菜名、谁做的、几个人吃、同桌都有谁、一句实话。点赞和评论都记在这台电脑上。</p>
+            <p class="tahuo-hero-anniu">
+              <a class="anniu zhu" href="#fabu">发一条成品</a>
+              <a class="anniu" href="#huati">按话题翻</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 话题筛选 + 竖向卡片流 -->
+      
+
+      <!-- 03 发布入口：全部点选 -->
+      <section class="qu" id="fabu">
+        <div class="qutou">
+          <h2>发一条成品</h2>
+          <p>四步，全是点选</p>
+        </div>
+        <div class="jx-bu">
+          <h3><i>01</i>这次做的是</h3>
+          <div class="jx-xuanpianzu" data-jx-ming="cai" data-jx-mo="dan" data-jx-biao="选一道自己做过的菜">
+            <button class="jx-xuanpian" type="button" data-jx="big-chicken-small">大盘鸡</button>
+            <button class="jx-xuanpian" type="button" data-jx="lazy-stew-small">土豆炖牛肉</button>
+            <button class="jx-xuanpian" type="button" data-jx="noodles-soup-small">西红柿鸡蛋面</button>
+            <button class="jx-xuanpian" type="button" data-jx="perch-small">清蒸鲈鱼</button>
+            <button class="jx-xuanpian" type="button" data-jx="fish-noodles-small">鱼汤面</button>
+            <button class="jx-xuanpian" type="button" data-jx="four-plates-small">四个小盘</button>
+            <button class="jx-xuanpian" type="button" data-jx="steamed-small">蒸菜</button>
+            <button class="jx-xuanpian" type="button" data-jx="secret-small">凉拌菜</button>
+          </div>
+        </div>
+        <div class="jx-bu">
+          <h3><i>02</i>几个人一起吃</h3>
+          <div class="jx-xuanpianzu" data-jx-ming="ren" data-jx-mo="dan" data-jx-biao="这一顿几个人">
+            <button class="jx-xuanpian" type="button" data-jx="2">2 个人</button>
+            <button class="jx-xuanpian" type="button" data-jx="3">3 个人</button>
+            <button class="jx-xuanpian" type="button" data-jx="4">4 个人</button>
+            <button class="jx-xuanpian" type="button" data-jx="5">5 个人</button>
+          </div>
+        </div>
+        <div class="jx-bu">
+          <h3><i>03</i>当时那句实话</h3>
+          <div class="jx-xuanpianzu" data-jx-ming="hua" data-jx-mo="dan" data-jx-biao="挑一句当时的实话">
+            <button class="jx-xuanpian" type="button" data-jx="火候比上回稳">火候比上回稳</button>
+            <button class="jx-xuanpian" type="button" data-jx="盐最后放，尝了再补">盐最后放，尝了再补</button>
+            <button class="jx-xuanpian" type="button" data-jx="锅小了，分两锅炒">锅小了，分两锅炒</button>
+            <button class="jx-xuanpian" type="button" data-jx="菜买多了，剩一半">菜买多了，剩一半</button>
+            <button class="jx-xuanpian" type="button" data-jx="第一次做，比想的简单">第一次做，比想的简单</button>
+            <button class="jx-xuanpian" type="button" data-jx="收拾干净才走的">收拾干净才走的</button>
+          </div>
+        </div>
+        <div class="jx-bu">
+          <h3><i>04</i>在哪吃的</h3>
+          <div class="jx-xuanpianzu" data-jx-ming="di" data-jx-mo="dan" data-jx-biao="这一顿在哪">
+            <button class="jx-xuanpian" type="button" data-jx="望江小区">望江小区</button>
+            <button class="jx-xuanpian" type="button" data-jx="文化路家属院">文化路家属院</button>
+            <button class="jx-xuanpian" type="button" data-jx="老城东门">老城东门</button>
+            <button class="jx-xuanpian" type="button" data-jx="一个人在家">一个人在家</button>
+          </div>
+        </div>
+        <div class="jx-fabu-di">
+          <img id="jxYu" src="img/hotpot-small.webp" alt="选中的菜，封面预览" width="84" height="62" decoding="async">
+          <p>选完点右边。<b>发出去</b>就插在卡片流最前面，只存这台电脑，刷新还在。</p>
+          <button class="anniu zhu" type="button" id="jxFa">发出去</button>
+        </div>
+      </section>
+      <!-- 05 吃完的成品：一屏一张，往下滑就是下一桌 -->
+      <section class="fx-kuai" id="fx-kuai">
+        <div class="fx-tou">
+          <h2>一路往下滑，都是吃完的</h2>
+          <p id="fx-jindu" class="fx-jindu">第 1 / 12 条</p>
+        </div>
+
+        <div class="fx-shai" id="fx-shai" role="group" aria-label="按话题筛">
+          <button class="jx-xuanpian" type="button" data-hua="" aria-pressed="true">全部</button>
+          <button class="jx-xuanpian" type="button" data-hua="今晚这桌" aria-pressed="false">#今晚这桌</button>
+          <button class="jx-xuanpian" type="button" data-hua="带锅的人" aria-pressed="false">#带锅的人</button>
+          <button class="jx-xuanpian" type="button" data-hua="剩菜改造" aria-pressed="false">#剩菜改造</button>
+          <button class="jx-xuanpian" type="button" data-hua="一个人也吃" aria-pressed="false">#一个人也吃</button>
+        </div>
+
+        <div class="fx-tai">
+          <article class="fx-ka" id="fx-ka" aria-live="polite"></article>
+          <div class="fx-ce">
+            <button class="fx-jian" id="fx-shang" type="button" aria-label="上一条"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i></button>
+            <span class="fx-weizhi" id="fx-weizhi">1</span>
+            <button class="fx-jian" id="fx-xia" type="button" aria-label="下一条"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+          </div>
+        </div>
+
+        <p class="fx-hui" id="fx-hui">滚轮、方向键、右边两个箭头都能换下一条。</p>
+      </section>
+
+      <section class="xingdong">
+        <div>
+          <h3>只想安静做一顿？</h3>
+          <p>广场看别人的，档案看自己的，两边不冲突。</p>
+        </div>
+        <a class="anniu" href="meal.html">去菜品档案</a>
+      </section>
+    </main>
+
+    <!-- 底部信息区 -->
+    <footer class="yewei">
+      <div class="rongqi">
+        <div class="yeweilie">
+          <div class="yeweizhu">
+            <h4>关于本站</h4>
+            <p>饭来：把手机里 28 条家常菜实拍按饭桌归档。照片和菜名是本人记录，食材用量和做法是 AI 协助整理的家常参考，不是当年的原配方。</p>
+          </div>
+          <div class="yeweifenzu">
+            <h4>快速导航</h4>
+            <ul>
+              <li><a href="index.html">首页</a></li>
+              <li><a href="route.html">一个人吃</a></li>
+              <li><a href="market.html">找人搭伙</a></li>
+              <li><a href="services.html">摆一桌</a></li>
+            </ul>
+          </div>
+          <div class="yeweifenzu">
+            <h4>菜品与收藏</h4>
+            <ul>
+              <li><a href="meal.html">菜谱</a></li>
+              <li><a href="table.html?id=t1">单桌示例</a></li>
+              <li><a href="fenxiang.html">分享广场</a></li>
+              <li><a href="wode.html">我的</a></li>
+              <li><a href="#yemiantou">回到页首</a></li>
+            </ul>
+          </div>
+          <div class="yeweifenzu">
+            <h4>站外参考</h4>
+            <ul>
+              <li><span class="pm-wai">下厨房</span></li>
+              <li><span class="pm-wai">中国营养学会</span></li>
+              <li>本站照片与视频均为本地文件</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <div class="banquan">
+      <div class="rongqi">© 2026 饭来 ｜ 课程作业页面，实拍照片与菜名来自本人记录</div>
+    </div>
+    <button class="huiDingBu" id="huidingbu" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 19V5M12 5l-6 6M12 5l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+
+    <!-- 评论面板：只有按钮和 12 句预设短评，没有输入框 -->
+    <dialog class="jx-ping" id="jxPingKuang" aria-labelledby="jxPingTi">
+      <div class="jx-ping-tou">
+        <h3 id="jxPingTi">评论</h3>
+        <small id="jxPingShu">0 条</small>
+        <button class="jx-ping-guan" type="button" id="jxPingGuan">关闭</button>
+      </div>
+      <div class="jx-ping-nei">
+        <p class="jx-ping-biao">这台电脑上记下的</p>
+        <ul class="jx-ping-lie" id="jxPingLie"></ul>
+        <p class="jx-ping-biao">挑一句，不写字</p>
+        <div class="jx-xuanpianzu" id="jxPingXuanpian" data-jx-ming="ping" data-jx-mo="dan" data-jx-biao="挑一句预设短评">
+          <button class="jx-xuanpian" type="button" data-jx="这个我也做过">这个我也做过</button>
+          <button class="jx-xuanpian" type="button" data-jx="看着就香">看着就香</button>
+          <button class="jx-xuanpian" type="button" data-jx="下次带我">下次带我</button>
+          <button class="jx-xuanpian" type="button" data-jx="火候稳">火候稳</button>
+          <button class="jx-xuanpian" type="button" data-jx="这盘我先夹">这盘我先夹</button>
+          <button class="jx-xuanpian" type="button" data-jx="汤色对了">汤色对了</button>
+          <button class="jx-xuanpian" type="button" data-jx="收汁收得住">收汁收得住</button>
+          <button class="jx-xuanpian" type="button" data-jx="明天我也试">明天我也试</button>
+          <button class="jx-xuanpian" type="button" data-jx="比外面卖的强">比外面卖的强</button>
+          <button class="jx-xuanpian" type="button" data-jx="少放点盐更好">少放点盐更好</button>
+          <button class="jx-xuanpian" type="button" data-jx="这桌人真齐">这桌人真齐</button>
+          <button class="jx-xuanpian" type="button" data-jx="锅洗得干净">锅洗得干净</button>
+        </div>
+      </div>
+      <div class="jx-ping-di">
+        <span id="jxPingXuan">还没挑，点上面任意一句</span>
+        <button class="anniu zhu" type="button" id="jxPingFa">发出去</button>
+      </div>
+    </dialog>
+
+    <!-- 15 悬浮侧栏 -->
+    <aside class="xuance" aria-label="快捷跳转">
+      <a href="#zhuti">正文</a>
+      <a href="#fabu">发一条</a>
+      <a href="market.html">搭伙桌</a>
+    </aside>
+
+    <script src="js/dongxiao.js" defer></script>
+    <script src="js/jiaohu.js" defer></script>
+      <script src="js/jx-feed.js" defer></script>
+  
+    <!-- 评论抽屉：从底下滑上来，里面的评论都是现成的 -->
+    <div class="fx-zhe" id="fx-zhe" role="dialog" aria-modal="true" aria-labelledby="fx-zhe-ti">
+      <div class="fx-chouti">
+        <div class="fx-chouti-tou">
+          <h3 id="fx-zhe-ti">评论</h3>
+          <button class="fx-guanbi" id="fx-zhe-guan" type="button" aria-label="关掉评论">&times;</button>
+        </div>
+        <div class="fx-ping-lie" id="fx-ping-lie"></div>
+        <div class="fx-xuanpian-lie" id="fx-xuanpianzu" aria-label="挑一句现成的评论"></div>
+      </div>
+    </div>
+
+    <!-- 分享面板 -->
+    <div class="fx-tan" id="fx-fen" role="dialog" aria-modal="true" aria-labelledby="fx-fen-ti">
+      <div class="fx-tan-nei">
+        <h3 id="fx-fen-ti">把这条发给谁</h3>
+        <p id="fx-fen-shuo"></p>
+        <div class="fx-quxiang" id="fx-fen-qu">
+          <button type="button" data-qu="lianjie"><i class="fa-solid fa-link" aria-hidden="true"></i>复制链接</button>
+          <button type="button" data-qu="weixin"><i class="fa-brands fa-weixin" aria-hidden="true"></i>微信</button>
+          <button type="button" data-qu="pengyouquan"><i class="fa-solid fa-users" aria-hidden="true"></i>朋友圈</button>
+          <button type="button" data-qu="tupian"><i class="fa-solid fa-download" aria-hidden="true"></i>存成品图</button>
+        </div>
+        <p class="fx-hui" style="margin:12px 0 0">四个都是真能点的：复制走剪贴板，其余给一句明确的结果。</p>
+        <div style="text-align:right;margin-top:10px">
+          <button class="fx-an" id="fx-fen-guan" type="button">不发了</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="fx-tishi" id="fx-tishi" role="status" aria-live="polite"></div>
+      <script src="js/zengfen.js" defer></script>
+  </body>
+</html>

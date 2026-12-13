@@ -1,0 +1,368 @@
+/* ============================================================
+   详情页 detail.html 与「我的」页 wode.html 的专属样式
+   全部 tahuo- 前缀；不改 style.css / tahuo.css
+   配色、字号、圆角沿用站内既有变量
+   ============================================================ */
+
+/* ---------- 1 详情页：加入这一桌（转化条） ---------- */
+.tahuo-zhuanhua {
+  margin: 0 0 18px;
+  padding: 22px 24px;
+  border-radius: 12px;
+  gap: 14px;
+}
+
+.tahuo-zhuanhua .tahuo-zhuanhua-ti {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  line-height: 1.35;
+  margin-bottom: 6px;
+}
+
+.tahuo-zhuanhua-quekou {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--jin);
+  color: var(--zao);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.tahuo-zhuanhua .tahuo-zhuanhua-shuo {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #f7e1d4;
+}
+
+.tahuo-zhuanhua .tahuo-zhuanhua-cao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- 2 「我的」页：块内小标题 ---------- */
+.tahuo-xiao {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--zao);
+  margin: 22px 0 10px;
+  padding-left: 10px;
+  border-left: 3px solid var(--zhu);
+  line-height: 1.4;
+}
+
+.tahuo-xiao:first-of-type {
+  margin-top: 18px;
+}
+
+.tahuo-xiao small {
+  display: block;
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--hui);
+  border: 0;
+}
+
+/* ---------- 3 桌子清单（我参与的 / 我发起的） ---------- */
+.tahuo-zhuo-liebiao {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.tahuo-zhuo-hang {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 12px 14px;
+  background: var(--zhi);
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.tahuo-zhuo-hang b {
+  color: var(--zao);
+  font-size: 14.5px;
+}
+
+.tahuo-zhuo-hang .tahuo-zhuo-shu {
+  color: var(--hui);
+  font-size: 13px;
+}
+
+.tahuo-zhuo-hang .tahuo-zhuo-anniu {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--zhu);
+  border-radius: 6px;
+  padding: 3px 4px;
+}
+
+.tahuo-zhuo-hang .tahuo-zhuo-anniu:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 4 我带过什么：认领汇总 ---------- */
+.tahuo-dai {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tahuo-dai span {
+  padding: 5px 11px;
+  border: 1px solid var(--xian);
+  border-radius: 999px;
+  background: var(--ci);
+  font-size: 13px;
+  color: var(--mo);
+}
+
+.tahuo-dai span b {
+  color: var(--zhu);
+  font-weight: 700;
+}
+
+/* ---------- 5 我的信用 ---------- */
+.tahuo-xinyong {
+  display: grid;
+  gap: 12px;
+}
+
+.tahuo-xinyong-hang {
+  display: grid;
+  gap: 6px;
+}
+
+.tahuo-xinyong-ding {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.tahuo-xinyong-ding b {
+  font-size: 15px;
+  color: var(--mo);
+}
+
+.tahuo-xinyong-ding span {
+  font-size: 13px;
+  color: var(--hui);
+}
+
+.tahuo-xinyong-tiao {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--zhuobu);
+  overflow: hidden;
+}
+
+.tahuo-xinyong-tiao i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--zhu);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 360ms cubic-bezier(.22, .8, .28, 1);
+}
+
+.tahuo-xinyong-pingjia {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.tahuo-xinyong-pingjia li {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--zhi);
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--mo);
+}
+
+.tahuo-xinyong-pingjia li small {
+  display: block;
+  margin-top: 3px;
+  color: var(--hui);
+  font-size: 12.5px;
+}
+
+/* 演示标记：凡是站内编的数字都挂这个 */
+.tahuo-yanshi {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px dashed var(--jinzi);
+  background: #fdf6e8;
+  color: var(--jinzi);
+  font-size: 11.5px;
+  font-weight: 600;
+  vertical-align: 1px;
+}
+
+/* ---------- 6 空态一句话 ---------- */
+.tahuo-konglu {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--hui);
+}
+
+.tahuo-konglu a {
+  color: var(--zhu);
+  font-weight: 600;
+}
+
+/* ---------- 7 窄屏 ---------- */
+@media (max-width: 600px) {
+  .tahuo-zhuanhua {
+    padding: 18px 16px;
+  }
+
+  .tahuo-zhuanhua .tahuo-zhuanhua-ti {
+    font-size: 18px;
+  }
+
+  .tahuo-zhuo-hang .tahuo-zhuo-anniu {
+    margin-left: 0;
+  }
+}
+
+/* ---------- 8 减少动效 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .tahuo-xinyong-tiao i {
+    transition: none;
+    transform: none;
+    transform: scaleX(1);
+  }
+}
+
+/* ============================================================
+   9 交互动效（本轮新增，只管 wode.html 这一页）
+   只动 transform / opacity，单个动效 ≤700ms，同组间隔 40ms。
+   ============================================================ */
+
+/* 三个标签切换：内容淡入 + 上移 8px，200ms，不硬切。
+   .wodemian[hidden] 是 display:none，重新露出来时动画会自己重播。 */
+@keyframes wy-mian-ru {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.wodemian:not([hidden]) {
+  animation: wy-mian-ru 200ms var(--dx-jin) both;
+}
+
+/* 桌行进场：.tahuo-zhuo-hang 自己没有 transition，
+   用一次性 animation 和成品卡那套保持一致，fill 用 backwards 不粘住 transform。 */
+@keyframes wy-hang-ru {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.tahuo-zhuo-hang.dx-chuxian {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.tahuo-zhuo-hang.dx-chuxian.dx-dao {
+  opacity: 1;
+  transform: none;
+  animation: wy-hang-ru var(--dx-man) var(--dx-jin) backwards;
+  animation-delay: var(--dx-yan, 0ms);
+}
+
+/* 空态：一句话 + 图标轻微浮起一次（一次性，不循环） */
+.wy-konglu {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.wy-kongtu {
+  flex: none;
+  line-height: 0;
+  margin-top: 2px;
+  color: var(--jinzi);
+  animation: wy-fu 420ms var(--dx-jin) both;
+}
+
+@keyframes wy-fu {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* 信用数字：滚动时宽度别抖 */
+.wy-shu {
+  display: inline-block;
+  min-width: 1.2em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 收藏爱心：一次点击只弹一下，点几次是几次 */
+.caipinshoucang.wy-xin-dong {
+  animation: dx-dan 360ms var(--dx-tan);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wodemian:not([hidden]),
+  .tahuo-zhuo-hang.dx-chuxian.dx-dao,
+  .wy-kongtu,
+  .caipinshoucang.wy-xin-dong {
+    animation-duration: 120ms;
+  }
+
+  .tahuo-zhuo-hang.dx-chuxian,
+  .tahuo-zhuo-hang.dx-chuxian.dx-dao {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+/* ============================================================
+   本节新增（动效）：详情页转化条悬停上浮、步骤与食材依次露出
+   ============================================================ */
+
+/* ---------- 9 加入这一桌：悬停上浮 2px，按下由 .dx-ya 回缩 ---------- */
+.tahuo-zhuanhua {
+  transition: transform var(--dx-zhong) var(--dx-jin);
+  will-change: transform;
+}
+
+.tahuo-zhuanhua:hover {
+  transform: translateY(-2px);
+}
+
+/* 步骤卡按下也要有分量感，别硬切 */
+.dx-ya-ka {
+  transition: transform var(--dx-kuai) var(--dx-jin);
+}
+
+/* ---------- 10 减少动态效果 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .tahuo-zhuanhua,
+  .dx-ya-ka {
+    transition-duration: 120ms;
+  }
+
+  .tahuo-zhuanhua:hover {
+    transform: none;
+  }
+}

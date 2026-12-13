@@ -1,0 +1,252 @@
+/* ============================================================
+   puman.css —— 铺满：统一内容框宽度与水平位置
+   改这一页只解决"大屏上内容缩在左边、右边空一大片"的问题。
+   不动配色、不动字体、不动各页自己的版式。
+   加载顺序：必须在所有分页 css 之后（每页 </head> 前最后一个 link）。
+   ============================================================ */
+
+/* ---------- 01 所有页主内容框：同一宽度、同一水平位置、左右留一样多 ---------- */
+.rongqi {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+  box-sizing: border-box;
+}
+
+/* ---------- 02 菜谱页：原来给右侧跟随气泡让出 288px ----------
+   那个 .jx-lan 是 position:fixed 的浮层（opacity:0 默认隐藏），根本不占位，
+   让出来的 288px 是纯白留。这里收回，恢复居中。 */
+body[data-yemian="dangan"] .rongqi {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- 03 登录页：原来最宽只开到 880，在 1160 的栏里左右各空一截 ---------- */
+body[data-yemian="denglu"] .bj-dl-kuang {
+  width: 100%;
+  max-width: none;
+  margin: 34px auto 46px;
+}
+
+/* ---------- 04 写菜页：主内容框往左偏，没吃上居中的规则 ----------
+   注意这页 body 下有两个 .rongqi：公告条里那个（.gonggaonei，是 flex 行）
+   和主内容这个。用 body > 精确指到主内容框，不去碰公告条。 */
+body[data-yemian="chuangzuo"] > .rongqi {
+  display: block;
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+  box-sizing: border-box;
+}
+
+body[data-yemian="chuangzuo"] .jx-zhu {
+  width: 100%;
+}
+
+/* ---------- 05 三栏页（一道菜 / 我的）：让中栏吃掉多余宽度，不留半截空 ---------- */
+.sanlan {
+  width: 100%;
+}
+
+.sanlan > .zhonglan {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* ---------- 06 右栏补的两块：三桌状态、按耗时挑 ---------- */
+.pm-que,
+.pm-su {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pm-que li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1px 8px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--xian);
+}
+
+.pm-que li b {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--zao);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pm-que li em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--zhu);
+  line-height: 1.7;
+}
+
+.pm-que li span {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--hui);
+}
+
+.pm-que li:last-child {
+  border-bottom: 0;
+}
+
+.pm-su li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--xian);
+  font-size: 13px;
+}
+
+.pm-su li a {
+  color: var(--mo);
+  border-bottom: 1px solid transparent;
+}
+
+.pm-su li a:hover {
+  color: var(--zhu);
+  border-bottom-color: var(--zhu);
+}
+
+.pm-su li em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--jinzi);
+}
+
+.pm-gengduo {
+  display: inline-block;
+  margin-top: 11px;
+  font-size: 12.5px;
+  color: var(--zhu);
+  border-bottom: 1px dashed currentColor;
+}
+
+.pm-gengduo:hover {
+  border-bottom-style: solid;
+}
+
+/* ---------- 08 页脚那两个原本指到站外的名字 ----------
+   老师要求"一个外链都不许有"，这里改成纯文字，不留跳转。
+   全站 a 都是 color:inherit + 无下划线，所以换成 span 看不出区别。 */
+.pm-wai {
+  color: inherit;
+}
+
+/* ---------- 07 侧栏跟着滚 ----------
+   首页 / 一个人吃 / 一道菜 这几页的主栏都比侧栏长得多，
+   侧栏内容一屏就到底，再往下整条右半边空着。让侧栏吸顶跟随，
+   滚到哪都看得见，内容本身不够高也不会显得空。 */
+.bj-zhuti > .bj-ce,
+.bj-rt-tai > .bj-rt-ce,
+.bj-detail-sanlan > .bj-side {
+  position: sticky;
+  top: 84px;
+  align-self: start;
+  max-height: calc(100vh - 104px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+
+/* ---------- 09 按下去要有回弹 ----------
+   站里 hover 已经有一百来处，:active 只有十一处，点下去手感是空的。
+   只挑真正能按的那几类加，不去动别的页已经写好的 transform。 */
+.anniu:active,
+.jx-xuanpian:active,
+.fx-an:active,
+.pm-gengduo:active,
+.zhuanti:active {
+  transform: scale(.97);
+  transition-duration: .06s;
+}
+
+.anniu,
+.jx-xuanpian,
+.fx-an {
+  transition: transform .16s ease, background-color .16s ease, color .16s ease, box-shadow .16s ease;
+}
+
+/* ---------- 10 分享广场翻条：换一张时轻轻推上来 ----------
+   shua() 每次都重写 #fx-ka 的内容，但外层节点不动，animation 不会自己重放，
+   所以每次渲染由脚本加一下 .fx-jin 再撤掉。 */
+@keyframes fxJin {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.fx-ka.fx-jin {
+  animation: fxJin .26s cubic-bezier(.2, .7, .3, 1) both;
+}
+
+/* ---------- 11 登录页左栏下半截 ---------- */
+.pm-denglu-kuai {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--xian);
+}
+
+.pm-denglu-kuai h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  color: var(--zao);
+}
+
+.pm-denglu-bu {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--mo);
+}
+
+.pm-denglu-bu li {
+  margin-bottom: 6px;
+}
+
+.pm-denglu-san {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pm-denglu-san li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 10px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--xian);
+  font-size: 13px;
+}
+
+.pm-denglu-san li:last-child {
+  border-bottom: 0;
+}
+
+.pm-denglu-san li a {
+  color: var(--zhu);
+  border-bottom: 1px solid currentColor;
+}
+
+.pm-denglu-san li span {
+  color: var(--hui);
+  font-size: 12.5px;
+  line-height: 1.7;
+}

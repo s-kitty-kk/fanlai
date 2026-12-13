@@ -1,0 +1,289 @@
+/* ============================================================
+   一个人 · 团圆饭 两个页面本轮新增的块
+   只给 route.html（一个人拼桌）和 services.html（大桌分工）用。
+   颜色、圆角、字号全部取 style.css 里的变量；类名统一 tahuo- 前缀，
+   不碰 style.css / tahuo.css 的既有规则。
+   动效只碰 transform 与 opacity，系统开「减少动态效果」时全关。
+   ============================================================ */
+
+/* ---------- 01 一个人拼桌：桌卡列表 ---------- */
+/* 桌卡本身由 js/table-card.js 渲染，样式在 tahuo.css；这里只管排布与补白 */
+.tahuo-route-liebiao {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 780px) {
+  .tahuo-route-liebiao {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.tahuo-route-liebiao .tahuo-ka {
+  margin: 0;
+  height: 100%;
+}
+
+/* 卡片里补的两行：缺口、半份怎么分 */
+.tahuo-route-que {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--hui);
+}
+
+.tahuo-route-que b {
+  font-weight: 600;
+  color: var(--zhu);
+  margin-right: 6px;
+}
+
+.tahuo-route-ban {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--mo);
+  background: var(--zhi);
+  border: 1px dashed var(--xian);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+.tahuo-route-ban b {
+  font-weight: 600;
+  color: var(--jinzi);
+  margin-right: 6px;
+}
+
+.tahuo-route-deng,
+.tahuo-route-kong {
+  margin: 0;
+  padding: 14px 2px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--hui);
+}
+
+.tahuo-route-kong a {
+  color: var(--zhu);
+  font-weight: 600;
+}
+
+.tahuo-route-cao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 16px;
+}
+
+.tahuo-route-bei {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--hui);
+}
+
+/* ---------- 02 大桌分工：六个槽位 ---------- */
+.tahuo-dazhuo-cao {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+@media (min-width: 700px) {
+  .tahuo-dazhuo-cao {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1020px) {
+  .tahuo-dazhuo-cao {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tahuo-dazhuo-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid var(--xian);
+  border-radius: 10px;
+  background: var(--bai);
+  padding: 12px 14px;
+}
+
+.tahuo-dazhuo-ti {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--zao);
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--xian);
+}
+
+.tahuo-dazhuo-ti small {
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--jinzi);
+  white-space: nowrap;
+}
+
+.tahuo-dazhuo-yao {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--mo);
+}
+
+.tahuo-dazhuo-zhuang {
+  align-self: flex-start;
+  font-size: 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  padding: 1px 10px;
+}
+
+.tahuo-dazhuo-zhuang.yi {
+  color: var(--ye);
+  background: #eaf1e9;
+  border-color: rgba(55, 85, 65, 0.3);
+}
+
+.tahuo-dazhuo-zhuang.que {
+  color: var(--zhu);
+  background: #fbe6de;
+  border-color: rgba(160, 47, 29, 0.3);
+}
+
+.tahuo-dazhuo-zhuang.dai {
+  color: var(--hui);
+  background: var(--zhi);
+  border-color: var(--xian);
+}
+
+.tahuo-dazhuo-shuo {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--hui);
+}
+
+/* ---------- 03 大桌分工：提前一天的时间线 ---------- */
+.tahuo-dazhuo-shijian {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+
+.tahuo-dazhuo-shijian li {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 13px;
+  padding: 9px 0;
+  border-bottom: 1px dashed rgba(220, 199, 168, 0.8);
+}
+
+.tahuo-dazhuo-shijian li:last-child {
+  border-bottom: 0;
+}
+
+.tahuo-dazhuo-shijian b {
+  font-family: "STKaiti", "KaiTi", serif;
+  font-size: 13.5px;
+  letter-spacing: 0.5px;
+  color: var(--jinzi);
+}
+
+.tahuo-dazhuo-shijian span {
+  color: var(--mo);
+  line-height: 1.6;
+}
+
+@media (max-width: 520px) {
+  .tahuo-dazhuo-shijian li {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 04 大桌分工：锁定说明与按钮 ---------- */
+.tahuo-dazhuo-ding {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px dashed var(--xian);
+  border-radius: 10px;
+  background: var(--zhi);
+  font-size: 13px;
+  color: var(--hui);
+}
+
+.tahuo-dazhuo-ding b {
+  font-size: 13.5px;
+  color: var(--zao);
+}
+
+.tahuo-dazhuo-ding span {
+  flex: 1 1 260px;
+  line-height: 1.65;
+}
+
+.tahuo-dazhuo-caoanniu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 16px;
+}
+
+.tahuo-dazhuo-bei {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--hui);
+}
+
+/* ---------- 05 减少动态效果 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .tahuo-ka,
+  .tahuo-dazhuo-slot {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ============================================================
+   本节新增（动效）：桌卡与六槽位按下微倾、状态徽标轻弹
+   只动 transform / opacity；徽标单独回应，不带动整块重排
+   ============================================================ */
+
+/* ---------- 06 卡片按下：给出过渡曲线，别硬切 ---------- */
+.dx-ya-ka {
+  transition: transform var(--dx-kuai) var(--dx-jin);
+}
+
+/* ---------- 07 状态徽标：变化时只它自己弹一下 ---------- */
+.tahuo-dazhuo-zhuang {
+  transform-origin: 50% 50%;
+}
+
+.tahuo-dazhuo-zhuang.dx-dan {
+  animation: dx-dan 360ms var(--dx-tan);
+}
+
+/* ---------- 08 减少动态效果 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .dx-ya-ka {
+    transition-duration: 120ms;
+  }
+
+  .tahuo-dazhuo-zhuang.dx-dan {
+    animation: none;
+  }
+}

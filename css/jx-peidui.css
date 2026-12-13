@@ -1,0 +1,223 @@
+/* 「这桌缺的几个人」· services.html 专用（pd = 配对）
+   跟着 .pz-kuai 的规矩：不套白卡、不加阴影，一条细线分一段。 */
+
+/* ---------- 一、四项处境：两列，芯片才排得下一行 ---------- */
+.pd-wen {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 26px;
+  padding: 14px 0 4px;
+}
+
+.pd-biao {
+  margin: 0 0 7px;
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: var(--hui);
+}
+
+/* 每组芯片横向均分整格宽度：三颗各三分之一、四颗各四分之一，
+   四块合起来才是齐的，不然每组都缩在左上角、看着参差不齐 */
+.pd-wen .jx-xuanpianzu {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.pd-wen .jx-xuanpian {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+/* ---------- 二、结果卡：印章 / 正文 / 分数，三栏一条线 ---------- */
+.pd-lie {
+  margin-top: 16px;
+}
+
+.pd-ka {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 104px;
+  gap: 14px;
+  align-items: center;
+  padding: 15px 0;
+  border-top: 1px solid var(--xian);
+  transition: background .18s ease;
+}
+
+.pd-ka:last-child {
+  border-bottom: 1px solid var(--xian);
+}
+
+/* 姓氏方章：宋体单字，比圆形头像更贴这一站的调子 */
+.pd-zhang {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  background: var(--zhuobu);
+  color: var(--zao);
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 24px;
+  line-height: 1;
+  transition: background .2s ease, color .2s ease;
+}
+
+.pd-tou {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  margin: 0 0 5px;
+}
+
+.pd-tou b {
+  font-size: 15px;
+  color: var(--mo);
+}
+
+.pd-tou span {
+  font-size: 12px;
+  color: var(--hui);
+}
+
+.pd-shuo {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.72;
+  color: var(--mo);
+}
+
+.pd-gong {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+}
+
+.pd-gong span {
+  padding: 1px 7px;
+  border: 1px solid var(--xian);
+  font-size: 11px;
+  color: var(--jinzi);
+}
+
+/* 右栏：匹配度和按钮，竖线隔开，跟着卡片中线走 */
+.pd-you {
+  display: grid;
+  justify-items: end;
+  gap: 3px;
+  padding-left: 14px;
+  border-left: 1px solid var(--xian);
+  text-align: right;
+}
+
+.pd-du {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--zhu);
+  white-space: nowrap;
+}
+
+.pd-du i {
+  margin-left: 1px;
+  font-style: normal;
+  font-size: 14px;
+  color: var(--hui);
+}
+
+.pd-biao2 {
+  font-size: 11px;
+  color: var(--hui);
+}
+
+.pd-an {
+  margin-top: 7px;
+  padding: 5px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* 坐满了：还没入桌的按钮按下去没反应，就得看着也像按不动 */
+.pd-an:disabled {
+  border-color: var(--xian);
+  color: var(--hui);
+  background: transparent;
+  cursor: not-allowed;
+  opacity: .7;
+}
+
+/* ---------- 三、已经坐下的那位 ---------- */
+.pd-ru {
+  background: rgba(138, 43, 22, .03);
+}
+
+.pd-ru .pd-zhang {
+  background: var(--zao);
+  color: var(--zhi);
+}
+
+.pd-ru .pd-du {
+  color: var(--hui);
+}
+
+/* ---------- 四、配方条里那句「含另邀几位」 ---------- */
+.pz-zeng {
+  font-size: 12px;
+  color: var(--zhu);
+}
+
+/* ---------- 五、窄屏 ---------- */
+@media (max-width: 1180px) {
+  .pd-wen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .pd-wen {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .pd-ka {
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+  }
+
+  .pd-zhang {
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+  }
+
+  .pd-tou b {
+    font-size: 14px;
+  }
+
+  /* 分数和按钮挪到下一行，不然正文被挤成一条缝 */
+  .pd-you {
+    grid-column: 1 / -1;
+    grid-auto-flow: column;
+    justify-content: start;
+    justify-items: start;
+    align-items: center;
+    gap: 10px;
+    margin-top: 2px;
+    padding: 10px 0 0;
+    border-left: 0;
+    border-top: 1px dashed var(--xian);
+    text-align: left;
+  }
+
+  .pd-du {
+    font-size: 22px;
+  }
+
+  .pd-an {
+    margin-top: 0;
+  }
+}

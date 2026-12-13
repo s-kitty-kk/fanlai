@@ -1,0 +1,313 @@
+/* ============================================================
+   首页专用：只补「手边有多少时间」这块的结果卡
+   底座（芯片、解释栏、结果卡皮肤）在 jiaohu.css，这里不重复
+   ============================================================ */
+
+#shouye-shijian .jx-jieguo h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 16px;
+  color: var(--hong);
+  margin: 0 0 8px;
+}
+
+#shouye-shijian .jx-jieguo .jx-biao {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--hui);
+  padding: 1px 8px;
+  border: 1px solid var(--xian);
+  border-radius: 999px;
+}
+
+#shouye-shijian .jx-jieguo ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+#shouye-shijian .jx-jieguo li {
+  position: relative;
+  padding-left: 12px;
+  font-size: 14px;
+}
+
+#shouye-shijian .jx-jieguo li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--hong);
+  opacity: 0.55;
+}
+
+.jx-shijian-li {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--hui);
+  margin: 0 0 4px;
+}
+
+.jx-shijian-tishi {
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0 0 12px;
+  padding-left: 10px;
+  border-left: 2px solid rgba(160, 47, 29, 0.3);
+}
+
+#shouye-shijian .jx-jieguo p:last-child {
+  margin-bottom: 0;
+}
+
+#shouye-shijian .jx-jieguo .anniu {
+  display: inline-block;
+  font-size: 13px;
+  padding: 6px 14px;
+}
+
+@media (max-width: 760px) {
+  #shouye-shijian .jx-jieguo ul {
+    gap: 4px 12px;
+  }
+}
+
+/* ============================================================
+   首页节奏与配色：别让每一块都长一个样
+   1) 三步上手条：深色窄带，一眼知道怎么用
+   2) 想先挑哪口：三张大照片门，替代「小图列表 + 大预览」
+   3) 按时间挑：窄栏居中，跟上下块错开
+   4) 不知道吃啥：深色收尾带
+   ============================================================ */
+
+/* ---------- 1 三步上手 ---------- */
+.sy-bu {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 10px 18px;
+  align-items: center;
+  margin: 18px 0 26px;
+  padding: 14px 18px;
+  background: #4a2318;
+  color: #f7ecdc;
+  border-radius: 3px;
+}
+
+.sy-bu-biao {
+  margin: 0;
+  font-size: 11.5px;
+  letter-spacing: .18em;
+  color: rgba(247, 236, 220, .62);
+  line-height: 1.5;
+}
+
+.sy-bu ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: sybu;
+}
+
+.sy-bu li a {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 10px;
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid rgba(247, 236, 220, .18);
+  border-radius: 3px;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.sy-bu li a:hover,
+.sy-bu li a:focus-visible {
+  background: rgba(247, 236, 220, .1);
+  border-color: rgba(247, 236, 220, .45);
+  transform: translateY(-1px);
+}
+
+.sy-bu li b {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4a2318;
+  background: #e8c98a;
+  border-radius: 50%;
+}
+
+.sy-bu li span {
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* ---------- 2 三扇门：照片卡片 ---------- */
+@media (min-width: 1081px) {
+  #shouye-tiaokou .changjingtai {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  #shouye-tiaokou .changjingyulan {
+    display: none;
+  }
+
+  #shouye-tiaokou .changjingliebiao {
+    display: contents;
+  }
+
+  #shouye-tiaokou .changjingka {
+    display: grid;
+    grid-template-rows: 168px auto;
+    gap: 0;
+    padding: 0;
+    background: #fffdf8;
+    border: 1px solid var(--xian);
+    border-radius: 3px;
+    overflow: hidden;
+    text-decoration: none;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+
+  #shouye-tiaokou .changjingka:hover,
+  #shouye-tiaokou .changjingka:focus-visible {
+    transform: translateY(-3px);
+    border-color: rgba(160, 47, 29, .4);
+    box-shadow: 0 14px 30px rgba(88, 34, 18, .12);
+  }
+
+  #shouye-tiaokou .changjingka > img {
+    width: 100%;
+    height: 168px;
+    object-fit: cover;
+    border-radius: 0;
+  }
+
+  #shouye-tiaokou .changjingka > span {
+    display: block;
+    padding: 10px 12px 12px;
+  }
+
+  #shouye-tiaokou .changjingka b {
+    display: block;
+    font-size: 16px;
+    color: var(--zao);
+    margin-bottom: 4px;
+  }
+
+  #shouye-tiaokou .changjingka small {
+    display: block;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--hui);
+  }
+
+  #shouye-tiaokou .changjingjiantou {
+    display: none;
+  }
+}
+
+/* ---------- 3 按时间挑：窄栏，跟上下块错开 ---------- */
+#shouye-shijian {
+  max-width: 780px;
+  margin: 0 auto 30px;
+  padding: 20px 24px 22px;
+  border-left: 3px solid rgba(160, 47, 29, .28);
+  background: transparent;
+  border-radius: 0;
+}
+
+#shouye-shijian .qutou {
+  border-bottom: 1px dashed var(--xian);
+}
+
+#shouye-shijian .jx-xuanpianzu {
+  justify-content: flex-start;
+}
+
+/* ---------- 4 收尾带 ---------- */
+#shouye-suiji {
+  margin-top: 30px;
+  padding: 22px 26px;
+  background: #4a2318;
+  color: #f7ecdc;
+  border-radius: 3px;
+}
+
+#shouye-suiji .qutou h2,
+#shouye-suiji .qutou p {
+  color: #f7ecdc;
+}
+
+#shouye-suiji .qutou p {
+  color: rgba(247, 236, 220, .72);
+}
+
+#shouye-suiji .qutou {
+  border-bottom-color: rgba(247, 236, 220, .22);
+}
+
+#shouye-suiji .anniu {
+  background: #e8c98a;
+  color: #4a2318;
+  border-color: transparent;
+}
+
+@media (max-width: 1080px) {
+  .sy-bu {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sy-bu ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #shouye-shijian {
+    max-width: none;
+    padding-left: 16px;
+  }
+}
+
+/* 三扇门：箭头由旧样式用伪元素画在右下，卡片改成图+字后它只剩一块空 */
+@media (min-width: 1081px) {
+  #shouye-tiaokou .changjingka::after,
+  #shouye-tiaokou .changjingka::before {
+    display: none !important;
+  }
+
+  #shouye-tiaokou .changjingka {
+    align-content: start;
+    min-height: 0;
+  }
+
+  #shouye-tiaokou .changjingka > span {
+    padding: 10px 12px 14px;
+  }
+
+  #shouye-tiaokou .changjingtai {
+    align-items: start;
+  }
+}
+
+/* 卡片右下那个「→」是 span，不是伪元素；卡片改图+字后它是多余的一行高度 */
+@media (min-width: 1081px) {
+  #shouye-tiaokou .changjingtai a.changjingka > span.changjingjiantou {
+    display: none !important;
+  }
+}

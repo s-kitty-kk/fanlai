@@ -1,0 +1,1373 @@
+/* ============================================================
+   搭伙吃 · 本轮新增样式
+   只给 market.html / table.html 用；css/style.css 一个字没改。
+   类名统一 tahuo- 前缀，避免和站内既有类撞名。
+   配色、圆角、字号沿用 style.css 的变量，动效只碰 transform / opacity。
+   ============================================================ */
+
+/* ---------- 01 定位状态条 ---------- */
+.tahuo-dingwei {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 12px 14px;
+  border: 1px dashed var(--xian);
+  border-radius: 10px;
+  background: var(--zhi);
+  font-size: 13.5px;
+  color: var(--mo);
+}
+
+.tahuo-dingwei-dian {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ye);
+  box-shadow: 0 0 0 4px rgba(55, 85, 65, 0.14);
+  flex: none;
+}
+
+.tahuo-dingwei-dian.cuo {
+  background: var(--zhu);
+  box-shadow: 0 0 0 4px rgba(160, 47, 29, 0.14);
+}
+
+.tahuo-dingwei-wen {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.tahuo-dingwei-wen b {
+  color: var(--zao);
+}
+
+.tahuo-dingwei-cao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.tahuo-xiaoqu {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--hui);
+}
+
+.tahuo-xiaoqu select {
+  font: inherit;
+  font-size: 13px;
+  color: var(--mo);
+  border: 1.5px solid var(--xian);
+  border-radius: 8px;
+  background: var(--bai);
+  padding: 6px 8px;
+}
+
+/* ---------- 02 胶囊按钮（半径 / 排序 / 筛选） ---------- */
+.tahuo-qian {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tahuo-dingwei + .tahuo-qian {
+  margin-top: 12px;
+}
+
+.tahuo-qian + .tahuo-qian {
+  margin-top: 10px;
+}
+
+.tahuo-qian button {
+  font: inherit;
+  font-size: 13px;
+  border: 1px solid var(--xian);
+  background: var(--zhi);
+  color: var(--hui);
+  border-radius: 16px;
+  padding: 5px 14px;
+  cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.tahuo-qian button:hover {
+  border-color: var(--zhu);
+  color: var(--zhu);
+}
+
+.tahuo-qian button[aria-pressed="true"] {
+  background: var(--zhu);
+  border-color: var(--zhu);
+  color: var(--bai);
+}
+
+.tahuo-qian button:active {
+  transform: scale(0.97);
+}
+
+.tahuo-qian button:focus-visible,
+.tahuo-renling:focus-visible,
+.tahuo-chexiao:focus-visible {
+  outline: 3px solid #2b6cb0;
+  outline-offset: 2px;
+}
+
+/* ---------- 03 附近桌列表 ---------- */
+.tahuo-liebiao {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 780px) {
+  .tahuo-liebiao {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.tahuo-ka {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  border: 1px solid var(--xian);
+  border-radius: 12px;
+  background: var(--bai);
+  padding: 14px 16px;
+  transition: transform 180ms cubic-bezier(0.2, 0.7, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.tahuo-ka:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(88, 34, 18, 0.1);
+}
+
+.tahuo-ka[data-man="1"] {
+  background: var(--ci);
+}
+
+.tahuo-ka-ding {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--hui);
+}
+
+.tahuo-juli {
+  font-family: "STKaiti", "KaiTi", serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--zao);
+  letter-spacing: 1px;
+}
+
+.tahuo-shijian {
+  white-space: nowrap;
+}
+
+.tahuo-ka-ti {
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.tahuo-ka-ti a {
+  color: var(--zao);
+}
+
+.tahuo-ka-ti a:hover {
+  color: var(--zhu);
+}
+
+.tahuo-ka-di {
+  font-size: 12.5px;
+  color: var(--hui);
+}
+
+.tahuo-biaoqian {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tahuo-biaoqian li {
+  font-size: 12px;
+  color: var(--hui);
+  border: 1px solid var(--xian);
+  background: var(--zhi);
+  border-radius: 12px;
+  padding: 1px 9px;
+}
+
+.tahuo-biaoqian li.ji {
+  color: #8a4b16;
+  border-color: rgba(168, 129, 60, 0.5);
+  background: #fdf3e2;
+}
+
+.tahuo-zuowei {
+  font-size: 13px;
+  color: var(--mo);
+}
+
+.tahuo-zuowei b {
+  color: var(--zao);
+}
+
+.tahuo-biaoji {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tahuo-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  padding: 2px 9px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+}
+
+.tahuo-badge.ji {
+  color: var(--zhu);
+  background: #fbe6de;
+  border-color: rgba(160, 47, 29, 0.3);
+}
+
+.tahuo-badge.man {
+  color: var(--hui);
+  background: var(--zhi);
+  border-color: var(--xian);
+}
+
+.tahuo-ka-zhu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 9px;
+  border-top: 1px dashed var(--xian);
+}
+
+.tahuo-touxiang {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+  border: 2px solid var(--zhi);
+}
+
+.tahuo-zhu-ming {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  color: var(--mo);
+  min-width: 0;
+}
+
+.tahuo-zhu-ming small {
+  font-size: 11.5px;
+  color: var(--hui);
+}
+
+.tahuo-ka-wei {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.tahuo-ka-wei .anniu {
+  width: 100%;
+  justify-content: center;
+}
+
+.tahuo-kawei-man {
+  font-size: 12.5px;
+  color: var(--hui);
+}
+
+/* ---------- 04 认领：进度条与四槽位 ---------- */
+.tahuo-jindu {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-bottom: 14px;
+}
+
+.tahuo-jindu-shu {
+  font-size: 14px;
+  color: var(--zao);
+}
+
+.tahuo-jindu-shu b {
+  color: var(--zhu);
+}
+
+.tahuo-jindu-tiao {
+  flex: 1 1 180px;
+  height: 8px;
+  border-radius: 8px;
+  background: var(--zhuobu);
+  overflow: hidden;
+}
+
+.tahuo-jindu-tiao span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--zhu);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 420ms cubic-bezier(0.22, 0.8, 0.28, 1);
+}
+
+.tahuo-cao {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 700px) {
+  .tahuo-cao {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.tahuo-cao-slot {
+  border: 1px solid var(--xian);
+  border-radius: 10px;
+  background: var(--bai);
+  padding: 12px 14px;
+}
+
+.tahuo-slot-ti {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--zao);
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--xian);
+}
+
+.tahuo-slot-ti small {
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--hui);
+}
+
+.tahuo-xiang {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tahuo-xiang li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px 10px;
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(220, 199, 168, 0.75);
+  font-size: 13px;
+}
+
+.tahuo-xiang li:last-child {
+  border-bottom: 0;
+}
+
+.tahuo-xiang-ming {
+  grid-column: 1;
+  color: var(--mo);
+}
+
+.tahuo-xiang-zhuang {
+  grid-column: 1;
+  font-size: 12px;
+  color: var(--hui);
+}
+
+.tahuo-xiang li .tahuo-renling,
+.tahuo-xiang li .tahuo-chexiao {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.tahuo-jinji {
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--zhu);
+  background: #fbe6de;
+  border-radius: 8px;
+  padding: 0 6px;
+  margin-left: 6px;
+}
+
+.tahuo-renling {
+  font: inherit;
+  font-size: 12.5px;
+  border: 1.5px solid var(--zhu);
+  background: var(--bai);
+  color: var(--zhu);
+  border-radius: 8px;
+  padding: 5px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 150ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.tahuo-renling:hover {
+  background: #fbe6de;
+}
+
+.tahuo-renling:active {
+  transform: scale(0.96);
+}
+
+.tahuo-chexiao {
+  font: inherit;
+  font-size: 12px;
+  border: 1px solid var(--xian);
+  background: var(--bai);
+  color: var(--hui);
+  border-radius: 8px;
+  padding: 5px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 150ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.tahuo-chexiao:active {
+  transform: scale(0.96);
+}
+
+.tahuo-xiang li.gang {
+  animation: tahuoLiang 420ms cubic-bezier(0.22, 0.8, 0.28, 1);
+}
+
+/* ---------- 05 成员头像墙 ---------- */
+.tahuo-touxiangqiang {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+}
+
+.tahuo-chengyuan {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 190px;
+  min-width: 0;
+}
+
+.tahuo-yuan {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: "STKaiti", "KaiTi", serif;
+  font-size: 19px;
+  color: var(--bai);
+  background: var(--zhu);
+  flex: none;
+}
+
+.tahuo-yuan.su {
+  background: var(--ye);
+}
+
+.tahuo-yuan.jin {
+  background: var(--jinzi);
+}
+
+.tahuo-yuan.hui {
+  background: var(--hui);
+}
+
+.tahuo-yuan.kong {
+  background: none;
+  border: 1.5px dashed var(--xian);
+  color: var(--hui);
+  font-size: 15px;
+}
+
+.tahuo-chengyuan-wen {
+  font-size: 13px;
+  color: var(--mo);
+  min-width: 0;
+}
+
+.tahuo-chengyuan-wen b {
+  display: block;
+  color: var(--zao);
+  font-size: 13.5px;
+}
+
+.tahuo-chengyuan-wen small {
+  color: var(--hui);
+  font-size: 12px;
+}
+
+/* ---------- 06 桌头 ---------- */
+.tahuo-ding {
+  border-left: 4px solid var(--zhu);
+  counter-increment: qu;
+}
+
+.tahuo-ding h1 {
+  font-size: 30px;
+  color: var(--zao);
+  letter-spacing: 0.5px;
+}
+
+.tahuo-ding-hao {
+  font-family: "STKaiti", "KaiTi", serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--hui);
+  margin-bottom: 4px;
+}
+
+.tahuo-ding-hao b {
+  color: var(--zhu);
+}
+
+.tahuo-ding-meta {
+  font-size: 13.5px;
+  color: var(--hui);
+  margin-top: 6px;
+}
+
+.tahuo-ding-que {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--zhu);
+  background: #fbe6de;
+  border: 1px solid rgba(160, 47, 29, 0.3);
+  border-radius: 12px;
+  padding: 2px 10px;
+  margin-top: 8px;
+}
+
+.tahuo-ding-cao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.tahuo-fanhui {
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+/* ---------- 07 桌边聊天（示例） ---------- */
+.tahuo-liao {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tahuo-liao li {
+  max-width: 82%;
+  background: var(--zhi);
+  border-radius: 10px 10px 10px 2px;
+  padding: 8px 12px;
+  font-size: 13.5px;
+  color: var(--mo);
+}
+
+.tahuo-liao li.wo {
+  margin-left: auto;
+  background: #fbe6de;
+  border-radius: 10px 10px 2px 10px;
+}
+
+.tahuo-liao b {
+  display: block;
+  font-size: 12px;
+  color: var(--jinzi);
+  margin-bottom: 2px;
+}
+
+.tahuo-liao time {
+  display: block;
+  font-size: 11px;
+  color: var(--hui);
+  margin-top: 2px;
+}
+
+/* ---------- 08 结算与评价 ---------- */
+.tahuo-aa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 1px dashed var(--xian);
+  border-radius: 10px;
+  background: var(--zhi);
+  font-size: 13px;
+  color: var(--hui);
+}
+
+.tahuo-aa b {
+  font-size: 18px;
+  color: var(--zhu);
+}
+
+.tahuo-pingjia {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tahuo-pingjia li {
+  border: 1px solid var(--xian);
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: var(--bai);
+  font-size: 13px;
+}
+
+.tahuo-pingjia b {
+  color: var(--zao);
+  margin-right: 8px;
+}
+
+.tahuo-xing {
+  font-size: 12px;
+  color: var(--jinzi);
+  letter-spacing: 1px;
+}
+
+.tahuo-pingjia span.tahuo-shuo {
+  display: block;
+  margin-top: 4px;
+  color: var(--mo);
+}
+
+/* ---------- 09 我的搭伙 ---------- */
+.tahuo-wode {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.tahuo-wode li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: 13px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--xian);
+}
+
+.tahuo-wode li:last-child {
+  border-bottom: 0;
+}
+
+.tahuo-wode small {
+  color: var(--hui);
+  font-size: 12px;
+}
+
+/* ---------- 10 五个空态 ---------- */
+.tahuo-konglist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.tahuo-kong {
+  border: 1px dashed var(--xian);
+  border-radius: 10px;
+  background: var(--zhi);
+  padding: 12px 14px;
+}
+
+.tahuo-kong b {
+  display: block;
+  font-size: 14px;
+  color: var(--zao);
+  margin-bottom: 4px;
+}
+
+.tahuo-kong span {
+  font-size: 12.5px;
+  color: var(--hui);
+}
+
+.tahuo-kong-zhujie {
+  font-size: 12px;
+  color: var(--hui);
+  margin-top: 10px;
+}
+
+/* ---------- 11 规则折叠条 ---------- */
+.tahuo-guize {
+  border: 1px solid var(--xian);
+  border-radius: 10px;
+  background: var(--bai);
+  padding: 2px 14px 6px;
+}
+
+.tahuo-guize + .tahuo-guize {
+  margin-top: 10px;
+}
+
+.tahuo-guize summary {
+  cursor: pointer;
+  padding: 11px 0;
+  font-family: "STKaiti", "KaiTi", serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--zao);
+}
+
+.tahuo-guize summary::marker {
+  color: var(--jinzi);
+}
+
+.tahuo-guize summary:focus-visible {
+  outline: 3px solid #2b6cb0;
+  outline-offset: 2px;
+}
+
+.tahuo-guize[open] summary {
+  border-bottom: 1px dashed var(--xian);
+  margin-bottom: 8px;
+}
+
+/* ---------- 12 完成度一览 ---------- */
+.tahuo-wancheng {
+  display: grid;
+  gap: 10px;
+}
+
+.tahuo-wancheng-hang {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 13px;
+}
+
+.tahuo-wancheng-hang b {
+  color: var(--zao);
+}
+
+.tahuo-wancheng-hang small {
+  color: var(--hui);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.tahuo-wancheng-hang .tahuo-jindu-tiao {
+  grid-column: 1 / -1;
+  height: 6px;
+}
+
+/* ---------- 13 主张横幅（复用 .lunbo，只补按钮排布） ---------- */
+.tahuo-zhuzhang {
+  counter-increment: qu;
+}
+
+.tahuo-zhuzhang .lunbowenzi h1 {
+  font-size: 34px;
+}
+
+.tahuo-zhuzhang .lunbowenzi p {
+  font-size: 14px;
+}
+
+.tahuo-hero-anniu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.tahuo-hero-anniu .anniu {
+  align-self: flex-start;
+  border-color: var(--bai);
+}
+
+.tahuo-hero-anniu .anniu.zhu {
+  border-color: var(--zhu);
+}
+
+@media (max-width: 760px) {
+  .tahuo-zhuzhang {
+    height: auto;
+    min-height: 300px;
+  }
+
+  .tahuo-zhuzhang .lunbotu {
+    position: relative;
+    min-height: 300px;
+  }
+
+  .tahuo-zhuzhang .lunbowenzi {
+    position: relative;
+    padding: 120px 20px 20px;
+  }
+
+  .tahuo-zhuzhang .lunbowenzi h1 {
+    font-size: 26px;
+  }
+
+  .tahuo-ding h1 {
+    font-size: 24px;
+  }
+}
+
+/* ---------- 14 补注 ---------- */
+.tahuo-beizhu {
+  font-size: 12.5px;
+  color: var(--hui);
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+.tahuo-kaitai {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px 18px;
+}
+
+@media (min-width: 700px) {
+  .tahuo-kaitai {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.tahuo-ziduan {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--hui);
+}
+
+.tahuo-ziduan input,
+.tahuo-ziduan select {
+  font: inherit;
+  font-size: 14px;
+  color: var(--mo);
+  border: 1.5px solid var(--xian);
+  border-radius: 8px;
+  background: var(--bai);
+  padding: 8px 10px;
+}
+
+.tahuo-ziduan input:focus,
+.tahuo-ziduan select:focus {
+  outline: none;
+  border-color: var(--zhu);
+}
+
+.tahuo-ziduan.kuan {
+  grid-column: 1 / -1;
+}
+
+.tahuo-gou {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  border: 1px dashed var(--xian);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.tahuo-gou label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--mo);
+}
+
+.tahuo-kaitai-cao {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.tahuo-kaitai-tishi {
+  font-size: 13px;
+  color: var(--ye);
+}
+
+.tahuo-kaitai-tishi.cuo {
+  color: var(--zhu);
+}
+
+.tahuo-jindu-hang {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 13px;
+}
+
+.tahuo-jindu-hang b {
+  color: var(--zao);
+}
+
+.tahuo-jindu-hang small {
+  font-size: 12px;
+  color: var(--hui);
+  white-space: nowrap;
+}
+
+.tahuo-danru {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  border: 1px solid var(--xian);
+  border-radius: 10px;
+  background: var(--zhi);
+  padding: 14px 16px;
+}
+
+.tahuo-danru-wen {
+  flex: 1 1 240px;
+  font-size: 13px;
+  color: var(--hui);
+}
+
+.tahuo-danru-wen b {
+  display: block;
+  font-size: 15px;
+  color: var(--zao);
+  margin-bottom: 3px;
+}
+
+/* ---------- 15 动效：折起系统「减少动态效果」时全关 ---------- */
+@keyframes tahuoLiang {
+  from {
+    opacity: 0.35;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tahuo-ka,
+  .tahuo-qian button,
+  .tahuo-renling,
+  .tahuo-chexiao,
+  .tahuo-jindu-tiao span,
+  .tahuo-xiang li.gang {
+    transition: none;
+    animation: none;
+    transform: none;
+  }
+}
+
+/* ---------- 16 首页首屏的桌卡区（index.html 用，全部 tahuo- 前缀） ---------- */
+.tahuo-shouye-liebiao {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 780px) {
+  .tahuo-shouye-liebiao {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .tahuo-shouye-liebiao {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tahuo-shouye-liebiao .tahuo-ka {
+  margin: 0;
+  height: 100%;
+}
+
+.tahuo-shouye-deng,
+.tahuo-shouye-kong {
+  margin: 0;
+  padding: 16px 2px;
+  color: var(--hui);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.tahuo-shouye-kong a {
+  color: var(--zhu);
+  font-weight: 600;
+}
+
+.tahuo-shouye-cao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.tahuo-shouye-bei {
+  color: var(--hui);
+  font-size: 13px;
+}
+
+/* 「这一年拍下来」里的年夜饭记录块：原来轮播第二张的照片和说明挪到这里 */
+.tahuo-jilu {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin: 18px 0 0;
+  padding: 12px;
+  background: var(--zhi);
+  border-radius: 10px;
+}
+
+.tahuo-jilu img {
+  width: 132px;
+  height: 88px;
+  flex: none;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.tahuo-jilu figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tahuo-jilu b {
+  font-size: 15px;
+  color: var(--zao);
+}
+
+.tahuo-jilu span {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--hui);
+}
+
+.tahuo-jilu a {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--zhu);
+}
+
+@media (max-width: 520px) {
+  .tahuo-jilu {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .tahuo-jilu img {
+    width: 100%;
+    height: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tahuo-shouye-liebiao .tahuo-ka,
+  .tahuo-jilu a {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ============================================================
+   17 交互动效（本轮追加，只给 index.html / table.html 用）
+   只动 transform / opacity；进度条宽度和折叠高度按规范属于例外项。
+   时长与曲线沿用 css/dongxiao.css 里的 --dx-* 变量。
+   ============================================================ */
+
+/* 17.1 认领行换状态：先往左退 4px、淡到 0.35，换完字再原路回来。
+        认领和撤回共用这一条路径，所以来回都不跳。 */
+.tahuo-xiang li {
+  transition: opacity 180ms var(--dx-jin), transform 180ms var(--dx-jin);
+}
+
+.tahuo-xiang li.dx-hang-tui {
+  opacity: 0.35;
+  transform: translateX(-4px);
+  transition: opacity 120ms var(--dx-chu), transform 120ms var(--dx-chu);
+}
+
+/* 17.2 进度条改成宽度填充：宽度是进度条本来就该动的属性，
+        原来的 scaleX 没法用 .dx-jindu-tiao 的宽度过渡，这里接手。 */
+.tahuo-jindu-tiao span.dx-jindu-tiao {
+  width: 0;
+  transform: none;
+  transition: width var(--dx-zhong) var(--dx-jin);
+}
+
+/* 17.3 规矩折叠条：按钮本身就是触发器，箭头在按钮里同步转 180° */
+.tahuo-shouye-liebiao > .tahuo-ka.dx-chuxian {
+  transition: opacity var(--dx-man) var(--dx-jin),
+    transform var(--dx-man) var(--dx-jin);
+  transition-delay: var(--dx-yan, 0ms);
+}
+
+/* 播完之后把 450ms 交回桌卡自己的 180ms，hover 抬升才跟手 */
+.tahuo-shouye-liebiao > .tahuo-ka.dx-chuxian.dx-dao:hover {
+  transition: transform 180ms var(--dx-jin), box-shadow 180ms var(--dx-jin);
+  transition-delay: 0ms;
+}
+
+.tahuo-zhedie-tou {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  font: inherit;
+  font-size: 14px;
+  color: var(--zao);
+  text-align: left;
+  border: 1px solid var(--xian);
+  border-radius: 10px;
+  background: var(--bai);
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.tahuo-zhedie-tou:hover {
+  border-color: var(--zhu);
+  color: var(--zhu);
+}
+
+.tahuo-zhedie-tou .dx-jiantou {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--jinzi);
+  display: inline-block;
+}
+
+.tahuo-zhedie-nei {
+  margin-top: 2px;
+}
+
+.tahuo-zhedie-nei .jiantiao {
+  margin-top: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tahuo-xiang li,
+  .tahuo-xiang li.dx-hang-tui,
+  .tahuo-jindu-tiao span.dx-jindu-tiao {
+    transition-duration: 120ms;
+  }
+
+  .tahuo-xiang li.dx-hang-tui {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ============================================================
+   18 大模型配菜（market.html 的「让模型帮你配这一桌」，配 js/ai-peicai.js）
+   只给这一块用，类名统一 aipeicai- 前缀，上面已有的规则一条没改。
+   动效只碰 transform / opacity，单次不超过 700ms，不用 linear。
+   ============================================================ */
+
+/* 18.1 还没配过时的空说一句，别给一块白 */
+.aipeicai-kong {
+  font-size: 13.5px;
+  color: var(--hui);
+  padding: 4px 0;
+}
+
+/* 18.2 骨架：三行，高度跟真卡片差不多，出来时不跳 */
+.aipeicai-gujia {
+  display: grid;
+  gap: 12px;
+}
+
+.aipeicai-gujia-hang {
+  height: 92px;
+  border-radius: 12px;
+}
+
+.aipeicai-deng {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--hui);
+}
+
+/* 18.3 结果头：角标写清这一版是谁配的 */
+.aipeicai-tou {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 2px 0 12px;
+}
+
+.aipeicai-jiao {
+  flex: none;
+  font-size: 12px;
+  letter-spacing: 0.2px;
+  color: var(--jinzi);
+  background: #fbf3e2;
+  border: 1px solid rgba(168, 129, 60, 0.35);
+  border-radius: 12px;
+  padding: 2px 10px;
+}
+
+.aipeicai-jiao.mo {
+  color: var(--zhu);
+  background: #fbe6de;
+  border-color: rgba(160, 47, 29, 0.32);
+}
+
+.aipeicai-kaitou {
+  flex: 1 1 240px;
+  font-size: 13.5px;
+  color: var(--mo);
+}
+
+/* 18.4 菜卡：菜名 / 为什么配它 / 主料 / 一桌怎么摆 */
+.aipeicai-kas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 760px) {
+  .aipeicai-kas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.aipeicai-ka {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  border: 1px solid var(--xian);
+  border-radius: 12px;
+  background: var(--bai);
+  padding: 14px 16px;
+}
+
+/* 进场用 .dx-chuxian 的 450ms；进完换成 180ms，按下态才跟手 */
+.aipeicai-ka.dx-dao {
+  transition: opacity var(--dx-man) var(--dx-jin),
+              transform var(--dx-kuai) var(--dx-jin),
+              box-shadow var(--dx-kuai) var(--dx-jin);
+}
+
+.aipeicai-ka:hover {
+  box-shadow: 0 10px 22px rgba(88, 34, 18, 0.1);
+}
+
+.aipeicai-ka-ti {
+  font-size: 17px;
+  color: var(--zao);
+}
+
+.aipeicai-ka p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--mo);
+}
+
+.aipeicai-ka p b {
+  display: inline-block;
+  margin-right: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--jinzi);
+}
+
+.aipeicai-ka-wei b {
+  color: var(--zhu);
+}
+
+/* 18.5 底部：总提示 + 再配一版 */
+.aipeicai-wei {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--xian);
+}
+
+.aipeicai-zhishi {
+  flex: 1 1 320px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--hui);
+}
+
+/* 18.6 失败：只在这一块说话，其余板块不动 */
+.aipeicai-cuo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-bottom: 10px;
+  padding: 10px 14px;
+  border: 1px solid rgba(160, 47, 29, 0.35);
+  border-radius: 10px;
+  background: #fbe6de;
+}
+
+.aipeicai-cuo p {
+  flex: 1 1 280px;
+  font-size: 13px;
+  color: var(--zao);
+}
+
+.aipeicai-bei {
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  color: var(--hui);
+  line-height: 1.6;
+}
+
+/* 18.7 系统要减少动态效果时，别跟它对着干 */
+@media (prefers-reduced-motion: reduce) {
+  .aipeicai-ka.dx-dao {
+    transition-duration: 120ms;
+  }
+}

@@ -1,0 +1,3038 @@
+/* ==========================================================================
+   饭来 · 版式重排（本轮新增）
+   只给 index.html / table.html / meal.html 三页用，类名一律 bj- 前缀。
+   style.css / dongxiao.css / tahuo*.css 里的规则一条没改：
+   这里只对 bj- 容器下的元素做更高优先级的覆盖。
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   00 三页通用：去掉模板的 01/02 自动编号，改用金线 + 字号做层次
+   .qutou h2::before 是 style.css 里的 CSS 计数器，不是正文文字；
+   这里只在 bj- 容器里把它关掉，避免三页长得像同一副格子。
+   -------------------------------------------------------------------------- */
+.bj-jinwan .qutou h2::before,
+.bj-liu .qutou h2::before,
+.bj-ce .qutou h2::before,
+.bj-zhuo-zhu .qutou h2::before,
+.bj-zhuo-ce .qutou h2::before,
+.bj-zhuo-di .qutou h2::before,
+.bj-shaixuanlan .qutou h2::before,
+.bj-meal-nei .qutou h2::before {
+  content: none;
+}
+
+/* ==========================================================================
+   一、index.html
+   A 通栏票根条 → B 宽幅封面 → C 左文章流 + 右 sticky 桌务栏 → D 场景入口两栏
+   ========================================================================== */
+
+/* ---------- A 今夜桌况：贴满宽度的深色票根，不再是一张白底圆角卡 ---------- */
+.bj-jinwan {
+  position: relative;
+  margin: 18px 0 4px;
+  padding: 26px 0 30px;
+  background: var(--zao);
+  color: #f7e9db;
+  border-top: 1px solid rgba(242, 211, 148, 0.45);
+  border-bottom: 1px solid rgba(242, 211, 148, 0.45);
+}
+
+/* 票根齿孔：上下两排米色小圆点，纯装饰，不占 DOM */
+.bj-jinwan::before,
+.bj-jinwan::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background-image: radial-gradient(circle at 7px 3.5px, var(--zhi) 2.2px, transparent 2.6px);
+  background-size: 15px 7px;
+  background-repeat: repeat-x;
+  pointer-events: none;
+}
+
+.bj-jinwan::before { top: -1px; }
+.bj-jinwan::after { bottom: -1px; }
+
+.bj-jinwan .tahuo-shouye {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.bj-jinwan .qutou {
+  align-items: flex-end;
+  border-bottom: 1px solid rgba(242, 211, 148, 0.26);
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+}
+
+.bj-jinwan .qutou h2 {
+  font-size: 24px;
+  letter-spacing: 0.02em;
+  color: #fdf2e4;
+}
+
+.bj-jinwan .qutou p,
+.bj-jinwan .qutou .shubiaotishi {
+  color: rgba(247, 233, 219, 0.72);
+}
+
+.bj-jinwan .qutou a {
+  color: var(--jin);
+  font-weight: 600;
+}
+
+.bj-jinwan .tahuo-shouye-liebiao { gap: 14px; }
+
+.bj-jinwan .tahuo-ka,
+.bj-jinwan .tahuo-ka[data-man="1"] {
+  background: rgba(253, 241, 226, 0.055);
+  border: 1px solid rgba(242, 211, 148, 0.3);
+  border-radius: 2px;
+  padding: 14px 16px 16px;
+}
+
+.bj-jinwan .tahuo-ka:hover {
+  background: rgba(253, 241, 226, 0.1);
+  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.22);
+}
+
+.bj-jinwan .tahuo-juli { color: var(--jin); }
+.bj-jinwan .tahuo-shijian { color: rgba(247, 233, 219, 0.64); }
+.bj-jinwan .tahuo-ka-di { color: rgba(247, 233, 219, 0.64); }
+.bj-jinwan .tahuo-ka-ti a { color: #fff6ea; }
+.bj-jinwan .tahuo-ka-ti a:hover { color: var(--jin); }
+
+.bj-jinwan .tahuo-biaoqian li {
+  background: transparent;
+  border-color: rgba(242, 211, 148, 0.3);
+  color: rgba(247, 233, 219, 0.76);
+}
+
+.bj-jinwan .tahuo-biaoqian li.ji {
+  background: rgba(160, 47, 29, 0.34);
+  border-color: rgba(242, 211, 148, 0.42);
+  color: #ffe6cc;
+}
+
+.bj-jinwan .tahuo-badge.ji {
+  background: rgba(160, 47, 29, 0.3);
+  border-color: rgba(242, 211, 148, 0.4);
+  color: #ffd9b0;
+}
+
+.bj-jinwan .tahuo-badge.man {
+  background: transparent;
+  border-color: rgba(242, 211, 148, 0.26);
+  color: rgba(247, 233, 219, 0.72);
+}
+
+.bj-jinwan .tahuo-zuowei { color: rgba(247, 233, 219, 0.8); }
+.bj-jinwan .tahuo-zuowei b { color: var(--jin); }
+.bj-jinwan .tahuo-ka-zhu { border-top-color: rgba(242, 211, 148, 0.2); }
+.bj-jinwan .tahuo-zhu-ming { color: #f7e9db; }
+.bj-jinwan .tahuo-zhu-ming small { color: rgba(247, 233, 219, 0.58); }
+.bj-jinwan .tahuo-touxiang { border-color: rgba(242, 211, 148, 0.28); }
+
+.bj-jinwan .tahuo-ka-wei .anniu.zhu {
+  background: var(--jin);
+  border-color: var(--jin);
+  color: var(--zao);
+  font-weight: 700;
+}
+
+.bj-jinwan .tahuo-ka-wei .anniu.zhu:hover { background: #ffe4b0; }
+
+.bj-jinwan .tahuo-shouye-cao {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(242, 211, 148, 0.22);
+}
+
+.bj-jinwan .tahuo-shouye-bei { color: rgba(247, 233, 219, 0.64); }
+.bj-jinwan .tahuo-shouye-deng,
+.bj-jinwan .tahuo-shouye-kong { color: rgba(247, 233, 219, 0.7); }
+.bj-jinwan .tahuo-shouye-kong a { color: var(--jin); }
+
+/* ---------- B 封面条：轮播从 340 压到 300，横着看像一张封面 ---------- */
+.bj-fengmian .lunbo {
+  height: 300px;
+  margin: 16px 0 22px;
+  border-radius: 3px;
+}
+
+.bj-fengmian .lunbowenzi h1 {
+  font-size: 40px;
+}
+
+/* ---------- C 主体：左 1fr 文章流 / 右 300px sticky 桌务栏 ---------- */
+.bj-zhuti {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 42px;
+  align-items: start;
+  padding-top: 6px;
+}
+
+.bj-liu { min-width: 0; }
+
+/* 左侧不要白底圆角卡：只留一条分隔线，读起来像一篇文章 */
+.bj-liu > .qu {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--xian);
+  border-radius: 0;
+  padding: 26px 0 30px;
+  margin: 0;
+}
+
+.bj-liu > .qu:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.bj-liu > .qu:last-child { padding-bottom: 10px; }
+
+.bj-liu .qutou {
+  align-items: baseline;
+  flex-wrap: wrap;
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 16px;
+}
+
+.bj-liu .qutou h2 {
+  position: relative;
+  padding-left: 14px;
+  font-size: 25px;
+  letter-spacing: 0.01em;
+}
+
+/* 编号关掉之后用一根金线代替序号 */
+.bj-liu .qutou h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.26em;
+  bottom: 0.2em;
+  width: 3px;
+  background: var(--jinzi);
+}
+
+/* 厨房实拍块在文章流里改成一条米色片段，不再是渐变圆角卡 */
+.bj-liu > .qu.shipinqu {
+  margin: 10px 0 22px;
+  padding: 24px 26px;
+  border: 1px solid rgba(168, 129, 60, 0.26);
+  border-radius: 2px;
+  gap: 26px;
+}
+
+/* ---------- 右侧 sticky 桌务栏 ---------- */
+.bj-ce {
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 0 0;
+  border-top: 3px solid var(--zao);
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.bj-ce > .qu {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--xian);
+  border-radius: 0;
+  padding: 14px 0 16px;
+  margin: 0;
+}
+
+.bj-ce > .qu:last-child { border-bottom: 0; }
+
+.bj-ce .qutou {
+  display: block;
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 12px;
+}
+
+.bj-ce .qutou h2 { font-size: 17px; }
+.bj-ce .qutou p { margin-top: 3px; font-size: 11.5px; line-height: 1.6; }
+
+/* 按饭桌进：四个入口竖排成一条目录，左侧一道色条分桌 */
+.bj-ce .zhuantiqu {
+  flex-direction: column;
+  gap: 0;
+  flex-wrap: nowrap;
+}
+
+.bj-ce .zhuanti,
+.bj-ce .zhuanti:nth-child(2),
+.bj-ce .zhuanti:nth-child(3),
+.bj-ce .zhuanti:nth-child(4) {
+  flex: none;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 2px 9px 12px;
+  border: 0;
+  border-left: 2px solid var(--xian);
+  border-radius: 0;
+  background: transparent;
+  color: var(--mo);
+  text-align: left;
+}
+
+.bj-ce .zhuanti:nth-child(1) { border-left-color: var(--zhu); }
+.bj-ce .zhuanti:nth-child(2) { border-left-color: #b4562c; }
+.bj-ce .zhuanti:nth-child(3) { border-left-color: var(--zao); }
+.bj-ce .zhuanti:nth-child(4) { border-left-color: var(--ye); }
+
+.bj-ce .zhuanti:hover,
+.bj-ce .zhuanti:focus-visible {
+  background: var(--zhi);
+  transform: none;
+  filter: none;
+  box-shadow: none;
+}
+
+.bj-ce .zhuanti b {
+  font-family: "Microsoft YaHei", sans-serif;
+  font-size: 15px;
+  color: var(--zao);
+}
+
+.bj-ce .zhuanti small {
+  font-size: 11.5px;
+  color: var(--hui);
+  text-align: right;
+}
+
+/* 按人头买菜：三张图改成「小图 + 一行字」的条目 */
+.bj-ce .peicai {
+  flex-direction: column;
+  gap: 0;
+}
+
+.bj-ce .peicai figure {
+  flex: none;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px dashed var(--xian);
+  border-radius: 0;
+  background: transparent;
+}
+
+.bj-ce .peicai figure:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.bj-ce .peicai figure:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.bj-ce .peicai img {
+  width: 84px;
+  height: 72px;
+  aspect-ratio: auto;
+  border-radius: 2px;
+}
+
+.bj-ce .peicai figcaption { padding: 0; }
+.bj-ce .peicai b { font-size: 13.5px; margin-bottom: 2px; }
+.bj-ce .peicai span { font-size: 11.5px; line-height: 1.62; }
+
+/* ---------- D 场景入口与说明：两栏并列收尾 ---------- */
+.bj-fu {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 34px;
+  align-items: start;
+  margin-top: 24px;
+  padding-top: 26px;
+  border-top: 1px solid var(--xian);
+}
+
+.bj-fu .zuolan,
+.bj-fu .youlan {
+  width: auto;
+  flex: none;
+  display: block;
+}
+
+.bj-fu .cequ {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--xian);
+  border-radius: 0;
+  padding: 0 0 18px;
+  margin: 0 0 18px;
+}
+
+.bj-fu .cequ:last-child {
+  border-bottom: 0;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* 四个场景入口在这条栏里横排，不竖着堆 */
+.bj-fu .zuolan > .cequ:first-child {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.bj-fu .zuolan > .cequ:first-child > h3 { grid-column: 1 / -1; margin-bottom: 0; }
+
+.bj-fu .zuolan .cekuai {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 0;
+  border-bottom: 0;
+}
+
+.bj-fu .zuolan .cekuai img {
+  width: 100%;
+  height: 78px;
+  border-radius: 2px;
+}
+
+.bj-fu .paihang li { font-size: 12.5px; }
+
+/* ==========================================================================
+   二、table.html
+   左 2/3 主叙事 → 右 1/3 sticky 桌况面板 → 底部通栏两列
+   ========================================================================== */
+.bj-zhuo { padding-top: 8px; }
+
+.bj-zhuo-ge {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.bj-zhuo-zhu { min-width: 0; }
+
+.bj-zhuo-zhu > .qu {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--xian);
+  border-radius: 0;
+  padding: 24px 0 28px;
+  margin: 0;
+}
+
+/* 桌头还是桌头：留底色和左侧红条，但不要圆角 */
+.bj-zhuo-zhu > .qu.tahuo-ding {
+  background: var(--ci);
+  border: 0;
+  border-left: 4px solid var(--zhu);
+  border-radius: 0;
+  padding: 22px 24px 24px;
+  margin-bottom: 2px;
+}
+
+.bj-zhuo-zhu .qutou {
+  align-items: baseline;
+  flex-wrap: wrap;
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 14px;
+}
+
+.bj-zhuo-zhu .qutou h2 {
+  position: relative;
+  padding-left: 12px;
+  font-size: 23px;
+}
+
+.bj-zhuo-zhu .qutou h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.26em;
+  bottom: 0.2em;
+  width: 3px;
+  background: var(--jinzi);
+}
+
+.bj-zhuo-zhu > .qu:first-child .qutou h2::after { content: none; }
+.bj-zhuo-zhu > .qu:first-child .qutou h2 { padding-left: 0; }
+
+.bj-zhuo-zhu .tahuo-liao li { font-size: 13.5px; }
+
+/* ---------- 右侧 sticky 桌况面板 ---------- */
+.bj-zhuo-ce {
+  position: sticky;
+  top: 84px;
+  align-self: start;
+}
+
+.bj-zhuo-ce-nei {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 0 0;
+  border-top: 3px solid var(--zao);
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.bj-zhuo-ce .qu {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--xian);
+  border-radius: 0;
+  padding: 14px 0 16px;
+  margin: 0;
+}
+
+.bj-zhuo-ce .qu:last-of-type { border-bottom: 0; }
+
+.bj-zhuo-ce .qutou {
+  align-items: baseline;
+  flex-wrap: wrap;
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 10px;
+}
+
+.bj-zhuo-ce .qutou h2 { font-size: 17px; }
+.bj-zhuo-ce .qutou p { font-size: 11.5px; line-height: 1.55; }
+
+/* 名单竖排，头像收到 34px */
+.bj-zhuo-ce .tahuo-touxiangqiang {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 10px;
+}
+
+.bj-zhuo-ce .tahuo-chengyuan {
+  flex: none;
+  gap: 8px;
+}
+
+.bj-zhuo-ce .tahuo-yuan {
+  width: 34px;
+  height: 34px;
+  font-size: 15px;
+}
+
+.bj-zhuo-ce .tahuo-touxiang {
+  width: 34px;
+  height: 34px;
+  border-width: 1px;
+}
+
+.bj-zhuo-ce .tahuo-chengyuan-wen b { font-size: 12.5px; }
+.bj-zhuo-ce .tahuo-chengyuan-wen small { font-size: 11px; line-height: 1.5; }
+.bj-zhuo-ce .tahuo-beizhu { font-size: 11.5px; }
+
+/* 规矩：前三条是硬规矩，给红条；后两条老习惯压淡 */
+.bj-zhuo-ce .tahuo-zhedie-tou {
+  border-radius: 0;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  background: var(--zhi);
+}
+
+.bj-zhuo-ce .tahuo-zhedie-nei { margin-top: 10px; }
+
+.bj-zhuo-ce .jiantiao li {
+  padding: 8px 0 8px 10px;
+  border-left: 2px solid var(--zhu);
+  border-bottom: 1px dashed var(--xian);
+}
+
+.bj-zhuo-ce .jiantiao li::before { display: none; }
+.bj-zhuo-ce .jiantiao li:nth-child(n + 4) {
+  border-left-color: var(--xian);
+  opacity: 0.75;
+}
+.bj-zhuo-ce .jiantiao li:last-child { border-bottom: 0; }
+.bj-zhuo-ce .jiantiao span { font-size: 13px; }
+.bj-zhuo-ce .jiantiao small { font-size: 11.5px; line-height: 1.62; margin-top: 3px; }
+
+/* 进这桌的两个按钮：竖排到底，面板滚到哪都够得着 */
+.bj-zhuo-cao {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 0 4px;
+}
+
+.bj-zhuo-cao .anniu {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ---------- 底部通栏两列 ---------- */
+.bj-zhuo-di {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+  margin-top: 26px;
+  padding-top: 26px;
+  border-top: 1px solid var(--xian);
+}
+
+.bj-zhuo-di > .qu {
+  background: var(--ci);
+  border: 1px solid var(--xian);
+  border-radius: 0;
+  padding: 20px 22px;
+  margin: 0;
+}
+
+.bj-zhuo-di .qutou {
+  align-items: baseline;
+  flex-wrap: wrap;
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 14px;
+}
+
+.bj-zhuo-di .qutou h2 { font-size: 20px; }
+
+.bj-zhuo-di .caipinliebiao .caipinka {
+  border-radius: 2px;
+}
+
+.bj-zhuo-di .tahuo-konglist { gap: 10px; }
+
+/* ==========================================================================
+   三、meal.html
+   窄封面 → 左 220px 常驻筛选栏 + 右菜卡网格 → 网格下方两栏并列
+   ========================================================================== */
+
+/* ---------- 顶部：横幅压成窄封面 ---------- */
+.bj-meal-fengmian .lunbo {
+  height: 220px;
+  margin: 14px 0 18px;
+  border-radius: 3px;
+}
+
+.bj-meal-fengmian .lunbowenzi h1 { font-size: 34px; }
+
+/* ---------- 主区：筛选栏 + 网格 ---------- */
+.bj-meal {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 30px;
+  align-items: start;
+}
+
+/* 左侧常驻筛选栏 */
+.bj-shaixuanlan {
+  position: sticky;
+  top: 84px;
+  align-self: start;
+  padding: 14px 0 0;
+  border-top: 3px solid var(--zao);
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+
+.bj-shaixuanlan > .qu {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--xian);
+  border-radius: 0;
+  padding: 14px 0 16px;
+  margin: 0;
+}
+
+.bj-shaixuanlan > .qu:last-child {
+  border-bottom: 0;
+  padding-bottom: 4px;
+}
+
+.bj-shaixuanlan .qutou {
+  display: block;
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 10px;
+}
+
+.bj-shaixuanlan .qutou h2 {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.bj-shaixuanlan .qutou p {
+  margin-top: 4px;
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.bj-shaixuanlan .qutou a {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 11.5px;
+}
+
+/* 原来的 .shaixuan 是 sticky 的整条筛选带，这里拆成栏里的竖排 */
+.bj-shaixuanlan .shaixuan {
+  position: static;
+  top: auto;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+}
+
+.bj-shaixuanlan .shaixuanhang {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.bj-shaixuanlan .sousuokuang {
+  flex: none;
+  width: 100%;
+  min-width: 0;
+}
+
+.bj-shaixuanlan .sousuokuang input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.bj-shaixuanlan .sousuokuang button {
+  padding: 8px 11px;
+  font-size: 13px;
+}
+
+.bj-shaixuanlan .anniu {
+  width: 100%;
+  justify-content: center;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.bj-shaixuanlan .tahuo-suiji-jieguo {
+  margin-top: 8px;
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.bj-shaixuanlan .fenleilie {
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.bj-shaixuanlan .fenleianniu {
+  border-radius: 2px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+/* 「按耗时找 / 按锅具找」两张表在 220px 里改成条目式：
+   每行一条，单元格用「·」隔开；表头收成一行小字说明。正文一个字没动。 */
+.bj-shaixuanlan .kuaicha {
+  display: block;
+  font-size: 12.5px;
+}
+
+.bj-shaixuanlan .kuaicha thead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: 1px dashed rgba(160, 47, 29, 0.22);
+}
+
+.bj-shaixuanlan .kuaicha thead tr { display: contents; }
+
+.bj-shaixuanlan .kuaicha th {
+  display: inline-block;
+  width: auto;
+  padding: 0;
+  border: 0;
+  font-family: "Microsoft YaHei", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--hui);
+  white-space: normal;
+}
+
+.bj-shaixuanlan .kuaicha tbody { display: block; }
+
+.bj-shaixuanlan .kuaicha tr {
+  display: block;
+  padding: 7px 0;
+  border-bottom: 1px dashed rgba(160, 47, 29, 0.14);
+}
+
+.bj-shaixuanlan .kuaicha tr:last-child { border-bottom: 0; }
+
+.bj-shaixuanlan .kuaicha td {
+  display: inline;
+  padding: 0;
+  border: 0;
+  font-size: 12.5px;
+  font-weight: 400;
+  white-space: normal;
+  line-height: 1.7;
+}
+
+.bj-shaixuanlan .kuaicha td:first-child {
+  color: var(--zhu);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.bj-shaixuanlan .kuaicha td + td::before {
+  content: " · ";
+  color: var(--jinzi);
+}
+
+/* ---------- 右侧：菜卡网格 ---------- */
+.bj-meal-nei { min-width: 0; }
+
+.bj-caipan {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0 0 8px;
+}
+
+.bj-caipan .caipinliebiao {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.bj-caipan .caipinliebiao .caipinka {
+  width: auto;
+  border-radius: 3px;
+}
+
+.bj-caipan .jieguo {
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--xian);
+}
+
+/* ---------- 网格下方：两栏并列 ---------- */
+.bj-meal-liang {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--xian);
+}
+
+.bj-meal-liang > .qu,
+.bj-meal-liang > .zuolan {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.bj-meal-liang .qutou {
+  align-items: baseline;
+  flex-wrap: wrap;
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 12px;
+}
+
+.bj-meal-liang .qutou h2 { font-size: 18px; }
+.bj-meal-liang .qutou p { font-size: 12px; }
+
+/* 厨房视频在窄栏里改成上下排 */
+.bj-meal-liang .shipinkuai {
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bj-meal-liang .shipin {
+  width: 100%;
+  border-radius: 2px;
+}
+
+.bj-meal-liang .kuaicha { font-size: 12.5px; }
+.bj-meal-liang .kuaicha th { white-space: normal; font-size: 13px; }
+.bj-meal-liang .kuaicha td,
+.bj-meal-liang .kuaicha th { padding: 8px 6px; }
+
+/* 栏目里的场景入口：竖排四条，跟左栏节奏一致 */
+.bj-meal-liang .zuolan .cequ {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin-bottom: 16px;
+}
+.bj-meal-liang .zuolan .cequ:last-child { margin-bottom: 0; }
+.bj-meal-liang .zuolan .cekuai img {
+  width: 56px;
+  height: 44px;
+}
+
+/* ---------- 收藏引导条 + 页尾说明 ---------- */
+.bj-meal-xingdong {
+  margin-top: 28px;
+}
+
+.bj-meal-xingdong .xingdong { border-radius: 2px; }
+
+.bj-meal-jiao {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--xian);
+}
+
+.bj-meal-jiao .youlan {
+  width: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.bj-meal-jiao .cequ {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.bj-meal-jiao .cequ h3 { font-size: 15px; }
+.bj-meal-jiao .cequ p { font-size: 12.5px; }
+
+/* ==========================================================================
+   四、响应式：900px 以下三页全部单列，760 以下按手机收一遍
+   ========================================================================== */
+@media (max-width: 900px) {
+  .bj-zhuti {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  .bj-ce,
+  .bj-zhuo-ce,
+  .bj-shaixuanlan {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .bj-fu { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+
+  .bj-zhuo-ge { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .bj-zhuo-di { grid-template-columns: minmax(0, 1fr); }
+
+  /* 面板落到正文之后：名单恢复横排，省一屏 */
+  .bj-zhuo-ce .tahuo-touxiangqiang { flex-direction: row; flex-wrap: wrap; }
+  .bj-zhuo-ce .tahuo-chengyuan { flex: 1 1 40%; }
+  .bj-zhuo-cao { flex-direction: row; flex-wrap: wrap; }
+  .bj-zhuo-cao .anniu { width: auto; flex: 1 1 160px; }
+
+  .bj-meal { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .bj-shaixuanlan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; }
+  .bj-shaixuanlan > .qu:first-child { grid-column: 1 / -1; }
+  .bj-shaixuanlan .shaixuanhang { flex-direction: row; flex-wrap: wrap; }
+  .bj-shaixuanlan .sousuokuang { flex: 1 1 100%; }
+  .bj-shaixuanlan .anniu { width: auto; flex: 1 1 140px; }
+
+  .bj-meal-liang { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .bj-meal-jiao .youlan { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}
+
+@media (max-width: 760px) {
+  .bj-jinwan { padding: 20px 0 24px; }
+  .bj-jinwan .qutou h2 { font-size: 20px; }
+
+  .bj-fengmian .lunbo { height: 210px; margin: 12px 0 16px; }
+  .bj-fengmian .lunbowenzi h1 { font-size: 26px; }
+
+  .bj-liu .qutou h2 { font-size: 21px; }
+  .bj-liu > .qu { padding: 22px 0 24px; }
+  .bj-liu > .qu.shipinqu { padding: 18px 16px; }
+
+  .bj-zhuo-zhu .qutou h2 { font-size: 20px; }
+  .bj-zhuo-zhu > .qu { padding: 20px 0 22px; }
+  .bj-zhuo-zhu > .qu.tahuo-ding { padding: 18px 16px 20px; }
+  .bj-zhuo-di > .qu { padding: 16px 14px; }
+
+  .bj-meal-fengmian .lunbo { height: 170px; margin: 12px 0 14px; }
+  .bj-meal-fengmian .lunbowenzi h1 { font-size: 24px; }
+
+  .bj-shaixuanlan {
+    display: block;
+    max-height: none;
+  }
+
+  .bj-caipan .caipinliebiao { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+  .bj-fu .zuolan > .cequ:first-child { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bj-fu .zuolan > .cequ:first-child > h3 { grid-column: 1 / -1; }
+}
+
+@media (max-width: 520px) {
+  .bj-caipan .caipinliebiao { grid-template-columns: minmax(0, 1fr); }
+  .bj-ce .peicai figure { grid-template-columns: 72px minmax(0, 1fr); }
+  .bj-ce .peicai img { width: 72px; height: 62px; }
+}
+
+/* ======================================================================
+   buju.css · market.html / detail.html（bj-market-detail 分节）
+   ----------------------------------------------------------------------
+   market：吸附筛选条 + 桌卡网格 + 工具区两栏 + 说明区双列
+   detail：左 200px 目录 — 中 1fr 正文 — 右 260px 吸顶
+   只放版式，颜色走 style.css 变量，bj- 前缀。
+   ====================================================================== */
+
+/* ======================================================================
+   01 market.html · 搭伙集市
+   A 吸附筛选条（片区 + 排序）→ B 窄封面 → C 桌卡网格
+   → D 工具区两栏 → E 说明区双列
+   ====================================================================== */
+
+/* ---------- A. 顶部吸附筛选条 ---------- */
+.bj-market .bj-filter {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin: 4px 0 18px;
+  padding: 6px 14px 4px;
+  background: rgba(255, 250, 240, 0.97);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--xian);
+  border-radius: 12px;
+  box-shadow: 0 12px 26px -20px rgba(88, 34, 20, 0.7);
+}
+
+/* 两条筛选压成两行：左标签定宽，右边控件横排 */
+.bj-market .bj-filter .bj-fqu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 7px 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.bj-market .bj-filter .bj-fqu + .bj-fqu {
+  border-top: 1px dashed var(--xian);
+}
+
+.bj-market .bj-filter .bj-fqu > .qutou {
+  display: block;
+  flex: 0 0 auto;
+  width: 168px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.bj-market .bj-filter .bj-fqu > .qutou h2 {
+  font-size: 13px;
+  letter-spacing: 0.4px;
+  line-height: 1.4;
+}
+
+.bj-market .bj-filter .bj-fqu > .qutou h2::before {
+  content: none;
+  counter-increment: none;
+}
+
+.bj-market .bj-filter .bj-fqu > .qutou p {
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--hui);
+}
+
+.bj-market .bj-filter .tahuo-dingwei {
+  flex: 1 1 260px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  gap: 4px 10px;
+  font-size: 12.5px;
+}
+
+.bj-market .bj-filter .tahuo-dingwei-wen {
+  flex: 1 1 200px;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.bj-market .bj-filter .tahuo-dingwei-cao {
+  gap: 6px;
+}
+
+.bj-market .bj-filter .tahuo-dingwei-cao .anniu {
+  padding: 3px 10px;
+  font-size: 12px;
+}
+
+.bj-market .bj-filter .tahuo-xiaoqu {
+  font-size: 12px;
+  gap: 6px;
+}
+
+.bj-market .bj-filter .tahuo-xiaoqu select {
+  padding: 3px 6px;
+  font-size: 12px;
+}
+
+.bj-market .bj-filter .tahuo-qian {
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  gap: 6px;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.bj-market .bj-filter .tahuo-qian::-webkit-scrollbar {
+  height: 0;
+}
+
+.bj-market .bj-filter .tahuo-qian button {
+  padding: 4px 12px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+/* ---------- B. 窄封面（今晚这顿） ---------- */
+.bj-market .bj-hero {
+  height: 176px;
+  margin: 0 0 20px;
+  border-radius: 12px;
+  counter-increment: none;
+}
+
+.bj-market .bj-hero .lunbotu {
+  min-height: 0;
+}
+
+.bj-market .bj-hero .lunbotu img {
+  height: 100%;
+  max-width: 40%;
+  right: 1.5%;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.bj-market .bj-hero .lunbowenzi {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 16px 46% 16px 24px;
+}
+
+.bj-market .bj-hero .lunbowenzi h1 {
+  font-size: 26px;
+  line-height: 1.3;
+}
+
+.bj-market .bj-hero .lunbowenzi p {
+  font-size: 13px;
+}
+
+.bj-market .bj-hero .tahuo-hero-anniu {
+  margin-top: 6px;
+}
+
+.bj-market .bj-hero .tahuo-hero-anniu .anniu {
+  padding: 5px 14px;
+  font-size: 13px;
+}
+
+/* ---------- C. 桌卡网格（外面不再套一张大白卡） ---------- */
+.bj-market .bj-fujin {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin-bottom: 26px;
+  scroll-margin-top: 128px;
+}
+
+.bj-market .bj-fujin .qutou {
+  align-items: flex-end;
+  padding-bottom: 8px;
+}
+
+.bj-market .bj-fujin .qutou h2 {
+  font-size: 23px;
+}
+
+.bj-market #tahuo-liebiao {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 16px;
+}
+
+@media (min-width: 760px) {
+  .bj-market #tahuo-liebiao {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .bj-market #tahuo-liebiao {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* 缺人的桌跨两列：只在有两张卡以上时才跨，避免单卡留空列 */
+  .bj-market #tahuo-liebiao:has(> .tahuo-ka:nth-child(2)) > .tahuo-ka:first-child:not([data-man="1"]) {
+    grid-column: span 2;
+  }
+}
+
+/* ---------- D. 工具区两栏：开一桌 ｜ 配这一桌 ---------- */
+.bj-market .bj-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+@media (min-width: 900px) {
+  .bj-market .bj-tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+.bj-market .bj-tools > .qu {
+  margin: 0;
+}
+
+.bj-market .bj-tools .qu {
+  scroll-margin-top: 128px;
+}
+
+/* 工具区里表单不再自己拆两列，跟着栏宽走 */
+.bj-market .bj-tools .tahuo-kaitai {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+/* ---------- E. 说明区双列 ---------- */
+.bj-market .bj-biji {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+
+@media (min-width: 900px) {
+  .bj-market .bj-biji {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .bj-market .bj-biji > .bj-biji-kuan {
+    grid-column: 1 / -1;
+  }
+}
+
+.bj-market .bj-biji > .qu {
+  margin: 0;
+}
+
+.bj-market .bj-biji .tahuo-konglist {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+/* ---------- 窄屏：标签独占一行，控件横滑 ---------- */
+@media (max-width: 760px) {
+  .bj-market .bj-filter {
+    padding: 4px 10px 2px;
+    border-radius: 10px;
+  }
+
+  .bj-market .bj-filter .bj-fqu {
+    gap: 4px 10px;
+    padding: 6px 0;
+  }
+
+  .bj-market .bj-filter .bj-fqu > .qutou {
+    width: 100%;
+  }
+
+  .bj-market .bj-filter .tahuo-dingwei {
+    flex: 1 1 100%;
+  }
+
+  .bj-market .bj-filter .tahuo-dingwei-wen {
+    -webkit-line-clamp: 2;
+  }
+
+  .bj-market .bj-hero {
+    /* tahuo.css 在 <=760 给 .tahuo-zhuzhang 撑了 min-height:300px，
+       这里必须一起清掉，否则文字块只占 133px、底下露出一条空的红底 */
+    height: auto;
+    min-height: 0;
+  }
+
+  .bj-market .bj-hero .lunbotu {
+    min-height: 0;
+  }
+
+  .bj-market .bj-hero .lunbowenzi {
+    padding: 16px 20px;
+  }
+
+  .bj-market .bj-hero .lunbowenzi h1 {
+    font-size: 20px;
+  }
+
+  .bj-market .bj-hero .lunbotu img {
+    display: none;
+  }
+}
+
+/* ======================================================================
+   02 detail.html · 单道菜
+   左 200px 目录（吸顶）— 中 1fr 正文（步骤竖向时间轴）— 右 260px 吸顶
+   → 1100px 两栏（目录并到正文上方）→ 900px 单列
+   ====================================================================== */
+
+.bj-detail-sanlan {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 260px;
+  gap: 20px;
+  /* .sanlan 原本是 flex-start，这里必须显式回到 stretch：
+     左栏要跟整行一样高，目录才能一路吸顶 */
+  align-items: stretch;
+  padding-bottom: 8px;
+}
+
+/* ---------- 左：本页目录 ---------- */
+.bj-detail .bj-toc {
+  width: auto;
+  flex: none;
+}
+
+.bj-detail .bj-toc > .cequ {
+  margin-bottom: 16px;
+}
+
+.bj-detail .bj-toc-kuai {
+  position: sticky;
+  top: 14px;
+}
+
+.bj-toc-list {
+  list-style: none;
+  display: grid;
+  gap: 0;
+}
+
+.bj-toc-list a {
+  display: block;
+  padding: 6px 0;
+  font-size: 13px;
+  color: var(--hui);
+  border-bottom: 1px dashed var(--xian);
+}
+
+.bj-toc-list li:last-child a {
+  border-bottom: 0;
+}
+
+.bj-toc-list a:hover {
+  color: var(--zhu);
+}
+
+/* ---------- 中：正文与步骤时间轴 ---------- */
+.bj-detail .zhonglan > .qu {
+  margin-bottom: 16px;
+}
+
+.bj-detail .zhonglan > .qu:last-child {
+  margin-bottom: 0;
+}
+
+.bj-detail #bj-jiancha {
+  scroll-margin-top: 16px;
+}
+
+/* 分步做法：纯 CSS 加一条竖线 + 每步一个圆点，HTML 结构不动 */
+.bj-detail #xqbuzhou {
+  position: relative;
+  margin: 0 0 18px;
+  padding-left: 30px;
+  list-style: none;
+}
+
+.bj-detail #xqbuzhou::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--zhu), rgba(160, 47, 29, 0.16));
+}
+
+.bj-detail #xqbuzhou > .buzhouka {
+  position: relative;
+  margin: 0 0 14px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.bj-detail #xqbuzhou > .buzhouka:last-child {
+  margin-bottom: 0;
+}
+
+.bj-detail #xqbuzhou > .buzhouka::before {
+  content: "";
+  position: absolute;
+  left: -28px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--zhu);
+  border-radius: 50%;
+  background: var(--ci);
+  box-shadow: 0 0 0 3px var(--ci);
+}
+
+.bj-detail #xqbuzhou .buzhoutiao {
+  padding: 0 0 8px;
+}
+
+.bj-detail #xqbuzhou .buzhounei {
+  padding: 0 0 6px;
+}
+
+.bj-detail #xqbuzhou .buzhouming {
+  font-size: 15px;
+}
+
+/* ---------- 右：食材清单 + 加入这一桌（吸顶） ---------- */
+.bj-detail .bj-side {
+  width: auto;
+  flex: none;
+  position: sticky;
+  top: 14px;
+  align-self: start;
+  max-height: calc(100vh - 28px);
+  overflow: auto;
+  scrollbar-width: thin;
+  scroll-margin-top: 14px;
+}
+
+.bj-detail .bj-side > .cequ {
+  margin-bottom: 14px;
+}
+
+.bj-detail .bj-side .shicaiqingdan {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin: 0;
+}
+
+.bj-detail .bj-side .shicaikuai h3 {
+  font-size: 14px;
+  color: var(--zao);
+  margin-bottom: 6px;
+}
+
+.bj-detail .bj-side .shicaiqingdan li {
+  font-size: 13px;
+  padding: 5px 0;
+}
+
+/* 转化条改成侧栏里的一条常驻卡 */
+.bj-detail #bj-jiaru {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: 12px;
+}
+
+.bj-detail #bj-jiaru > div {
+  width: 100%;
+}
+
+.bj-detail #bj-jiaru .tahuo-zhuanhua-ti {
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+
+.bj-detail #bj-jiaru .tahuo-zhuanhua-shuo {
+  font-size: 12.5px;
+}
+
+.bj-detail #bj-jiaru .tahuo-zhuanhua-cao .anniu {
+  display: block;
+  text-align: center;
+}
+
+/* ---------- 底部说明带：三条说明并排 ---------- */
+.bj-detail .bj-fu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 18px;
+}
+
+@media (min-width: 900px) {
+  .bj-detail .bj-fu {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.bj-detail .bj-fu > .cequ {
+  margin: 0;
+}
+
+/* ---------- 1100px：收成两栏，目录整条并到正文上方 ---------- */
+@media (max-width: 1100px) {
+  .bj-detail-sanlan {
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 16px;
+  }
+
+  .bj-detail .bj-toc {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .bj-detail .bj-toc > .cequ {
+    margin: 0;
+  }
+
+  .bj-detail .bj-toc-kuai {
+    position: static;
+  }
+
+  .bj-detail .zhonglan {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .bj-detail .bj-side {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+/* ---------- 900px：单列，目录变成一排胶囊 ---------- */
+@media (max-width: 900px) {
+  .bj-detail-sanlan {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bj-detail .bj-toc {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bj-detail .bj-toc > .bj-toc-kuai {
+    grid-column: 1 / -1;
+  }
+
+  .bj-toc-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+
+  .bj-toc-list a {
+    padding: 4px 12px;
+    border: 1px solid var(--xian);
+    border-radius: 999px;
+    background: var(--zhi);
+  }
+
+  .bj-detail .zhonglan,
+  .bj-detail .bj-side {
+    grid-column: 1;
+  }
+
+  .bj-detail .zhonglan {
+    grid-row: 2;
+  }
+
+  .bj-detail .bj-side {
+    grid-row: 3;
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .bj-detail .zhonglan > .qu {
+    margin-bottom: 14px;
+  }
+}
+
+@media (max-width: 520px) {
+  .bj-detail .bj-toc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bj-detail .bj-toc > .bj-toc-kuai {
+    grid-column: auto;
+  }
+
+  .bj-detail #xqbuzhou {
+    padding-left: 24px;
+  }
+
+  .bj-detail #xqbuzhou::before {
+    left: 4px;
+  }
+
+  .bj-detail #xqbuzhou > .buzhouka::before {
+    left: -24px;
+    width: 9px;
+    height: 9px;
+  }
+}
+
+/* ============================================================
+   三页重排 · 分享广场 / 我的 / 登录（bj-shequ 追加）
+   ------------------------------------------------------------
+   只动这三页：fenxiang.html、wode.html、denglu.html。
+   选择器全部落在 body[data-yemian="…"] 或 .bj-fx- / .bj-wd- /
+   .bj-dl- 前缀里，不碰别的页面的 bj- 容器。
+   摆位在前、外观在后；原来 .qu 的白底圆角卡在这三页退成
+   "无底 + 细分割"，.qutou 的 01/02 自动编号（CSS 计数器）关掉。
+   ============================================================ */
+
+/* ============================ 一、分享广场 ============================ */
+
+/* -- 1.1 首屏压成窄封面 -- */
+body[data-yemian="fenxiang"] main > .lunbo { height: 208px; border-radius: 3px; margin: 16px 0 26px; }
+body[data-yemian="fenxiang"] main > .lunbo .lunbowenzi {
+  padding: 20px 36% 18px 26px; justify-content: center; gap: 6px;
+  background: linear-gradient(100deg, rgba(30,10,6,.9) 0%, rgba(30,10,6,.62) 52%, rgba(30,10,6,.05) 100%);
+}
+body[data-yemian="fenxiang"] main > .lunbo .lunbowenzi h1 { font-size: 26px; margin-bottom: 2px; }
+body[data-yemian="fenxiang"] main > .lunbo .lunbowenzi p { font-size: 13px; line-height: 1.7; max-width: 540px; }
+body[data-yemian="fenxiang"] main > .lunbo .tahuo-hero-anniu { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+body[data-yemian="fenxiang"] main > .lunbo .lunbotu img { height: 86%; max-width: 30%; right: 3%; border-radius: 4px; }
+
+/* -- 1.2 栅格：左 240 栏 / 右 1fr -- */
+.bj-fx-kuang { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 36px; row-gap: 34px; align-items: start; }
+.bj-fx-kuang > .bj-fx-ce { grid-column: 1; grid-row: 1 / span 5; min-width: 0; }
+.bj-fx-kuang > #remen { grid-column: 2; grid-row: 1; min-width: 0; }
+.bj-fx-kuang > #zuixin { grid-column: 2; grid-row: 2; min-width: 0; }
+.bj-fx-kuang > #tieziliu { grid-column: 2; grid-row: 3; min-width: 0; }
+.bj-fx-kuang > .bj-fx-di { grid-column: 2; grid-row: 4; min-width: 0; }
+.bj-fx-kuang > .xingdong { grid-column: 2; grid-row: 5; min-width: 0; }
+.bj-fx-ce-in {
+  position: sticky; top: 14px; max-height: calc(100vh - 28px);
+  overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; scrollbar-width: thin;
+}
+
+/* -- 1.3 外观：白卡退成无底 + 细分割 -- */
+body[data-yemian="fenxiang"] .bj-fx-kuang .qu { background: none; border: 0; border-radius: 0; padding: 0; margin: 0; }
+body[data-yemian="fenxiang"] .bj-fx-kuang .qutou { display: block; border: 0; padding: 0; margin: 0 0 14px; }
+body[data-yemian="fenxiang"] .bj-fx-kuang .qutou h2 { font-size: 21px; letter-spacing: .04em; }
+body[data-yemian="fenxiang"] .bj-fx-kuang .qutou h2::before { content: none; }
+body[data-yemian="fenxiang"] .bj-fx-kuang .qutou h2::after {
+  content: ""; display: block; width: 30px; height: 2px; margin-top: 7px; background: var(--zhu);
+}
+body[data-yemian="fenxiang"] .bj-fx-kuang .qutou p { margin-top: 6px; font-size: 12.5px; }
+body[data-yemian="fenxiang"] .bj-fx-kuang .qutou a { display: inline-block; margin-top: 4px; }
+body[data-yemian="fenxiang"] .bj-fx-ce-in > .qu + .qu { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--xian); }
+
+/* 发布框在 240 窄栏里：字段一律占满一行 */
+body[data-yemian="fenxiang"] .bj-fx-ce .fatie { padding: 12px 12px 14px; }
+body[data-yemian="fenxiang"] .bj-fx-ce .fatiehang { gap: 8px; }
+body[data-yemian="fenxiang"] .bj-fx-ce .tahuo-fx-ziduan { flex: 1 1 100%; }
+body[data-yemian="fenxiang"] .bj-fx-ce .fatiezhengwen { min-height: 76px; font-size: 13px; }
+body[data-yemian="fenxiang"] .bj-fx-ce .fatiedi small { font-size: 11.5px; line-height: 1.6; }
+body[data-yemian="fenxiang"] .bj-fx-ce .tiezitu { max-height: 120px !important; }
+
+/* -- 1.4 这周最热闹的三桌：横向三条窄卡带 -- */
+body[data-yemian="fenxiang"] .bj-fx-kuang > #remen .tahuo-liebiao {
+  display: flex; gap: 18px; overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x proximity; padding-bottom: 8px; grid-template-columns: none;
+}
+body[data-yemian="fenxiang"] .bj-fx-kuang > #remen .tahuo-ka {
+  flex: 0 0 clamp(300px, 58%, 460px); scroll-snap-align: start;
+  display: grid; grid-template-columns: 132px minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto 1fr auto; gap: 3px 14px;
+  border: 0; border-radius: 0; background: none; padding: 0; box-shadow: none;
+}
+body[data-yemian="fenxiang"] .bj-fx-kuang > #remen .tahuo-fx-tu {
+  grid-column: 1; grid-row: 1 / span 6; margin: 0; overflow: hidden; background: var(--zhuobu);
+}
+body[data-yemian="fenxiang"] .bj-fx-kuang > #remen .tahuo-fx-tu img {
+  width: 100%; height: 100%; min-height: 132px; aspect-ratio: auto; object-fit: cover;
+}
+body[data-yemian="fenxiang"] .bj-fx-kuang > #remen .tahuo-ka > *:not(.tahuo-fx-tu) { grid-column: 2; margin: 0; }
+body[data-yemian="fenxiang"] .bj-fx-kuang > #remen .tahuo-ka-ti { font-size: 15.5px; }
+body[data-yemian="fenxiang"] .bj-fx-kuang > #remen .tahuo-fx-hua { font-size: 13px; line-height: 1.65; }
+body[data-yemian="fenxiang"] .bj-fx-kuang > #remen .tahuo-ka-wei .anniu { padding: 5px 12px; font-size: 12.5px; }
+
+/* -- 1.5 双列瀑布 -- */
+body[data-yemian="fenxiang"] .bj-fx-kuang > #zuixin .tahuo-liebiao,
+body[data-yemian="fenxiang"] .bj-fx-kuang > #tieziliu #tieziLie { display: block; columns: 2; column-gap: 30px; }
+body[data-yemian="fenxiang"] .bj-fx-kuang > #zuixin .tahuo-ka {
+  break-inside: avoid; -webkit-column-break-inside: avoid;
+  border: 0; border-bottom: 1px solid var(--xian); border-radius: 0;
+  background: none; padding: 0 0 16px; margin: 0 0 20px; box-shadow: none;
+}
+body[data-yemian="fenxiang"] .bj-fx-kuang > #zuixin .tahuo-ka:hover { transform: none; box-shadow: none; }
+body[data-yemian="fenxiang"] .bj-fx-kuang > #zuixin .tahuo-fx-ka > *:not(.tahuo-fx-tu) { margin-left: 0; margin-right: 0; }
+body[data-yemian="fenxiang"] .bj-fx-kuang > #zuixin .tahuo-fx-tu { border-radius: 3px; overflow: hidden; }
+body[data-yemian="fenxiang"] .bj-fx-kuang > #zuixin .tahuo-fx-tu img { aspect-ratio: 4 / 3; }
+body[data-yemian="fenxiang"] .bj-fx-kuang > #zuixin .tahuo-ka:nth-child(3n+2) .tahuo-fx-tu img { aspect-ratio: 1 / 1; }
+body[data-yemian="fenxiang"] .bj-fx-kuang > #zuixin .tahuo-ka:nth-child(3n) .tahuo-fx-tu img { aspect-ratio: 5 / 4; }
+body[data-yemian="fenxiang"] .bj-fx-kuang > #tieziliu #tieziLie > .tiezi {
+  break-inside: avoid; -webkit-column-break-inside: avoid;
+  background: none; border: 0; border-bottom: 1px solid var(--xian); border-radius: 0;
+  padding: 0 0 14px; margin: 0 0 20px;
+}
+body[data-yemian="fenxiang"] .bj-fx-kuang > #tieziliu #tieziLie > .tiezi .tiezitu { border-radius: 3px; max-height: 340px; }
+body[data-yemian="fenxiang"] .bj-fx-kuang > #tieziliu #tieziLie > .tiezi:nth-child(2n) .tiezitu { aspect-ratio: 4 / 3; object-fit: cover; }
+body[data-yemian="fenxiang"] .bj-fx-kuang > #tieziliu #tieziLie > .tiezi:nth-child(3n) .tiezitu { aspect-ratio: 1 / 1; object-fit: cover; }
+body[data-yemian="fenxiang"] .bj-fx-kuang > #tieziliu .tahuo-fx-tongji { margin-bottom: 12px; }
+
+/* -- 1.6 底部两栏 -- */
+body[data-yemian="fenxiang"] .bj-fx-kuang > .bj-fx-di {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 34px;
+  border-top: 1px solid var(--xian); padding-top: 24px;
+}
+body[data-yemian="fenxiang"] .bj-fx-kuang > .bj-fx-di .tahuo-fx-shuang { grid-template-columns: 1fr; }
+body[data-yemian="fenxiang"] .bj-fx-kuang > .bj-fx-di .tahuo-konglist { grid-template-columns: 1fr; }
+
+/* -- 1.7 页尾引导条 -- */
+body[data-yemian="fenxiang"] .bj-fx-kuang > .xingdong {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  background: none; border: 0; border-top: 1px solid var(--xian); border-radius: 0; padding: 20px 0 0;
+}
+
+/* ============================ 二、我的 ============================ */
+
+/* -- 2.1 栅格：左 200 竖栏 / 右仪表盘 -- */
+body.bj-wd .sanlan {
+  display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 26px 34px; align-items: start;
+}
+body.bj-wd .sanlan > .zuolan {
+  grid-column: 1; grid-row: 1 / span 2; width: auto; position: sticky; top: 14px;
+  max-height: calc(100vh - 28px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+}
+body.bj-wd .sanlan > .zhonglan { grid-column: 2; grid-row: 1; width: auto; }
+body.bj-wd .sanlan > .youlan {
+  grid-column: 2; grid-row: 2; width: auto;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+  border-top: 1px solid var(--xian); padding-top: 22px;
+}
+body.bj-wd .sanlan > .youlan .cequ { margin-bottom: 0; }
+
+/* -- 2.2 竖导航（三个标签按钮只改排布） -- */
+body.bj-wd .zuolan > .wodetiao {
+  flex-direction: column; gap: 2px; border-bottom: 0; border-left: 1px solid var(--xian);
+  padding: 0; margin: 0 0 18px; overflow: visible;
+}
+body.bj-wd .zuolan > .wodetiao .wodetiaoyi {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  width: 100%; text-align: left; white-space: normal;
+  border: 0; border-left: 2px solid transparent; border-radius: 0;
+  margin: 0 0 0 -1px; padding: 10px 8px 10px 13px; font-size: 14px;
+}
+body.bj-wd .zuolan > .wodetiao .wodetiaoyi:hover { background: rgba(160, 47, 29, .05); }
+body.bj-wd .zuolan > .wodetiao .wodetiaoyi.on {
+  border-left-color: var(--zhu); border-bottom-color: transparent;
+  background: linear-gradient(90deg, rgba(160, 47, 29, .09), rgba(160, 47, 29, 0));
+  color: var(--zhu); font-weight: 700;
+}
+body.bj-wd .zuolan > .wodetiao .wodetiaoyi b { font-size: 12.5px; color: var(--jinzi); }
+body.bj-wd .zuolan > .wodetiao .wodetiaoyi.on b { color: var(--zhu); }
+
+/* -- 2.3 账号条 + 四格仪表盘 -- */
+body.bj-wd .zhonglan > .wodetou {
+  background: none; border: 0; border-bottom: 1px solid var(--xian); border-radius: 0;
+  padding: 0 0 16px; margin-bottom: 22px;
+}
+.bj-wd-yi {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px;
+  background: var(--xian); border-top: 1px solid var(--xian); border-bottom: 1px solid var(--xian);
+  margin: 0 0 26px;
+}
+.bj-wd-shu {
+  display: flex; flex-direction: column; gap: 5px; min-width: 0;
+  background: var(--zhi); padding: 14px 15px 16px;
+}
+.bj-wd-shu-ti { font-size: 11.5px; letter-spacing: .14em; color: var(--hui); }
+.bj-wd-shu > b {
+  font-family: "STKaiti", "KaiTi", "Kaiti SC", serif; font-size: 34px; line-height: 1;
+  color: var(--zao); font-variant-numeric: tabular-nums;
+}
+.bj-wd-shu-ju > span:last-child { font-size: 13px; line-height: 1.5; color: var(--mo); }
+.bj-wd-shu-xin .tahuo-xinyong-hang { gap: 4px; }
+.bj-wd-shu-xin .tahuo-xinyong-ding { display: block; }
+.bj-wd-shu-xin .tahuo-xinyong-ding b {
+  display: block; font-family: inherit; font-size: 11.5px; letter-spacing: .14em;
+  font-weight: 700; color: var(--hui);
+}
+.bj-wd-shu-xin .tahuo-xinyong-ding span { display: block; font-size: 12px; line-height: 1.55; color: var(--hui); }
+.bj-wd-shu-xin .tahuo-xinyong-ding .wy-shu {
+  display: block; font-family: "STKaiti", "KaiTi", "Kaiti SC", serif;
+  font-size: 34px; line-height: 1; text-align: left; color: var(--zao);
+}
+.bj-wd-shu-xin .tahuo-xinyong-tiao { margin-top: 4px; height: 4px; }
+
+/* -- 2.4 内容面板：去圆角、加左细线 -- */
+body.bj-wd .zhonglan .wodemian .qu {
+  background: none; border: 0; border-left: 2px solid var(--xian); border-radius: 0;
+  padding: 2px 0 2px 22px; margin: 0 0 30px;
+}
+body.bj-wd .zhonglan .wodemian .qutou { display: block; border: 0; padding: 0; margin: 0 0 14px; }
+body.bj-wd .zhonglan .wodemian .qutou h2 { font-size: 20px; letter-spacing: .04em; }
+body.bj-wd .zhonglan .wodemian .qutou h2::before { content: none; }
+body.bj-wd .zhonglan .wodemian .qutou p { margin-top: 5px; }
+body.bj-wd .zhonglan .wodemian .qutou a { display: inline-block; margin-top: 4px; }
+body.bj-wd .zhonglan .shezhiyi input[type="text"],
+body.bj-wd .zhonglan .shezhiyi input[type="password"] { max-width: 100%; }
+
+/* ============================ 三、登录 ============================ */
+
+body[data-yemian="denglu"] .sanlan { display: block; max-width: none; margin: 0; padding-bottom: 8px; }
+body[data-yemian="denglu"] .bj-dl-kuang {
+  display: grid; grid-template-columns: 1fr 1.1fr; gap: 42px; align-items: start;
+  width: 100%; max-width: min(880px, 92vw); margin: 34px auto 46px; min-width: 0;
+}
+
+/* -- 3.1 左栏说明 -- */
+body[data-yemian="denglu"] .bj-dl-shuo {
+  position: sticky; top: 18px; background: none; border: 0; border-radius: 0;
+  padding: 4px 0 0; margin: 0;
+}
+body[data-yemian="denglu"] .bj-dl-shuo .qutou { display: block; border: 0; padding: 0; margin: 0 0 18px; }
+body[data-yemian="denglu"] .bj-dl-shuo .qutou h2 { font-size: 25px; letter-spacing: .03em; }
+body[data-yemian="denglu"] .bj-dl-shuo .qutou h2::before { content: none; }
+body[data-yemian="denglu"] .bj-dl-shuo .qutou p { margin-top: 8px; font-size: 13px; }
+body[data-yemian="denglu"] .bj-dl-shuo .jiantiao { margin: 0; padding: 0; border: 0; background: none; display: block; }
+body[data-yemian="denglu"] .bj-dl-shuo .jiantiao li {
+  border: 0; border-left: 2px solid rgba(160, 47, 29, .28); border-radius: 0;
+  background: none; padding: 2px 0 2px 14px; margin: 0 0 16px;
+  font-size: 13.5px; line-height: 1.8;
+}
+body[data-yemian="denglu"] .bj-dl-shuo .jiantiao li strong {
+  display: inline-block; font-size: 14.5px; color: var(--zao); margin-right: 5px;
+}
+
+/* -- 3.2 右栏：两张表合并成一个面板 -- */
+body[data-yemian="denglu"] .bj-dl-mianban {
+  background: var(--ci); border: 1px solid var(--xian); border-radius: 12px;
+  box-shadow: 0 18px 44px rgba(52, 32, 26, .08); padding: 26px 28px 28px; min-width: 0;
+}
+body[data-yemian="denglu"] .bj-dl-mianban > .qu { background: none; border: 0; border-radius: 0; padding: 0; margin: 0; }
+body[data-yemian="denglu"] .bj-dl-mianban > .qu + .qu {
+  margin-top: 22px; padding-top: 22px; border-top: 1px dashed var(--xian);
+}
+body[data-yemian="denglu"] .bj-dl-mianban .qutou { display: block; border: 0; padding: 0; margin: 0 0 14px; }
+body[data-yemian="denglu"] .bj-dl-mianban .qutou h1 { font-size: 27px; letter-spacing: .03em; color: var(--zao); }
+body[data-yemian="denglu"] .bj-dl-mianban .qutou h2 { font-size: 19px; letter-spacing: .03em; }
+body[data-yemian="denglu"] .bj-dl-mianban .qutou h1::before,
+body[data-yemian="denglu"] .bj-dl-mianban .qutou h2::before { content: none; }
+body[data-yemian="denglu"] .bj-dl-mianban .qutou p { margin-top: 6px; }
+body[data-yemian="denglu"] .bj-dl-mianban .dengluTishi { font-size: 12.5px; line-height: 1.8; }
+
+/* ============================ 四、窄屏 ============================ */
+
+@media (max-width: 760px) {
+  body[data-yemian="fenxiang"] main > .lunbo { height: 250px; margin: 12px 0 22px; }
+  body[data-yemian="fenxiang"] main > .lunbo .lunbotu img { display: none; }
+  body[data-yemian="fenxiang"] main > .lunbo .lunbowenzi {
+    padding: 22px 18px;
+    background: linear-gradient(to top, rgba(28,10,5,.92), rgba(28,10,5,.42) 70%, rgba(28,10,5,.2));
+  }
+  body[data-yemian="fenxiang"] main > .lunbo .lunbowenzi h1 { font-size: 22px; }
+  body[data-yemian="fenxiang"] main > .lunbo .lunbowenzi p { font-size: 12.5px; }
+
+  .bj-fx-kuang { grid-template-columns: 1fr; row-gap: 30px; }
+  .bj-fx-kuang > .bj-fx-ce, .bj-fx-kuang > #remen, .bj-fx-kuang > #zuixin,
+  .bj-fx-kuang > #tieziliu, .bj-fx-kuang > .bj-fx-di, .bj-fx-kuang > .xingdong { grid-column: 1; }
+  .bj-fx-kuang > #remen { grid-row: 1; }
+  .bj-fx-kuang > #zuixin { grid-row: 2; }
+  .bj-fx-kuang > #tieziliu { grid-row: 3; }
+  .bj-fx-kuang > .bj-fx-di { grid-row: 4; grid-template-columns: 1fr; gap: 28px; }
+  .bj-fx-kuang > .bj-fx-ce { grid-row: 5; }
+  .bj-fx-kuang > .xingdong { grid-row: 6; }
+  .bj-fx-ce-in { position: static; max-height: none; overflow: visible; padding-right: 0; }
+  body[data-yemian="fenxiang"] .bj-fx-ce .tahuo-fx-ziduan { flex: 1 1 46%; }
+  body[data-yemian="fenxiang"] .bj-fx-ce .tiezitu { max-height: 160px !important; }
+  body[data-yemian="fenxiang"] .bj-fx-kuang > #zuixin .tahuo-liebiao,
+  body[data-yemian="fenxiang"] .bj-fx-kuang > #tieziliu #tieziLie { columns: 1; }
+  body[data-yemian="fenxiang"] .bj-fx-kuang > #remen .tahuo-ka { flex: 0 0 84%; }
+}
+
+@media (max-width: 900px) {
+  body.bj-wd .sanlan { grid-template-columns: 1fr; gap: 22px; }
+  body.bj-wd .sanlan > .zuolan {
+    grid-column: 1; grid-row: 1; position: static; max-height: none; overflow: visible;
+  }
+  body.bj-wd .sanlan > .zhonglan { grid-column: 1; grid-row: 2; }
+  body.bj-wd .sanlan > .youlan { grid-column: 1; grid-row: 3; grid-template-columns: 1fr; }
+
+  /* 竖导航变横向胶囊条 */
+  body.bj-wd .zuolan > .wodetiao {
+    flex-direction: row; gap: 8px; border-left: 0; overflow-x: auto; padding-bottom: 4px; margin-bottom: 16px;
+  }
+  body.bj-wd .zuolan > .wodetiao .wodetiaoyi {
+    flex: 0 0 auto; width: auto; border: 1px solid var(--xian); border-radius: 999px;
+    padding: 8px 16px; margin: 0; white-space: nowrap;
+  }
+  body.bj-wd .zuolan > .wodetiao .wodetiaoyi.on {
+    border: 1px solid var(--zhu); border-left-color: var(--zhu); background: rgba(160, 47, 29, .08);
+  }
+  .bj-wd-yi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  body[data-yemian="denglu"] .bj-dl-kuang { grid-template-columns: 1fr; gap: 26px; margin: 22px auto 36px; }
+  body[data-yemian="denglu"] .bj-dl-mianban { order: 1; padding: 20px 18px 22px; }
+  body[data-yemian="denglu"] .bj-dl-shuo { order: 2; position: static; }
+  body[data-yemian="denglu"] .bj-dl-mianban .qutou h1 { font-size: 23px; }
+}
+
+@media (max-width: 560px) {
+  body.bj-wd .zhonglan .wodemian .qu { padding-left: 16px; margin-bottom: 24px; }
+  .bj-wd-shu { padding: 12px 12px 14px; }
+  .bj-wd-shu > b { font-size: 28px; }
+  .bj-wd-shu-xin .tahuo-xinyong-ding .wy-shu { font-size: 28px; }
+}
+
+/* @bj-create-route: create / route / services 三页版式（本次改版追加） */
+/* ============================================================
+   buju.css · 三页版式重排
+   只给 create.html / route.html / services.html 用。
+   不碰 style.css、dongxiao.css、tahuo.css、tahuo-meal-create.css、
+   tahuo-route-services.css；颜色一律取 style.css 的变量。
+   分节：bj-cz-（写一道，左表单右预览）· bj-rt-（一个人吃，时间轴）·
+        bj-sv-（年夜饭，圆桌槽位）
+   ============================================================ */
+
+/* ---------- 00 三页共用：拆掉「同款圆角白卡」 ---------- */
+.bj-cz .qu,
+.bj-rt .qu,
+.bj-sv .qu {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.bj-cz .qutou,
+.bj-rt .qutou,
+.bj-sv .qutou {
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  border-bottom: 1px solid var(--xian);
+  padding-bottom: 8px;
+  margin-bottom: 14px;
+}
+
+/* 自动编号 01/02/03 是教学模板的记号，这三页换掉 */
+.bj-cz .qutou h1::before,
+.bj-cz .qutou h2::before,
+.bj-rt .qutou h1::before,
+.bj-rt .qutou h2::before,
+.bj-sv .qutou h1::before,
+.bj-sv .qutou h2::before {
+  content: none;
+}
+
+/* 页尾「场景入口 / 口气与说明」合成一条附注带，不再是三栏里的小白卡 */
+.bj-cz-fudai,
+.bj-rt-fudai,
+.bj-sv-fudai {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px 26px;
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 1px solid var(--xian);
+}
+
+.bj-cz-fudai .zuolan,
+.bj-cz-fudai .youlan,
+.bj-rt-fudai .zuolan,
+.bj-rt-fudai .youlan,
+.bj-sv-fudai .zuolan,
+.bj-sv-fudai .youlan {
+  width: auto;
+  flex: none;
+}
+
+.bj-cz-fudai .cequ,
+.bj-rt-fudai .cequ,
+.bj-sv-fudai .cequ {
+  background: none;
+  border: 0;
+  border-left: 1px solid var(--xian);
+  border-radius: 0;
+  padding: 0 0 2px 14px;
+  margin: 0 0 14px;
+}
+
+.bj-cz-fudai .cequ h3,
+.bj-rt-fudai .cequ h3,
+.bj-sv-fudai .cequ h3 {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+/* ============================================================
+   01 create.html · 左表单（sticky）— 右预览工作台
+   ============================================================ */
+
+/* 双栏工作台：420px 表单常驻 + 1fr 预览 / 续写 */
+.bj-cz-gongzuotai {
+  display: grid;
+  grid-template-columns: 420px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* 左：表单自己滚，页面往下翻它不走 */
+.bj-cz-zuo {
+  position: sticky;
+  top: 14px;
+  align-self: start;
+  max-height: calc(100vh - 28px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px 10px 2px 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--xian) transparent;
+}
+
+.bj-cz-zuo::-webkit-scrollbar {
+  width: 8px;
+}
+
+.bj-cz-zuo::-webkit-scrollbar-thumb {
+  background: var(--xian);
+  border-radius: 8px;
+}
+
+/* 表单这一块做成一张「单页」，只留一道上边线当标题条 */
+.bj-cz-zuo .qu {
+  background: var(--ci);
+  border: 1px solid var(--xian);
+  border-top: 3px solid var(--zhu);
+  border-radius: 3px 3px 10px 10px;
+  padding: 16px 16px 18px;
+}
+
+.bj-cz-zuo .qutou {
+  border-bottom: 1px dashed var(--xian);
+  margin-bottom: 12px;
+}
+
+.bj-cz-zuo .qutou h1 {
+  font-size: 22px;
+}
+
+/* 表单原本自带一整张卡，放进单页里就不该再套一层边框 */
+.bj-cz-zuo .zaocai {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+
+.bj-cz-zuo .zaocaikuai {
+  background: #fffdf6;
+}
+
+/* 右列：预览在上、续写在下 */
+.bj-cz-you {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* 预览区：一张等着交的稿纸，虚线框 + 直角 */
+.bj-cz-you #yulanqu {
+  background: #fffdf7;
+  border: 1px dashed var(--xian);
+  border-radius: 2px;
+  padding: 18px 20px 20px;
+  /* 稿纸留出高度：右列比表单高，左表单才真的钉得住 */
+  min-height: 360px;
+}
+
+.bj-cz-you #yulanqu .yulanKa {
+  border-radius: 2px;
+  border: 1px solid rgba(168, 129, 60, 0.28);
+  box-shadow: none;
+}
+
+/* 续写区：页边批注栏的样子，一条金色竖线带过去 */
+.bj-cz-you #moxingqu {
+  background: #fbf3e3;
+  border-left: 3px solid var(--jinzi);
+  border-radius: 0 8px 8px 0;
+  padding: 16px 18px 18px 20px;
+}
+
+.bj-cz-you #moxingqu .qutou {
+  border-bottom: 1px dashed rgba(168, 129, 60, 0.4);
+}
+
+.bj-cz-you #moxingqu .pingjieguo {
+  background: var(--bai);
+}
+
+.bj-cz-you #moxingqu .pinggaoji {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* 我的菜盘：通栏横向卡带 */
+.bj-cz-dipan {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--xian);
+}
+
+.bj-cz-dipan #caiPanLie {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 12px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.bj-cz-dipan #caiPanLie > * {
+  flex: 0 0 232px;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.bj-cz-dipan #caiPanLie .caiPanKa {
+  padding: 12px 14px;
+  border-radius: 3px 3px 10px 10px;
+}
+
+.bj-cz-dipan #caiPanLie > .panrenling {
+  flex: 0 0 268px;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+/* 空菜盘那句话别被挤成一根窄条 */
+.bj-cz-dipan #caiPanLie > .panKong {
+  flex: 1 0 100%;
+}
+
+/* 两张对照表并排，中间一条竖线分开 */
+.bj-cz-lianglan {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  gap: 26px;
+  margin-top: 28px;
+  align-items: start;
+}
+
+.bj-cz-lianglan > .qu + .qu {
+  border-left: 1px solid var(--xian);
+  padding-left: 24px;
+}
+
+/* 开一桌：通栏收尾 */
+.bj-cz-shouwei {
+  margin-top: 28px;
+}
+
+.bj-cz-shouwei .qutou {
+  border-bottom-style: dashed;
+}
+
+.bj-cz-shouwei .tahuo-kaiyizhuo {
+  background: #fff6ea;
+  border-radius: 0 10px 10px 0;
+}
+
+/* 附注带里的场景入口排两列 */
+.bj-cz-fudai .zuolan {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 18px;
+  align-content: start;
+}
+
+.bj-cz-fudai .zuolan > .cequ {
+  margin-bottom: 14px;
+}
+
+/* ---------- 900 以下：表单落回正常流，全部单列 ---------- */
+@media (max-width: 900px) {
+  .bj-cz-gongzuotai {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .bj-cz-zuo {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .bj-cz-lianglan {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .bj-cz-lianglan > .qu + .qu {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--xian);
+    padding-top: 18px;
+  }
+
+  .bj-cz-fudai,
+  .bj-rt-fudai,
+  .bj-sv-fudai {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bj-cz-fudai .zuolan {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .bj-cz-dipan #caiPanLie > * {
+    flex: 0 0 196px;
+  }
+
+  .bj-cz-dipan #caiPanLie > .panrenling {
+    flex: 0 0 232px;
+  }
+
+  .bj-cz-you #yulanqu,
+  .bj-cz-you #moxingqu {
+    padding: 14px 14px 16px;
+  }
+}
+
+/* ============================================================
+   02 route.html · 竖向时间轴 + 右侧常驻一人份
+   ============================================================ */
+
+/* 横幅压成一条窄封面，给时间轴让出首屏 */
+.bj-rt-fengmian {
+  margin: 18px 0 0;
+}
+
+.bj-rt-fengmian .lunbo {
+  height: 164px;
+  margin: 0;
+  border-radius: 3px;
+}
+
+.bj-rt-fengmian .lunbowenzi {
+  padding: 22px 22px 22px;
+}
+
+.bj-rt-fengmian .lunbowenzi h1 {
+  font-size: 25px;
+}
+
+.bj-rt-fengmian .lunbowenzi p {
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* 正文左时间轴 + 右 280px 常驻表 */
+.bj-rt-tai {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 26px;
+  align-items: start;
+  margin-top: 20px;
+}
+
+/* style.css 在 ≤1000 给 .zhonglan 设了 order:2，栅格里会把主栏挤到右栏后面 */
+.bj-rt-tai > main,
+.bj-rt-tai > .bj-rt-ce {
+  order: 0;
+}
+
+.bj-rt-ce {
+  position: sticky;
+  top: 14px;
+  align-self: start;
+}
+
+.bj-rt-ce .qu {
+  background: var(--ci);
+  border: 1px solid var(--xian);
+  border-radius: 2px 10px 2px 10px;
+  padding: 16px 14px 12px;
+}
+
+.bj-rt-ce .qutou {
+  display: block;
+  border-bottom: 1px dashed var(--xian);
+  margin-bottom: 10px;
+}
+
+.bj-rt-ce .qutou h2 {
+  font-size: 17px;
+}
+
+.bj-rt-ce .kuaicha th,
+.bj-rt-ce .kuaicha td {
+  padding: 8px 6px;
+  font-size: 12.5px;
+}
+
+.bj-rt-ce .kuaicha th:first-child {
+  width: 3.4em;
+}
+
+.bj-rt-ce .kuaicha th {
+  font-size: 12.5px;
+  white-space: normal;
+}
+
+.bj-rt-ce .kuaicha td:first-child {
+  white-space: normal;
+}
+
+/* 拼桌：贴在最上面的一条通栏横幅，文字在左、三张桌卡在右 */
+.bj-rt-zhu #pinzhuo {
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr;
+  gap: 8px 20px;
+  background: #fff6ea;
+  border: 1px solid var(--xian);
+  border-radius: 3px;
+  padding: 14px 16px 16px;
+  margin-bottom: 22px;
+}
+
+.bj-rt-zhu #pinzhuo > .qutou {
+  grid-area: 1 / 1 / 2 / 3;
+  border-bottom: 1px dashed var(--xian);
+  margin-bottom: 2px;
+}
+
+.bj-rt-zhu #pinzhuo > p {
+  grid-area: 2 / 1 / 3 / 3;
+  font-size: 13px;
+  color: var(--hui);
+  max-width: 62ch;
+}
+
+.bj-rt-zhu #pinzhuo > .tahuo-route-liebiao {
+  grid-area: 4 / 1 / 5 / 3;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+  margin-top: 2px;
+}
+
+.bj-rt-zhu #pinzhuo > .tahuo-route-cao {
+  grid-area: 3 / 1 / 4 / 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-start;
+  align-items: center;
+  margin-top: 2px;
+}
+
+/* 时间轴：左边刻分钟数，右边挂内容 */
+.bj-rt-zhou {
+  position: relative;
+  margin-top: 4px;
+}
+
+.bj-rt-zhou::before {
+  content: "";
+  position: absolute;
+  left: 74px;
+  top: 12px;
+  bottom: 12px;
+  border-left: 2px dashed rgba(160, 47, 29, 0.25);
+}
+
+.bj-rt-jie {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  gap: 26px;
+  position: relative;
+  padding-bottom: 20px;
+}
+
+.bj-rt-jie::before {
+  content: attr(data-biao);
+  font-family: "STKaiti", "KaiTi", "Kaiti SC", serif;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--jinzi);
+  text-align: right;
+  padding-top: 15px;
+  white-space: nowrap;
+}
+
+.bj-rt-jie::after {
+  content: "";
+  position: absolute;
+  left: 69px;
+  top: 21px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--zhu);
+  box-shadow: 0 0 0 3px var(--zhi);
+}
+
+/* 时间轴上的每一站：纸片，两个对角收角，不是模板的圆角卡 */
+.bj-rt-jie > .qu {
+  background: #fffdf7;
+  border: 1px solid var(--xian);
+  border-radius: 12px 2px 12px 2px;
+  padding: 16px 18px 18px;
+}
+
+.bj-rt-shuang {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 26px;
+  margin-top: 8px;
+  align-items: start;
+}
+
+.bj-rt-shuang > .qu {
+  border-top: 1px solid var(--xian);
+  padding-top: 16px;
+}
+
+.bj-rt-shuang > .qu:nth-child(2) {
+  border-left: 1px solid var(--xian);
+  padding-left: 24px;
+}
+
+.bj-rt-xingdong {
+  margin-top: 30px;
+}
+
+/* ---------- 1200 以下：右栏收窄到 248，桌卡两列 ---------- */
+@media (max-width: 1200px) {
+  .bj-rt-tai {
+    grid-template-columns: minmax(0, 1fr) 248px;
+  }
+
+  .bj-rt-zhu #pinzhuo > .tahuo-route-liebiao {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 900 以下：时间轴退成单列，竖线留着，刻度左对齐 ---------- */
+@media (max-width: 900px) {
+  .bj-rt-tai {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .bj-rt-ce {
+    position: static;
+  }
+
+  .bj-rt-zhou::before {
+    left: 0;
+  }
+
+  .bj-rt-jie {
+    display: block;
+    padding: 0 0 18px 18px;
+  }
+
+  .bj-rt-jie::before {
+    display: block;
+    text-align: left;
+    padding-top: 0;
+    padding-bottom: 6px;
+    font-size: 12px;
+  }
+
+  .bj-rt-jie::after {
+    left: -5px;
+    top: 4px;
+    width: 9px;
+    height: 9px;
+  }
+
+  .bj-rt-shuang {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .bj-rt-shuang > .qu:nth-child(2) {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--xian);
+  }
+}
+
+@media (max-width: 1000px) {
+  .bj-rt-zhu #pinzhuo {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+  }
+
+  .bj-rt-zhu #pinzhuo > .qutou {
+    grid-area: auto;
+  }
+
+  .bj-rt-zhu #pinzhuo > p,
+  .bj-rt-zhu #pinzhuo > .tahuo-route-liebiao,
+  .bj-rt-zhu #pinzhuo > .tahuo-route-cao {
+    grid-area: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .bj-rt-zhu #pinzhuo > .tahuo-route-liebiao {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bj-rt-fengmian .lunbo {
+    height: 146px;
+  }
+}
+
+/* ============================================================
+   03 services.html · 圆桌六个槽位 + 两栏
+   ============================================================ */
+
+.bj-sv-fengmian {
+  margin: 18px 0 0;
+}
+
+.bj-sv-fengmian .lunbo {
+  height: 150px;
+  margin: 0;
+  border-radius: 3px;
+}
+
+.bj-sv-fengmian .lunbowenzi {
+  padding: 20px 22px;
+}
+
+.bj-sv-fengmian .lunbowenzi h1 {
+  font-size: 25px;
+}
+
+.bj-sv-fengmian .lunbowenzi p {
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* 圆桌：桌面是中间那圈虚线，六个槽位上下各三张围着它 */
+.bj-sv-zhu #dazhuo {
+  padding: 22px 4px 6px;
+}
+
+.bj-sv-zhu #dazhuo > .qutou {
+  border-bottom: 1px solid var(--xian);
+}
+
+.bj-sv-zhu #dazhuo > p {
+  font-size: 13.5px;
+  color: var(--hui);
+  line-height: 1.8;
+  max-width: 72ch;
+}
+
+.bj-sv-zhu .tahuo-dazhuo-cao {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  position: relative;
+  margin-top: 6px;
+}
+
+/* 中间的圆桌：一格占满三列，宽高比锁成圆 */
+.bj-sv-zhu .tahuo-dazhuo-cao::before {
+  content: "";
+  grid-column: 1 / -1;
+  grid-row: 2;
+  justify-self: center;
+  align-self: center;
+  width: min(212px, 46%);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: 2px dashed rgba(168, 129, 60, 0.5);
+  /* 桌面上摆六只盘子 + 中间转盘：不给文字，纯纹理，读起来像一张摆好的圆桌 */
+  background:
+    radial-gradient(circle at 50% 15%, #fffdf8 0 6.4%, #e9d9bc 6.4% 7.8%, transparent 7.9%),
+    radial-gradient(circle at 76% 32%, #fffdf8 0 6.4%, #e9d9bc 6.4% 7.8%, transparent 7.9%),
+    radial-gradient(circle at 76% 68%, #fffdf8 0 6.4%, #e9d9bc 6.4% 7.8%, transparent 7.9%),
+    radial-gradient(circle at 50% 85%, #fffdf8 0 6.4%, #e9d9bc 6.4% 7.8%, transparent 7.9%),
+    radial-gradient(circle at 24% 68%, #fffdf8 0 6.4%, #e9d9bc 6.4% 7.8%, transparent 7.9%),
+    radial-gradient(circle at 24% 32%, #fffdf8 0 6.4%, #e9d9bc 6.4% 7.8%, transparent 7.9%),
+    radial-gradient(circle, rgba(255, 253, 248, 0.92) 0 14%, rgba(168, 129, 60, 0.25) 14% 15.4%, transparent 15.5%),
+    radial-gradient(circle at 50% 42%, #fffaf0 0%, #f9ecd6 58%, #f2dcbc 100%);
+  box-shadow: inset 0 0 0 9px rgba(255, 250, 240, 0.85),
+    inset 0 0 0 10px rgba(168, 129, 60, 0.28),
+    0 10px 26px rgba(88, 34, 18, 0.08);
+}
+
+.bj-sv-zhu .tahuo-dazhuo-slot {
+  grid-row: 1;
+  position: relative;
+  z-index: 1;
+  border-radius: 2px 10px 2px 10px;
+  background: var(--ci);
+}
+
+.bj-sv-zhu .tahuo-dazhuo-slot:nth-child(n + 4) {
+  grid-row: 3;
+}
+
+/* 槽位按下微倾的过渡由 tahuo-route-services.css 给，这里只补圆角 */
+.bj-sv-zhu .tahuo-dazhuo-ti {
+  font-size: 15px;
+}
+
+/* 时间表：四个节点横着排成一条台阶 */
+.bj-sv-zhu .tahuo-dazhuo-shijian {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.bj-sv-zhu .tahuo-dazhuo-shijian li {
+  display: block;
+  border-bottom: 0;
+  background: #fffdf7;
+  border: 1px solid var(--xian);
+  border-top: 2px solid var(--jinzi);
+  border-radius: 0 0 8px 8px;
+  padding: 12px 12px 12px;
+  font-size: 12.5px;
+}
+
+.bj-sv-zhu .tahuo-dazhuo-shijian b {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.bj-sv-zhu .tahuo-dazhuo-ding {
+  margin-top: 18px;
+}
+
+/* 两栏：上菜顺序 | 备菜小抄 */
+.bj-sv-shuang {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 26px;
+  margin-top: 30px;
+  align-items: start;
+}
+
+.bj-sv-shuang > .qu + .qu {
+  border-left: 1px solid var(--xian);
+  padding-left: 24px;
+}
+
+/* 上菜顺序：竖向序号轴 */
+.bj-sv-shuang .shijianzhou {
+  counter-reset: svc;
+  padding-left: 34px;
+}
+
+.bj-sv-shuang .shijianzhou::before {
+  left: 11px;
+}
+
+.bj-sv-shuang .shijianzhou li {
+  counter-increment: svc;
+  padding-left: 2px;
+}
+
+.bj-sv-shuang .shijianzhou li::before {
+  content: counter(svc);
+  left: -34px;
+  top: 1px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--zhu);
+  color: #fff8ea;
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+  box-shadow: none;
+}
+
+/* 备菜小抄：勾选清单 */
+.bj-sv-shuang .bijiliebiao li {
+  border-left: 0;
+  padding-left: 28px;
+  position: relative;
+}
+
+.bj-sv-shuang .bijiliebiao li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--jinzi);
+  border-radius: 3px;
+  background: #fffdf7;
+}
+
+/* 选桌区：三桌横排选，下面挂差别表和照片档案 */
+.bj-sv-xuan {
+  margin-top: 30px;
+}
+
+.bj-sv-xuan .nianyefan {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.bj-sv-xuan .nianyefantuwei {
+  border-radius: 3px 3px 10px 10px;
+}
+
+.bj-sv-xuan .nianyefantuwei img {
+  min-height: 300px;
+}
+
+.bj-sv-xuan .nianyefanxinxi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bj-sv-xuan .nianyefanxinxi h3 {
+  font-size: 20px;
+  margin-bottom: 2px;
+}
+
+.bj-sv-xuan .nianyefanxuan {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.bj-sv-xuan .nianyefanxuan button {
+  padding: 11px 6px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.bj-sv-xuan .nianyefanxinxi .anniu {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* 差别表与照片档案：同一区里两段，用细线隔开 */
+.bj-sv-xuan .qu {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid var(--xian);
+}
+
+.bj-sv-xuan .qu .qutou {
+  border-bottom-style: dashed;
+}
+
+/* 底部双列：座位 | 提前一天 */
+.bj-sv-wei {
+  margin-top: 8px;
+}
+
+.bj-sv-wei > .qu {
+  border-top: 1px solid var(--xian);
+  padding-top: 16px;
+}
+
+.bj-sv-xingdong {
+  margin-top: 30px;
+}
+
+/* ---------- 900 以下：圆桌散成 2×3，全部单列 ---------- */
+@media (max-width: 900px) {
+  .bj-sv-zhu .tahuo-dazhuo-cao {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bj-sv-zhu .tahuo-dazhuo-cao::before {
+    display: none;
+  }
+
+  .bj-sv-zhu .tahuo-dazhuo-slot,
+  .bj-sv-zhu .tahuo-dazhuo-slot:nth-child(n + 4) {
+    grid-row: auto;
+  }
+
+  .bj-sv-zhu .tahuo-dazhuo-shijian {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bj-sv-shuang {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .bj-sv-shuang > .qu + .qu {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--xian);
+    padding-top: 18px;
+  }
+
+  .bj-sv-xuan .nianyefan {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bj-sv-xuan .nianyefantuwei img {
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 560px) {
+  .bj-sv-xuan .nianyefanxuan {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .bj-sv-xuan .nianyefanxuan button {
+    font-size: 12px;
+    padding: 10px 4px;
+  }
+}
+
+/* 760 以下：槽位与四步时间表退回单列 */
+@media (max-width: 760px) {
+  .bj-sv-zhu .tahuo-dazhuo-cao {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bj-sv-zhu .tahuo-dazhuo-shijian {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============================================================
+   12 导航联动 · 首页：导航二级面板 + 吸顶章节条
+   只作用于 index.html；别页不加 .bj-dh-xiang / #bj-zijicaidan 就不生效
+   ============================================================ */
+
+/* 12.1 导航项包一层，好让面板绝对定位挂上去 */
+.bj-dh-xiang { position: relative; display: flex; }
+.bj-dh-xiang > a { display: block; }
+
+.bj-er {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 372px;
+  padding: 12px 12px 10px;
+  display: grid;
+  gap: 1px;
+  background: #fffdf8;
+  border: 1px solid var(--xian);
+  border-radius: 4px 14px 4px 14px;
+  box-shadow: 0 20px 44px rgba(88, 34, 18, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity .2s ease, transform .2s ease, visibility .2s;
+  z-index: 60;
+}
+
+/* 面板顶上的小尖，指回“首页” */
+.bj-er::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 26px;
+  width: 10px;
+  height: 10px;
+  background: #fffdf8;
+  border-left: 1px solid var(--xian);
+  border-top: 1px solid var(--xian);
+  transform: rotate(45deg);
+}
+
+.bj-dh-xiang:hover .bj-er,
+.bj-dh-xiang:focus-within .bj-er,
+.bj-er.bj-kai { opacity: 1; visibility: visible; transform: none; }
+
+.bj-er-ti {
+  margin: 2px 8px 8px;
+  font-size: 11.5px;
+  letter-spacing: .1em;
+  color: var(--hui);
+}
+
+.bj-er a.bj-er-xiang {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--mo);
+  text-decoration: none;
+  transition: background-color .16s ease, box-shadow .16s ease;
+}
+.bj-er a.bj-er-xiang:hover { background: rgba(160, 47, 29, .07); }
+.bj-er b { font-size: 14px; font-weight: 600; color: var(--mo); }
+.bj-er span { font-size: 12px; color: var(--hui); }
+
+/* 当前所在的那一块：左边一道红杠，跟章节条同步 */
+.bj-er a.bj-er-xianzai {
+  background: rgba(160, 47, 29, .06);
+  box-shadow: inset 3px 0 0 var(--zhu);
+}
+.bj-er a.bj-er-xianzai b { color: var(--zao); }
+
+/* 12.2 吸顶章节条 */
+.bj-zijicaidan {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  background: rgba(255, 250, 241, .93);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  border-bottom: 1px solid var(--xian);
+  box-shadow: 0 6px 18px rgba(88, 34, 18, .05);
+}
+
+.bj-zijicaidan-nei {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.bj-zijicaidan-nei::-webkit-scrollbar { display: none; }
+
+.bj-zijicaidan a {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 11px 15px;
+  font-size: 13.5px;
+  color: var(--hui);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .18s ease;
+}
+.bj-zijicaidan a:hover { color: var(--zao); }
+
+.bj-zijicaidan a::after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  right: 15px;
+  bottom: 0;
+  height: 2px;
+  background: var(--zhu);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .24s ease;
+}
+.bj-zijicaidan a.bj-xianzai { color: var(--zao); font-weight: 700; }
+.bj-zijicaidan a.bj-xianzai::after { transform: scaleX(1); }
+
+/* 整页进度：一条细线跟着滚 */
+.bj-jindu {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg, #a02f1d, #d9a441);
+  transition: width .12s linear;
+}
+
+/* 12.3 目标块滚到位时留出章节条的高度，别被压住 */
+#shouye-zhuo, #shouye-tiaokou, #shouye-congzhe,
+#shouye-shipin, #shouye-shijian, #shouye-suiji {
+  scroll-margin-top: 58px;
+}
+
+/* 12.4 窄屏：面板改成贴边全宽，章节条横向可滑 */
+@media (max-width: 760px) {
+  .bj-er {
+    width: min(340px, calc(100vw - 32px));
+    left: auto;
+    right: 0;
+  }
+  .bj-er::before { left: auto; right: 30px; }
+  .bj-zijicaidan a { padding: 10px 12px; font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bj-er, .bj-zijicaidan a::after, .bj-jindu { transition: none; }
+}

@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#a02f1d">
+    <meta name="description" content="饭来：附近能进的搭伙桌，看谁家还缺人、缺什么。">
+    <title>附近能进的搭伙桌｜饭来</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/zengfen.css">
+    <link rel="stylesheet" href="css/fontawesome.min.css">
+    <link rel="stylesheet" href="css/dongxiao.css">
+    <link rel="stylesheet" href="css/tahuo.css">
+    <link rel="stylesheet" href="css/buju.css">
+    <link rel="stylesheet" href="css/jiaohu.css">
+    <link rel="stylesheet" href="css/jx-market.css">
+    <script src="data/tahuo.js"></script>
+    <script src="js/table-card.js" defer></script>
+    <script src="js/caipu.js" defer></script>
+    <script src="js/yuyan.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/denglu-rukou.js"></script>
+    <link rel="stylesheet" href="css/puman.css">
+</head>
+  <body id="yemiantou" data-yemian="dahuo" class="jx-you-lan">
+    <a class="tiaozhuanlianjie" href="#zhuti">跳到主要内容</a>
+    <!-- 01 顶部公告条 -->
+    <div class="gonggao">
+      <div class="rongqi gonggaonei">
+        <span class="gonggaodian" aria-hidden="true"></span>
+        <span class="gonggaochang">照片、菜名是本人记录；食材和做法是 AI 协助整理的家常参考。</span>
+        <span class="gonggaoduan">照片和菜名是本人记录，做法仅供参考。</span>
+        <a class="gonggaolianjie" href="wode.html">我的收藏 <b data-shoucang-shu>0</b> 道</a>
+      </div>
+    </div>
+    <!-- 02 品牌标识与搜索区 -->
+    <header class="pinpai yetou">
+      <div class="rongqi pinpaihang">
+        <a class="pinpaibiao" href="index.html" aria-label="饭来首页">
+          <img src="img/favicon.svg" alt="">
+          <span>饭来</span>
+        </a>
+        <form class="sousuo" action="meal.html" method="get" role="search">
+          <input type="search" name="q" placeholder="搜个菜名，比如：炸酱面" aria-label="搜索菜名">
+          <button type="submit"><svg class="anniuGuan" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.4" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M15.4 15.4 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><span>搜一下</span></button>
+        </form>
+        <div class="zhanghu">
+          <a class="anniu yetoushoucang" href="wode.html"><span>我的收藏</span><b data-shoucang-shu>0</b></a>
+          <a class="anniu zhu" href="meal.html"><i class="fa-solid fa-utensils" aria-hidden="true"></i>全部菜品</a>
+        </div>
+        <button class="daohanganniu" id="daohanganniu" type="button" aria-expanded="true" aria-controls="zhudaohang">收起导航</button>
+      </div>
+    </header>
+    <!-- 03 主导航条 -->
+        <nav class="daohang zhankai" id="zhudaohang" aria-label="主要导航">
+      <div class="rongqi daohangnei">
+          <a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i>首页</a>
+          <span class="daohangfen" aria-hidden="true"></span>
+          <a href="route.html"><i class="fa-solid fa-bowl-rice" aria-hidden="true"></i>一个人吃</a>
+          <a href="market.html" aria-current="page"><i class="fa-solid fa-people-group" aria-hidden="true"></i>找人搭伙</a>
+          <a href="services.html"><i class="fa-solid fa-list-check" aria-hidden="true"></i>摆一桌</a>
+          <span class="daohangfen" aria-hidden="true"></span>
+          <a href="meal.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i>菜谱</a>
+          <a href="create.html"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i>写一道</a>
+          <span class="daohangfen" aria-hidden="true"></span>
+          <a href="fenxiang.html"><i class="fa-solid fa-camera-retro" aria-hidden="true"></i>吃完了</a>
+          <a href="wode.html"><i class="fa-solid fa-user" aria-hidden="true"></i>我的</a>
+      </div>
+    </nav>
+    <p class="shoucangtishi" id="shoucangzhuangtai" role="status"></p>
+
+    <main class="rongqi bj-market" id="zhuti" tabindex="-1">
+      <noscript>
+        <p class="tishiwenzi">附近几桌、缺什么、谁认了哪一项，都要 JavaScript 才读得出来。打开浏览器的 JavaScript 再看一遍。</p>
+      </noscript>
+
+      
+
+      <!-- A 顶部吸附筛选条：片区与排序压成一条，滚动时贴顶 -->
+      <div class="bj-filter" aria-label="片区与排序筛选">
+<!-- 01 定位状态条 -->
+      <section class="bj-fqu qu">
+        <div class="qutou">
+          <h2>先看你在哪一片</h2>
+          <p>定位只在这台设备上算，不上传</p>
+        </div>
+        <div class="tahuo-dingwei">
+          <span class="tahuo-dingwei-dian" id="dw-dian" aria-hidden="true"></span>
+          <p class="tahuo-dingwei-wen" id="dw-wen" role="status">正在问浏览器要位置……</p>
+          <div class="tahuo-dingwei-cao">
+            <button class="anniu" type="button" id="dw-zhongshi">重新定位</button>
+            <label class="tahuo-xiaoqu" id="dw-shoudong" hidden>手动选小区
+              <select id="dw-xiaoqu">
+                <option value="望江小区">望江小区</option>
+                <option value="文化路家属院">文化路家属院</option>
+                <option value="老城东门">老城东门</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="tahuo-qian" id="dw-banjing" role="group" aria-label="搜索半径">
+          <button type="button" data-ban="1000" aria-pressed="true">1 公里内</button>
+          <button type="button" data-ban="3000" aria-pressed="false">3 公里内</button>
+          <button type="button" data-ban="0" aria-pressed="false">不限</button>
+        </div>
+      </section>
+
+      
+
+<!-- 04 排序筛选 -->
+      <section class="bj-fqu qu">
+        <div class="qutou">
+          <h2>怎么排、怎么筛</h2>
+          <p>缺口的排前面，是怕白跑一趟</p>
+        </div>
+        <div class="tahuo-qian" id="paixu" role="group" aria-label="排序方式">
+          <button type="button" data-paixu="que" aria-pressed="true">缺口优先</button>
+          <button type="button" data-paixu="jin" aria-pressed="false">距离最近</button>
+          <button type="button" data-paixu="zao" aria-pressed="false">开饭最早</button>
+        </div>
+        <div class="tahuo-qian" id="shaixuan" role="group" aria-label="筛选">
+          <button type="button" data-shai="nengjin" aria-pressed="false">只看能进的</button>
+          <button type="button" data-shai="queguo" aria-pressed="false">只看缺锅的</button>
+        </div>
+      </section>
+
+      
+      </div>
+
+      <!-- B 窄封面：今晚这顿，先看谁家还缺人 -->
+<!-- 02 一句话主张 -->
+      <section class="bj-hero lunbo tahuo-zhuzhang" aria-labelledby="zhuzhang-ti">
+        <div class="lunbotu on dahuo" style="background-image: url('img/hero-dahuo.webp')">
+          <img src="img/hero-dahuo.webp" alt="一桌家常菜：清蒸鲈鱼、空心菜、西兰花虾仁、干煸辣椒炒肉">
+          <div class="lunbowenzi">
+            <h1 id="zhuzhang-ti">今晚这顿，先看谁家还缺人。</h1>
+            <p>附近 <b id="hero-zong">3</b> 桌，<b id="hero-neng">2</b> 桌还能进，<b id="hero-que">1</b> 桌缺个带锅的。</p>
+            <p class="tahuo-hero-anniu">
+              <a class="anniu zhu" href="#kaitai">开一桌</a>
+              <a class="anniu" href="#fujin">先看附近</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      
+
+      <!-- 13 同时开找：三样点完，一起按，自动成桌分队 -->
+      <section class="jx-kai qu" id="tongshi">
+        <div class="qutou">
+          <h2>同时开找，凑成一桌</h2>
+          <p>先点三样，再按一个键；人不够它会直说缺哪个</p>
+        </div>
+
+        <div class="jx-kai-lun">
+          <div class="jx-bu">
+            <h3 class="jx-bu-ti">今天想吃什么 <i>单选</i></h3>
+            <div class="jx-xuanpianzu" data-jx-ming="chi" data-jx-mo="dan" data-jx-biao="今天想吃什么">
+              <button class="jx-xuanpian" type="button" data-jx="家常菜" aria-pressed="true">家常菜</button>
+              <button class="jx-xuanpian" type="button" data-jx="硬菜" aria-pressed="false">硬菜</button>
+              <button class="jx-xuanpian" type="button" data-jx="面食" aria-pressed="false">面食</button>
+              <button class="jx-xuanpian" type="button" data-jx="火锅" aria-pressed="false">火锅</button>
+              <button class="jx-xuanpian" type="button" data-jx="随便" aria-pressed="false">随便</button>
+            </div>
+          </div>
+
+          <div class="jx-bu">
+            <h3 class="jx-bu-ti">你能承担什么 <i>可多选</i></h3>
+            <div class="jx-xuanpianzu" data-jx-ming="neng" data-jx-mo="duo" data-jx-biao="你能承担什么">
+              <button class="jx-xuanpian" type="button" data-jx="做主厨" aria-pressed="false">做主厨</button>
+              <button class="jx-xuanpian" type="button" data-jx="带菜" aria-pressed="false">带菜</button>
+              <button class="jx-xuanpian" type="button" data-jx="带饮料" aria-pressed="false">带饮料</button>
+              <button class="jx-xuanpian" type="button" data-jx="带锅具" aria-pressed="false">带锅具</button>
+              <button class="jx-xuanpian" type="button" data-jx="洗碗收拾" aria-pressed="false">洗碗收拾</button>
+              <button class="jx-xuanpian" type="button" data-jx="只出钱" aria-pressed="false">只出钱<small>不占活，会被补位</small></button>
+            </div>
+          </div>
+
+          <div class="jx-bu">
+            <h3 class="jx-bu-ti">忌口 <i>可多选</i></h3>
+            <div class="jx-xuanpianzu" data-jx-ming="ji" data-jx-mo="duo" data-jx-biao="忌口">
+              <button class="jx-xuanpian" type="button" data-jx="香菜" aria-pressed="false">香菜</button>
+              <button class="jx-xuanpian" type="button" data-jx="海鲜" aria-pressed="false">海鲜</button>
+              <button class="jx-xuanpian" type="button" data-jx="内脏" aria-pressed="false">内脏</button>
+              <button class="jx-xuanpian" type="button" data-jx="辣" aria-pressed="false">辣</button>
+              <button class="jx-xuanpian" type="button" data-jx="无" aria-pressed="true">无</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="jx-kai-cao">
+          <button class="anniu zhu jx-kai-an" id="jx-kai-qu" type="button">同时开找</button>
+          <p class="jx-kai-ji" id="jx-kai-zt" role="status" aria-live="polite">想吃的、能干的点完再按；按下去 2.3 秒出结果</p>
+        </div>
+
+        <div class="jx-sou" id="jx-sou" hidden></div>
+        <div class="jx-jieguo-kuang" id="jx-jieguo" aria-live="polite"></div>
+      </section>
+
+      <!-- C 桌卡网格 -->
+<!-- 03 附近桌列表 -->
+      <section class="bj-fujin qu" id="fujin">
+        <div class="qutou">
+          <h2>附近能进的桌</h2>
+          <p id="liebiao-shuo">正在读附近的桌……</p>
+        </div>
+        <div class="tahuo-liebiao" id="tahuo-liebiao" aria-live="polite"></div>
+        <p class="tahuo-beizhu">桌是别人家的，进门先敲门。菜钱当场 AA，别拖。</p>
+      </section>
+
+      
+
+      <!-- D 工具区两栏：开桌 + 配菜 -->
+      <div class="bj-tools">
+<!-- 05 开一桌 -->
+      <section class="bj-tool qu" id="kaitai">
+        <div class="qutou">
+          <h2>开一桌</h2>
+          <p>菜名可以先写，写了就能预填</p>
+        </div>
+        <form class="tahuo-kaitai" id="kaitai-biao" novalidate>
+          <label class="tahuo-ziduan kuan">今晚吃什么
+            <input type="text" id="kaitai-cai" name="cai" placeholder="比如：大盘鸡，配两样素菜" maxlength="40">
+          </label>
+          <label class="tahuo-ziduan">几个人
+            <input type="number" id="kaitai-ren" name="ren" value="4" min="2" max="12" step="1">
+          </label>
+          <label class="tahuo-ziduan">在哪个小区
+            <select id="kaitai-xiaoqu" name="xiaoqu">
+              <option value="望江小区">望江小区</option>
+              <option value="文化路家属院">文化路家属院</option>
+              <option value="老城东门">老城东门</option>
+            </select>
+          </label>
+          <label class="tahuo-ziduan">几点开饭
+            <input type="time" id="kaitai-shijian" name="shijian" value="19:30">
+          </label>
+          <fieldset class="tahuo-gou kuan">
+            <legend class="tahuo-ziduan" style="padding:0">要人帮着带的</legend>
+            <label><input type="checkbox" name="dai" value="veg" checked> 素菜</label>
+            <label><input type="checkbox" name="dai" value="meat" checked> 荤菜</label>
+            <label><input type="checkbox" name="dai" value="pot" checked> 锅具</label>
+            <label><input type="checkbox" name="dai" value="other"> 杂事（洗碗、饮料）</label>
+          </fieldset>
+          <div class="tahuo-kaitai-cao">
+            <button class="anniu zhu" type="submit">开这桌</button>
+            <span class="tahuo-kaitai-tishi" id="kaitai-tishi" role="status"></span>
+          </div>
+        </form>
+        <p class="tahuo-beizhu">按人头点菜：2 人 2–3 道，3 人 3–4 道，4 人 4–5 道，6 人 6–7 道。荤素各半，主食单独算。</p>
+      </section>
+
+      
+
+<!-- 大模型配菜：序号由 .qutou h2::before 的 qu 计数器自动接下一位 -->
+      <section class="bj-tool qu" id="peicai">
+        <div class="qutou">
+          <h2>让模型帮你配这一桌</h2>
+          <p>填人数和忌口，它给你配三道，理由写明白</p>
+        </div>
+        <form class="tahuo-kaitai" id="aipeicai-biao" novalidate>
+          <label class="tahuo-ziduan">几个人
+            <input type="number" id="aipeicai-ren" name="ren" value="3" min="1" max="10" step="1">
+          </label>
+          <fieldset class="tahuo-gou">
+            <legend class="tahuo-ziduan" style="padding:0">口味 / 忌口</legend>
+            <label><input type="checkbox" name="kouwei" value="不吃辣"> 不吃辣</label>
+            <label><input type="checkbox" name="kouwei" value="忌口海鲜"> 忌口海鲜</label>
+            <label><input type="checkbox" name="kouwei" value="忌口香菜"> 忌口香菜</label>
+            <label><input type="checkbox" name="kouwei" value="随便" checked> 随便</label>
+          </fieldset>
+          <label class="tahuo-ziduan kuan">已有食材（可留空）
+            <input type="text" id="aipeicai-you" name="you" placeholder="比如：半只鸡、两个西红柿" maxlength="60">
+          </label>
+          <div class="tahuo-kaitai-cao">
+            <button class="anniu zhu dx-ya" type="submit" id="aipeicai-qu">配一桌</button>
+            <span class="tahuo-kaitai-tishi" id="aipeicai-zt" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+        <div class="aipeicai-jieguo" id="aipeicai-jieguo" aria-live="polite"></div>
+        <p class="tahuo-beizhu">真调模型要在「我的 → 个人设置」里填一次密钥，密钥只存在这台设备上；没填就走本地规则，卡片上会写清这一版是谁配的。</p>
+      </section>
+
+      
+      </div>
+
+      <!-- E 说明区双列 -->
+      <div class="bj-biji">
+<!-- 06 单桌入口 -->
+      <section class="bj-biji qu">
+        <div class="qutou">
+          <h2>先看一桌长什么样</h2>
+          <p>认领、算账、聊天都在单桌页里</p>
+        </div>
+        <div class="tahuo-danru">
+          <span class="tahuo-danru-wen">
+            <b>望江小区那桌 · 今晚 19:30</b>
+            已到 3 / 4，只差一口能炒四个菜的锅。菜名、忌口、谁垫了多少，都写在里面。
+          </span>
+          <a class="anniu zhu" href="table.html?id=t1">进单桌页</a>
+        </div>
+      </section>
+
+      
+
+<!-- 07 分工认领（概要） -->
+      <section class="bj-biji qu">
+        <div class="qutou">
+          <h2>一桌的活怎么分</h2>
+          <p>四类：素菜、荤菜、锅具、杂事</p>
+        </div>
+        <div class="tahuo-cao" id="renling-gaiyao"></div>
+        <p class="tahuo-beizhu">这里是概要，真认领在单桌页里点一下就行：<a class="lianjieanniu" href="table.html?id=t1#renling">去望江小区那桌认一项</a></p>
+      </section>
+
+      
+
+<!-- 08 完成度 -->
+      <section class="bj-biji qu">
+        <div class="qutou">
+          <h2>每桌认到哪一步了</h2>
+          <p>认了几项，一眼看得出</p>
+        </div>
+        <div class="tahuo-wancheng" id="wancheng-liebiao"></div>
+        <p class="tahuo-beizhu">认领记录存在这台设备上；换台机器打开，别人带的东西还在，我认的看不见。</p>
+      </section>
+
+      
+
+<!-- 09 规则折叠条 -->
+      <section class="bj-biji qu">
+        <div class="qutou">
+          <h2>规矩都在这几条里</h2>
+          <p>点开看细则，不开也能看标题</p>
+        </div>
+        <details class="tahuo-guize" open>
+          <summary>提前 2 小时可退 · 谁买谁先垫 · 迟到先说一句</summary>
+          <ul class="jiantiao">
+            <li><span>提前 2 小时可退</span><small>19:30 开饭，17:30 以前退不算数；再晚菜已经买了，钱得摊。</small></li>
+            <li><span>谁买谁先垫</span><small>吃完当场按人头 AA，别拖到第二天再问「多少钱来着」。</small></li>
+            <li><span>迟到先说一句</span><small>超过 20 分钟在群里说一声，菜先上，不等着凉。</small></li>
+          </ul>
+        </details>
+        <details class="tahuo-guize">
+          <summary>并进来的老规矩：不吵架三条、谁洗碗</summary>
+          <ul class="jiantiao">
+            <li><span>先定主食</span><small>米饭还是面，定下来再点菜，不然容易重复。</small></li>
+            <li><span>辣的一道就够</span><small>一桌里一道辣的提味，其余走清淡，谁都能吃。</small></li>
+            <li><span>有人不吃的东西提前说</span><small>香菜、内脏、海鲜，开火前一句话，比上桌后挑出来强。</small></li>
+            <li><span>谁洗碗</span><small>做饭的不洗碗；没进厨房的洗碗擦桌，两个人就一个做一个洗。</small></li>
+          </ul>
+        </details>
+      </section>
+
+      
+
+<!-- 10 这桌吃完了 -->
+      <section class="bj-biji qu">
+        <div class="qutou">
+          <h2>这桌吃完了</h2>
+          <p>照片和评价只放结束之后的</p>
+        </div>
+        <div class="caipinliebiao" data-caipin-liebiao="dahuo"></div>
+        <ul class="tahuo-pingjia">
+          <li>
+            <b>王野</b><span class="tahuo-xing" aria-label="五星">★★★★★</span>
+            <span class="tahuo-shuo">锅够大就是不一样，排骨炖得烂，空心菜也没塌。</span>
+          </li>
+          <li>
+            <b>李知</b><span class="tahuo-xing" aria-label="四星">★★★★☆</span>
+            <span class="tahuo-shuo">菜多了两道，最后剩半盘青菜。下次按人头减一道。</span>
+          </li>
+        </ul>
+        <p class="tahuo-beizhu">吃完的照片也能发到 <a class="lianjieanniu" href="fenxiang.html">分享</a>，那边只放结束之后的。</p>
+      </section>
+
+      
+
+<!-- 11 我的搭伙 -->
+      <section class="bj-biji qu" id="wode-zhuo">
+        <div class="qutou">
+          <h2>我的搭伙</h2>
+          <p>同时找定下的桌、我开的桌、我认的活</p>
+        </div>
+        <ul class="tahuo-wode jx-wode" id="jx-wode-zhuo"></ul>
+        <ul class="tahuo-wode" id="wode-liebiao"></ul>
+      </section>
+
+      
+
+<!-- 12 五个空态 -->
+      <section class="bj-biji bj-biji-kuan qu">
+        <div class="qutou">
+          <h2>没桌的时候长什么样</h2>
+          <p>五种情况，各有各的说法</p>
+        </div>
+        <div class="tahuo-konglist">
+          <div class="tahuo-kong">
+            <b>附近一桌都没有</b>
+            <span>把半径放到不限，或者自己开一桌。人少也比一个人炒两个菜强。</span>
+          </div>
+          <div class="tahuo-kong">
+            <b>这桌满了</b>
+            <span>先记着，等有人退。急的话就开新的一桌，别硬挤。</span>
+          </div>
+          <div class="tahuo-kong">
+            <b>还没人认领</b>
+            <span>从锅开始问：谁家有口大锅？锅定了，菜就好分。</span>
+          </div>
+          <div class="tahuo-kong">
+            <b>我还没认领过</b>
+            <span>先认一样最轻的：饮料、葱姜蒜、洗碗。认过一次就顺了。</span>
+          </div>
+          <div class="tahuo-kong">
+            <b>这桌还没照片</b>
+            <span>吃完再传。别拍空盘，也别只拍菜不拍人。</span>
+          </div>
+        </div>
+      </section>
+      </div>
+    </main>
+
+    <!-- 底部信息区 -->
+    <footer class="yewei">
+      <div class="rongqi">
+        <div class="yeweilie">
+          <div class="yeweizhu">
+            <h4>关于本站</h4>
+            <p>饭来：把手机里 28 条家常菜实拍按饭桌归档。照片和菜名是本人记录，食材用量和做法是 AI 协助整理的家常参考，不是当年的原配方。</p>
+          </div>
+          <div class="yeweifenzu">
+            <h4>快速导航</h4>
+            <ul>
+              <li><a href="index.html">首页</a></li>
+              <li><a href="route.html">一个人吃</a></li>
+              <li><a href="market.html">找人搭伙</a></li>
+              <li><a href="services.html">摆一桌</a></li>
+            </ul>
+          </div>
+          <div class="yeweifenzu">
+            <h4>菜品与收藏</h4>
+            <ul>
+              <li><a href="meal.html">菜谱</a></li>
+              <li><a href="meal.html?type=mianshi">面食整理</a></li>
+              <li><a href="table.html?id=t1">单桌示例</a></li>
+              <li><a href="wode.html">我的收藏</a></li>
+              <li><a href="#yemiantou">回到页首</a></li>
+            </ul>
+          </div>
+          <div class="yeweifenzu">
+            <h4>站外参考</h4>
+            <ul>
+              <li><span class="pm-wai">下厨房</span></li>
+              <li><span class="pm-wai">中国营养学会</span></li>
+              <li>本站照片与视频均为本地文件</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <div class="banquan">
+      <div class="rongqi">© 2026 饭来 ｜ 课程作业页面，实拍照片与菜名来自本人记录</div>
+    </div>
+    <button class="huiDingBu" id="huidingbu" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 19V5M12 5l-6 6M12 5l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+    <dialog class="caipintanchuang" id="caipintanchuang" aria-labelledby="tanchuangbiaoti">
+      <div class="tanchuanglan">
+        <h2 id="tanchuangbiaoti"></h2>
+        <div class="tanchuanganniu">
+          <button type="button" class="shoucanganniu" id="tanchuangshoucang" aria-pressed="false">收藏这道</button>
+          <button class="tanchuangguanbi" id="tanchuangguanbi" type="button" autofocus>关闭</button>
+        </div>
+        <p class="shoucangtishi" id="tanchuangtishi" role="status" hidden></p>
+      </div>
+      <div class="tanchuangzhengwen">
+        <div class="tanchuangtulan">
+          <img id="tanchuangtu" src="img/chef-table.webp" alt="" hidden>
+          <p id="tanchuangtucuowu" class="tishiwenzi" role="status" hidden>这张菜照没加载出来，右边的参考做法还能看。</p>
+        </div>
+        <div class="tanchuangneirong">
+          <p class="zuofashuoming">照片、菜名是实拍记录；下方用量和做法是 AI 协助整理的参考，非本人原配方。</p>
+          <div class="zuofakuang" id="tanchuangzuofa"></div>
+        </div>
+      </div>
+    </dialog>
+    <aside class="xuance" aria-label="快捷跳转">
+      <a href="#zhuti">正文</a>
+      <a href="#kaitai">开一桌</a>
+      <a href="table.html?id=t1">单桌</a>
+    </aside>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var T = null;
+        var quan = [];
+        var banJing = 1000;
+        var paiFang = 'que';
+        var shaiKai = { nengjin: false, queguo: false };
+        var xiaoQu = '望江小区';
+        /* 三个预设小区之间的远近：换小区时按这个偏移把每张桌的距离重排一遍。
+           数值是取整的步行距离差，不是导航距离，页面上也一直这么写着。
+           偏移量刻意压在 1 公里以内，换完小区不会一下子筛成空列表。 */
+        var QU_PIAN = { '望江小区': 0, '文化路家属院': 340, '老城东门': 520 };
+
+        function $(ming) { return document.getElementById(ming); }
+        function zhuan(wen) { return T ? T.zhuan(wen) : String(wen == null ? '' : wen); }
+
+        function banWen() {
+          return banJing ? (banJing / 1000) + ' 公里内' : '不限半径';
+        }
+
+        function shaiGuo(t) {
+          if (banJing && Number(t.distanceM) > banJing) return false;
+          if (shaiKai.nengjin && Number(t.seats.now) >= Number(t.seats.max)) return false;
+          if (shaiKai.queguo) {
+            var que = T.xuqiu(t);
+            var youGuo = false;
+            for (var i = 0; i < que.length; i++) if (que[i].slot === 'pot') youGuo = true;
+            if (!youGuo) return false;
+          }
+          return true;
+        }
+
+        function pai(lie) {
+          var x = lie.slice();
+          if (paiFang === 'jin') {
+            x.sort(function (a, b) { return Number(a.distanceM) - Number(b.distanceM); });
+          } else if (paiFang === 'zao') {
+            x.sort(function (a, b) {
+              var c = String(a.startAt).localeCompare(String(b.startAt));
+              return c !== 0 ? c : Number(a.distanceM) - Number(b.distanceM);
+            });
+          } else {
+            x = T.paibiao(x);
+          }
+          return x;
+        }
+
+        function huaLiebiao() {
+          var he = $('tahuo-liebiao');
+          var neng = quan.filter(function (t) { return Number(t.seats.now) < Number(t.seats.max); });
+          var queGuo = quan.filter(function (t) {
+            var q = T.xuqiu(t);
+            for (var i = 0; i < q.length; i++) if (q[i].slot === 'pot') return true;
+            return false;
+          });
+          $('hero-zong').textContent = String(quan.length);
+          $('hero-neng').textContent = String(neng.length);
+          $('hero-que').textContent = String(queGuo.length);
+
+          var chu = pai(quan.filter(shaiGuo));
+          he.innerHTML = '';
+          if (!chu.length) {
+            var kong = document.createElement('div');
+            kong.className = 'tahuo-kong';
+            kong.innerHTML = '<b>这个范围里没桌</b><span>把半径放到不限，或者关掉筛选再看看。</span>';
+            he.appendChild(kong);
+          } else {
+            for (var i = 0; i < chu.length; i++) he.appendChild(T.renderTableCard(chu[i]));
+          }
+          $('liebiao-shuo').textContent =
+            '筛出 ' + chu.length + ' 桌 · ' + banWen() + ' · 按' +
+            (paiFang === 'jin' ? '距离' : paiFang === 'zao' ? '开饭时间' : '缺口') + '排';
+        }
+
+        function huaGaiyao() {
+          var zhuo = quan[0];
+          if (!zhuo) return;
+          var html = '';
+          for (var c = 0; c < T.CHANGSHI_SHUN.length; c++) {
+            var cao = T.CHANGSHI_SHUN[c];
+            var xiang = [];
+            var i;
+            for (i = 0; i < zhuo.needs.length; i++) if (zhuo.needs[i].slot === cao) xiang.push(zhuo.needs[i]);
+            if (!xiang.length) continue;
+            var yi = 0;
+            var li = '';
+            for (i = 0; i < xiang.length; i++) {
+              if (xiang[i].taken) yi++;
+              li += '<li>' + zhuan(xiang[i].label) +
+                (xiang[i].taken ? '' : '<em class="tahuo-jinji">还没人</em>') + '</li>';
+            }
+            html += '<div class="tahuo-cao-slot">' +
+              '<h3 class="tahuo-slot-ti">' + zhuan(T.CHANGSHI[cao]) +
+              '<small>' + yi + ' / ' + xiang.length + ' 有人带</small></h3>' +
+              '<ul class="tahuo-biaoqian">' + li + '</ul></div>';
+          }
+          $('renling-gaiyao').innerHTML = html;
+        }
+
+        function huaWancheng() {
+          var html = '';
+          for (var i = 0; i < quan.length; i++) {
+            var t = quan[i];
+            var j = T.jindu(t, T.duRenling(t.id));
+            var bi = j.zong ? (j.yi / j.zong) : 0;
+            html += '<div class="tahuo-jindu-hang">' +
+              '<b>' + zhuan(T.duanMing(t.place)) + '</b>' +
+              '<small>' + j.zong + ' 项已认领 ' + j.yi + ' 项</small>' +
+              '<div class="tahuo-jindu-tiao"><span style="transform:scaleX(' + bi + ')"></span></div>' +
+              '</div>';
+          }
+          $('wancheng-liebiao').innerHTML = html;
+        }
+
+        function huaWode() {
+          var kao = $('wode-liebiao');
+          var wo = T.duWode();
+          var ren = [];
+          for (var i = 0; i < quan.length; i++) {
+            var t = quan[i];
+            var biao = T.duRenling(t.id);
+            for (var k in biao) {
+              if (!Object.prototype.hasOwnProperty.call(biao, k)) continue;
+              ren.push({
+                zhuo: T.duanMing(t.place),
+                label: t.needs[k] ? t.needs[k].label : '第 ' + (Number(k) + 1) + ' 项',
+                name: biao[k].name,
+                at: biao[k].at
+              });
+            }
+          }
+          if (!wo.length && !ren.length) {
+            kao.innerHTML = '<li><span>还没开过桌，也没认过东西。</span>' +
+              '<small>先认一样最轻的：饮料、葱姜蒜、洗碗。</small></li>';
+            return;
+          }
+          var html = '';
+          for (var a = 0; a < wo.length; a++) {
+            var x = wo[a];
+            html += '<li><span>' + zhuan(x.cai) + ' · ' + zhuan(x.ren) + ' 人 · ' + zhuan(x.place) +
+              '</span><small>我开的 · ' + zhuan(x.time) + ' 开饭 · ' + zhuan(x.at) + ' 记下</small></li>';
+          }
+          for (var b = 0; b < ren.length; b++) {
+            var y = ren[b];
+            html += '<li><span>' + zhuan(y.zhuo) + ' · ' + zhuan(y.label) +
+              '</span><small>我认的 · ' + zhuan(y.at) + ' · 认的人：' + zhuan(y.name) + '</small></li>';
+          }
+          kao.innerHTML = html;
+        }
+
+        function huaQuanBu() {
+          huaLiebiao();
+          huaGaiyao();
+          huaWancheng();
+          huaWode();
+        }
+
+        /* ---------- 定位 ---------- */
+        function dingWei() {
+          var wen = $('dw-wen');
+          var dian = $('dw-dian');
+          var shou = $('dw-shoudong');
+          if (!navigator.geolocation) {
+            dingWeiShiBai('这台浏览器不给定位。');
+            return;
+          }
+          wen.textContent = '正在问浏览器要位置……';
+          var dingLe = false;
+          // 浏览器不给回话（file:// 打开、权限弹窗被关、系统定位关着）就一直转，
+          // 兜底 2.5 秒先按预设小区算，别让人盯着一个转圈的点儿等
+          var jishi = setTimeout(function () {
+            if (dingLe) return;
+            dingLe = true;
+            dingWeiShiBai('浏览器一直没回话。');
+          }, 2500);
+          navigator.geolocation.getCurrentPosition(function (wei) {
+            dingLe = true;
+            clearTimeout(jishi);
+            var jing = wei.coords.latitude.toFixed(4) + ', ' + wei.coords.longitude.toFixed(4);
+            dian.className = 'tahuo-dingwei-dian';
+            wen.innerHTML = '已定位（' + jing + '）。就近匹配到 <b>' + zhuan(xiaoQu) +
+              '</b>，下面的距离按小区中心算，不按门牌。';
+            shou.hidden = true;
+          }, function (cuo) {
+            if (dingLe) return;
+            dingLe = true;
+            clearTimeout(jishi);
+            dingWeiShiBai(cuo && cuo.code === 1 ? '浏览器没给定位权限。' : '定位超时了。');
+          }, { enableHighAccuracy: false, timeout: 4000, maximumAge: 600000 });
+        }
+
+        function dingWeiShiBai(yuan) {
+          $('dw-dian').className = 'tahuo-dingwei-dian cuo';
+          $('dw-wen').innerHTML = yuan + '先按 <b>' + zhuan(xiaoQu) +
+            '</b> 算，也可以在右边自己选一个小区。距离都不是真导航距离。';
+          $('dw-shoudong').hidden = false;
+        }
+
+        /* ---------- 事件 ---------- */
+        function bang() {
+          $('dw-banjing').addEventListener('click', function (e) {
+            var an = e.target.closest('[data-ban]');
+            if (!an) return;
+            var lie = this.querySelectorAll('button');
+            for (var i = 0; i < lie.length; i++) lie[i].setAttribute('aria-pressed', 'false');
+            an.setAttribute('aria-pressed', 'true');
+            banJing = Number(an.getAttribute('data-ban'));
+            huaLiebiao();
+          });
+
+          $('paixu').addEventListener('click', function (e) {
+            var an = e.target.closest('[data-paixu]');
+            if (!an) return;
+            var lie = this.querySelectorAll('button');
+            for (var i = 0; i < lie.length; i++) lie[i].setAttribute('aria-pressed', 'false');
+            an.setAttribute('aria-pressed', 'true');
+            paiFang = an.getAttribute('data-paixu');
+            huaLiebiao();
+          });
+
+          $('shaixuan').addEventListener('click', function (e) {
+            var an = e.target.closest('[data-shai]');
+            if (!an) return;
+            var jian = an.getAttribute('data-shai');
+            shaiKai[jian] = !shaiKai[jian];
+            an.setAttribute('aria-pressed', shaiKai[jian] ? 'true' : 'false');
+            huaLiebiao();
+          });
+
+          $('dw-zhongshi').addEventListener('click', dingWei);
+
+          /* 换小区：距离要真的跟着换。原来只把上面那句说明改了，
+             下面的米数一动不动，选完像没生效。这里按小区偏移重排再重画。 */
+          $('dw-xiaoqu').addEventListener('change', function () {
+            xiaoQu = this.value;
+            var pian = QU_PIAN[xiaoQu] || 0;
+            quan = quan.map(function (t) {
+              /* 第一次进先把原始距离留一份，不然来回换会越加越远 */
+              if (t.distanceJichu == null) t.distanceJichu = Number(t.distanceM) || 0;
+              var n = {};
+              for (var k in t) {
+                if (Object.prototype.hasOwnProperty.call(t, k)) n[k] = t[k];
+              }
+              n.distanceM = t.distanceJichu + pian;
+              return n;
+            });
+            huaQuanBu();
+            $('dw-wen').innerHTML = '按 <b>' + zhuan(xiaoQu) +
+              '</b> 算，距离已经按这个小区重排；半径和排序照上面选的走。';
+          });
+
+          $('kaitai-biao').addEventListener('submit', function (e) {
+            e.preventDefault();
+            var cai = $('kaitai-cai').value.trim();
+            var ti = $('kaitai-tishi');
+            if (!cai) {
+              ti.className = 'tahuo-kaitai-tishi cuo';
+              ti.textContent = '菜名先写一个，哪怕就写「随便炒两个」。';
+              $('kaitai-cai').focus();
+              return;
+            }
+            var tiao = {
+              id: 'w' + Date.now(),
+              cai: cai,
+              ren: $('kaitai-ren').value || '4',
+              place: $('kaitai-xiaoqu').value,
+              time: $('kaitai-shijian').value || '19:30',
+              at: T.xianzai()
+            };
+            if (!T.cunWode(tiao)) {
+              ti.className = 'tahuo-kaitai-tishi cuo';
+              ti.textContent = '本机存不下这张桌，可能是浏览器禁了本地存储。';
+              return;
+            }
+            ti.className = 'tahuo-kaitai-tishi';
+            ti.textContent = '记下了：' + cai + ' · ' + tiao.ren + ' 人 · ' + tiao.place +
+              ' · ' + tiao.time + '。把链接发给要来的人。';
+            huaWode();
+          });
+        }
+
+        function canShu(ming) {
+          var pi = (location.search || '').replace(/^\?/, '').split('&');
+          for (var i = 0; i < pi.length; i++) {
+            var duan = pi[i].split('=');
+            if (decodeURIComponent(duan[0] || '') === ming) {
+              return decodeURIComponent((duan[1] || '').replace(/\+/g, ' '));
+            }
+          }
+          return '';
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+          T = window.FANLAI_TAHUO;
+          if (!T) return;
+          var yuCai = canShu('cai') || canShu('dish');
+          if (yuCai) $('kaitai-cai').value = yuCai;
+
+          var he = $('tahuo-liebiao');
+          he.innerHTML = '<div class="tahuo-kong"><b>正在读附近的桌……</b><span>读的是 data/tahuo.json，本地文件。</span></div>';
+
+          T.loadTables().then(function (lie) {
+            quan = lie;
+            huaQuanBu();
+            bang();
+            dingWei();
+          }).catch(function (cuo) {
+            $('liebiao-shuo').textContent = '没读到桌的数据';
+            he.innerHTML = '<div class="tahuo-kong"><b>附近的桌没读出来</b><span>' +
+              zhuan(cuo && cuo.message ? cuo.message : '未知错误') +
+              '。用本地服务打开（python -m http.server）再试。</span></div>';
+          });
+        });
+      })();
+    </script>
+    <script src="js/dongxiao.js" defer></script>
+    <script src="js/moxing-peizhi.js" defer></script>
+    <script src="js/ai-peicai.js" defer></script>
+    <script src="js/jiaohu.js" defer></script>
+    <script src="js/jx-market.js" defer></script>
+    <script src="js/zengfen.js" defer></script>
+  </body>
+</html>
