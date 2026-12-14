@@ -38,6 +38,12 @@ html[data-zhuti="ye"] .daohang {
   background: #8a2b16;
 }
 
+/* 适老化大字模式：整站放大。字号全站用的是 px，逐条改成 rem 会动 700 多处，
+   这里用 zoom 整页缩放，一行就放大 15%，还能和换主题叠着用（两个属性互不干扰）。 */
+html[data-zihao="da"] {
+  zoom: 1.15;
+}
+
 /* 换主题的按钮：贴在右下，躲开"回到顶部" */
 .zhuti-an {
   position: fixed;
@@ -58,6 +64,38 @@ html[data-zhuti="ye"] .daohang {
 
 .zhuti-an:hover {
   transform: rotate(-18deg) scale(1.06);
+  background: var(--zhu);
+  color: #fff;
+  border-color: var(--zhu);
+}
+
+/* 大字按钮：和换主题按钮同款，叠在它正上方，同样躲开"回到顶部" */
+.zihao-an {
+  position: fixed;
+  right: 18px;
+  bottom: 154px;
+  z-index: 70;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--xian);
+  background: var(--ci);
+  color: var(--zao);
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 3px 12px rgba(52, 32, 26, .18);
+  transition: transform .22s ease, background-color .22s ease, color .22s ease;
+}
+
+.zihao-an:hover {
+  transform: scale(1.06);
+  background: var(--zhu);
+  color: #fff;
+  border-color: var(--zhu);
+}
+
+.zihao-an[aria-pressed="true"] {
   background: var(--zhu);
   color: #fff;
   border-color: var(--zhu);
@@ -106,6 +144,13 @@ html[data-zhuti="ye"] .daohang {
   /* 手机上有底栏了，把"回到顶部"和换主题往上挪一点，别压住 */
   .zhuti-an {
     bottom: 74px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .zihao-an {
+    bottom: 126px;
     right: 12px;
     width: 40px;
     height: 40px;

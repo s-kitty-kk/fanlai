@@ -22,6 +22,39 @@
     document.body.appendChild(b);
   }
 
+  /* 适老化大字按钮：和换主题一个套路，点一下整站放大 15%，偏好存 localStorage */
+  var ZK = 'fanlai-zihao';
+
+  function zihaoQu() {
+    try { return localStorage.getItem(ZK) || 'xiao'; } catch (e) { return 'xiao'; }
+  }
+  function zihaoCun(v) { try { localStorage.setItem(ZK, v); } catch (e) {} }
+
+  function ziAn() {
+    var b = document.createElement('button');
+    b.className = 'zihao-an';
+    b.type = 'button';
+    b.setAttribute('aria-label', '切换大字模式');
+    b.innerHTML = '大';
+    b.addEventListener('click', function () {
+      var xianzai = document.documentElement.getAttribute('data-zihao') === 'da' ? 'xiao' : 'da';
+      ziHuan(xianzai);
+      zihaoCun(xianzai);
+    });
+    document.body.appendChild(b);
+  }
+
+  function ziHuan(v) {
+    var b = document.querySelector('.zihao-an');
+    if (v === 'da') {
+      document.documentElement.setAttribute('data-zihao', 'da');
+      if (b) b.setAttribute('aria-pressed', 'true');
+    } else {
+      document.documentElement.removeAttribute('data-zihao');
+      if (b) b.setAttribute('aria-pressed', 'false');
+    }
+  }
+
   function huan(v) {
     if (v === 'ye') {
       document.documentElement.setAttribute('data-zhuti', 'ye');
@@ -246,6 +279,8 @@
   function qi() {
     huan(zhi());
     an();
+    ziHuan(zihaoQu());
+    ziAn();
     dibu();
     danmu();
     zhu();

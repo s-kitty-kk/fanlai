@@ -392,6 +392,19 @@ h4 {
   background: linear-gradient(to top, rgba(34, 12, 6, 0.92), rgba(34, 12, 6, 0.55) 46%, rgba(34, 12, 6, 0.12) 82%, rgba(34, 12, 6, 0));
 }
 
+.lunbowenzi em {
+  align-self: flex-start;
+  font-style: normal;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #fff;
+  background: var(--zhu);
+  padding: 3px 12px;
+  border-radius: 3px;
+  margin-bottom: 2px;
+  text-shadow: none;
+}
+
 .lunbowenzi h1,
 .lunbowenzi h2 {
   font-size: 38px;
@@ -4927,5 +4940,40 @@ aside .qu h3 .tubiao {
 @media (max-width: 900px) {
   .daohang a i {
     margin-right: 5px;
+  }
+}
+
+/* ==========================================================
+   无障碍与打印（参照优秀作业补的两块）
+   ========================================================== */
+
+/* 减弱动画：系统开了"减少动态效果"的人，把全站动效都关掉，
+   避免晕动。动画、过渡、平滑滚动一并停，瞬间到位。 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 打印：把只在屏幕上才有的东西（悬浮按钮、底部导航、导航条）藏起来，
+   正文按米白底黑字打印，省墨也清爽。 */
+@media print {
+  .zhuti-an,
+  .zihao-an,
+  .dibu,
+  .daohang,
+  .daohanganniu,
+  .gonggaolianjie {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
   }
 }
