@@ -166,6 +166,19 @@ body[data-yemian="chuangzuo"] .jx-zhu {
   overscroll-behavior: contain;
 }
 
+/* 手机端：侧栏退成普通流，跟着正文自然往下排，不再吸顶独立滚动 */
+@media (max-width: 900px) {
+  .bj-zhuti > .bj-ce,
+  .bj-rt-tai > .bj-rt-ce,
+  .bj-detail-sanlan > .bj-side {
+    position: static;
+    top: auto;
+    max-height: none;
+    overflow-y: visible;
+    overflow-x: visible;
+  }
+}
+
 /* ---------- 09 按下去要有回弹 ----------
    站里 hover 已经有一百来处，:active 只有十一处，点下去手感是空的。
    只挑真正能按的那几类加，不去动别的页已经写好的 transform。 */
